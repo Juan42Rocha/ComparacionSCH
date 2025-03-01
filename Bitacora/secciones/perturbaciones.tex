@@ -1,0 +1,59 @@
+
+\section{Perturbación en mapas}
+ 
+** Falta agregar deducción	\\
+
+
+Esquema básico de generación del  las pertubaciones para un mapa clásico pertubado a una versión cuántica
+
+\begin{equation}
+	\M{(N)}{}{(t)} = \M{}{0}{}\M{(N)}{}{(t-1)} + (\M{}{}{} - \M{}{0}{} ) \M{(N-1)}{}{(t-1)}
+\end{equation}
+
+donde $\M{}{0}{}$ es el mapa clásico, $\M{}{}{}$ el mapa cuántico, $N$ es el orden de la pertubación, $t$ el tiempo.\\
+
+Para el orden cero tenemos solo aplicaciones del mapa clásico $\M{}{0}{}$ en cada paso de tiempo, así 
+
+\begin{equation}
+	\M{(0)}{}{(t)} = (\M{}{0}{})^t
+\end{equation}
+
+En el primer orden tenemos
+
+\begin{equation}
+	\M{(1)}{}{(t)} = \M{}{0}{}\M{(1)}{}{(t-1)} + (\M{}{}{} - \M{}{0}{} ) \M{(0)}{}{(t-1)}
+\end{equation}
+
+
+Para el segundo orden
+
+\begin{equation}
+	\M{(2)}{}{(t)} = \M{}{0}{}\M{(2)}{}{(t-1)} + (\M{}{}{} - \M{}{0}{} ) \M{(1)}{}{(t-1)}
+\end{equation}
+
+\newpage
+
+\subsection{  }
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../OptimalPermutationIsing1d/fig/N8O3PEylog}
+	\caption{Primeros 3 ordendes de pertubación  para $N=8$ comparados con el el clasico y las 2 extensiones cuánticas}
+	\label{fig:n8o1prob}
+\end{figure}
+
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../OptimalPermutationIsing1d/fig/N10O3PEylog}
+	\caption{1 menos la probabilidad de equilibrio para $N=10$  }
+	\label{fig:n10o1prob}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../OptimalPermutationIsing1d/fig/N12O3PEylog}
+	\caption{1 menos la probabilidad de equilibrio para $N=12$}
+	\label{fig:n12o1prob}
+\end{figure}

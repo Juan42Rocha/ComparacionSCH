@@ -1,0 +1,9 @@
+&list_of_pars
+Nqb                = 14
+maxTime            = 60
+maxRealizations    = 60000
+numProjections     = 0.0
+modeInitstate      = 0
+modeSelection      = 1
+char_bnry_in       = '00000001111111'
+/
