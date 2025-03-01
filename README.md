@@ -1,0 +1,2 @@
+# ComparacionSCH
+Método pertubativo 
