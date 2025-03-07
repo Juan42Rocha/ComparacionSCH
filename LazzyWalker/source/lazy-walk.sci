@@ -11,7 +11,7 @@ exec("../../QInfLib/LCfuct.sci",-1)
 N = 500;
 t = N/2-1;
 //Ncase = "H";
-Nqb = 16;
+Nqb = 10;
 pnm = (Nqb-1)/Nqb;//0.5 //  pnm \in [0.5:1]
 
 //if Ncase ~= "C" then;
@@ -60,8 +60,8 @@ end
 [x,m1,ds] = variancewalker(ps);
 [x,m1,dc] = variancewalker(p);
 
-filename = "ProbN"+string(N)+"_pnm"+string(pnm)+"_Nqb"+string(Nqb)+".dat"
+filename = "ProbN"+string(N)+"_Nqb"+string(Nqb)+".dat"
 fprintfMat("../data/H/"+filename,[x',ph],"%6e")
 fprintfMat("../data/S/"+filename,[x',ps],"%6e")
 fprintfMat("../data/C/"+filename,[x',p],"%6e")
-fprintfMat("../data/Des/SCH_N"+string(N)+"_pnm"+string(pnm)+"_Nqb"+string(Nqb)+".dat",[ds',dc',dh'],"%6e")
+fprintfMat("../data/Des/SCH_N"+string(N)+"_Nqb"+string(Nqb)+".dat",[ds',dc',dh'],"%6e")

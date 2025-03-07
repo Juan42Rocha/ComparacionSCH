@@ -474,18 +474,139 @@ ans = [14x10 double]
 	\caption{Probalidad para $N=100$ en el tiempo $t=46$.}
 \end{figure}
 
-\begin{figure}
+%\begin{figure}
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/var2N14WvsI}
+%	\caption{}
+%	\label{fig:var2n14wvsi}
+%\end{figure}
+%
+%
+%
+%\begin{figure}
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/var2N100}
+%	\caption{}
+%	\label{fig:var2n100}
+%\end{figure}
+
+
+\section{Otra puesta de extensión cuántica}
+
+Queremos un conjuento de operadores que no nos limite al tamaño del modelo de  Ising (número de spins). La propuesta es  3 operadores de Kraus.
+
+\begin{equation}
+	K_1 = \sqrt{1-P_{nm}}
+	\begin{vmatrix}
+		X & & & & &\\
+		  & X & & & &\\
+		  & & & \ddots & &\\
+		  & & & & X & \\
+		  & & & & & X  
+	\end{vmatrix} 
+	\qquad    
+	K_2 =  \sqrt{1-P_{nm}}
+	\begin{vmatrix}
+	1 & & & & &\\
+	& X & & & &\\
+	& & & \ddots & &\\
+	& & & & X & \\
+	& & & & & 1  
+\end{vmatrix} 	
+	   \qquad  K_3 = \sqrt{2P_{nm}-1}  \quad  \mathbb{1}
+\end{equation}
+
+Idealmente  son matrices cuadradas de dimensión par para que en $K_1$ tenga los bloques con operadores $X$ de $2 \times 2 $ Hadamard o S,  y $K_2$ tena un operador menos por el desplazamiento en una entrada. Con $p_{nm}$ como la probabilidad de camiante de no moverse, y tiene la restricción $p_{nm} \in [0.5,1]$ 
+
+El proceso estocastico asociado a estos operadores de Kraus es es un camiante perezoso que podemos relacionar con una cadena de spins de tamaño $N$ con las probabilidades  de no moverse $P_{nm} = \frac{N-1}{N}$ y de moverse a los lados  $PmL =PmR = \frac{1}{2N}$
+
+\begin{figure}[h]
 	\centering
-	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/var2N14WvsI}
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/GlobalvsIsingN10prob}
+	\caption{Caminante desde  Ising vs el caminante como proceso estocastico y unos operadores de kraus globales. }
+	\label{fig:globalvsisingn10prob}
+\end{figure}
+
+Con estos operadores de Kraus el camiante más velóz que podemos tener es el que no se mueve a mitad de las veces ($P_{nm}=0.5$), el sistema en spins que corresponde.\\
+
+Voy a mostrar las 3 distribución de probabilidad  para $N= 2$, $10$, $20$  para diferentes tiempos (en pasos elementales).
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/ProbNqb2_t198}
+	\caption{Caminantes que correspoenden a un sistema de 2 spines(si fuera posible).}
+	\label{fig:probnqb2t198}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/ProbNqb10_t99}
+	\caption{Caminantes que correspondenaun sistema de 20 spins.}
+	\label{fig:probnqb10t99}
+\end{figure}
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/ProbNqb20_t245}
+	\caption{Caminantes que corresponden a un sistema de 20 spines.}
+	\label{fig:probnqb20t245}
+\end{figure}
+
+
+Si la distribución de probabilidad del los camiantes tiene la forma $c_1\exp{-c_2  {|x|}^{c_3}}$ debería ser una recta en la fig. \ref{fig:trydistnqb2t198}.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/trydistNqb2_t198}
 	\caption{}
-	\label{fig:var2n14wvsi}
+	\label{fig:trydistnqb2t198}
+\end{figure}
+
+
+No sé que distribuciones se ajusta a los camiantes. 
+
+\newpage
+
+Voy a pasar a poner figuras de la desviación estandar intentado ajustar 
+una función de la forma $a x^{b}$ para posteriormente graficar $b$ vs $Nqb$ repesentando $Nqb$ el caminante correspondiente a una cadena de ese número de spins.\\
+
+Para $Nqb = 10$ y  $28$ . 
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/fitdesNqb10}
+	\caption{Desviación estandar para N = 10 y su ajuste }
+	\label{fig:fitdesnqb10}
+\end{figure}
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/fitdesNqb28}
+	\caption{Desviación estandar para N = 28 y su ajuste}
+	\label{fig:fitdesnqb28}
+\end{figure}
+
+\newpage
+
+Graficando como cambia $b$ conforme aumentamos Nqb.\\
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/BvsNqb}
+	\caption{Comparación de B vs qué tan perezoso es el caminante}
+	\label{fig:bvsnqb}
 \end{figure}
 
 
 
-\begin{figure}
-	\centering
-	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/var2N100}
-	\caption{}
-	\label{fig:var2n100}
-\end{figure}
+
+
+
+
+
+
+
