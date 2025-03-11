@@ -1,7 +1,5 @@
 # Archivos a ignorar
 
-
-
 *main.pdf
 
 *.txt
@@ -43,3 +41,13 @@
 
 PerturbationMethodIsing1d/
 Github/
+
+
+
+#archivos pesados
+*LazzyWalker/data/*/ProbMts50_Nqb32.dat
+*LazzyWalker/data/*/ProbMts50_Nqb36.dat
+*LazzyWalker/data/*/ProbMts50_Nqb40.dat
+*LazzyWalker/data/*/ProbMts50_Nqb50.dat
+
+
