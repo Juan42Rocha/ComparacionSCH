@@ -1,0 +1,94 @@
+set term wxt persist  size 1200,800 
+#set term gif animate delay 20 loop 1 
+#set output "N245_Nqb20.gif"
+
+load "mystyles.gp"
+
+
+fl(n) = "../data/Des/SCH_Mts50_Nqb".str(n).".dat"
+
+
+f(x,a,b)= a*x**b
+
+ as              = 1.24897   #       +/- 0.0005143    (0.04118%)
+ bs              = 0.525023  #
+ a               = 1         #       +/- 8.177e-09    (8.177e-07%)
+ b               = 0.5       #       +/- 2.367e-09    (4.734e-07%)
+ ah              = 0.793918  #       +/- 0.0002486    (0.03131%)
+ bh              = 0.490965  #       +/- 9.073e-05    (0.01848%)
+
+set multiplot
+
+set size 1,1
+set origin 0,0
+
+set key l	
+set ylabel "Desviación"
+set xlabel "Tiempo (Mts)"
+set title "N = 50 y ajustes"
+ set xrange[1e-1:50]
+ set yrange[1e-1:10]
+
+set logscale xy
+
+ # fit [200:250]  f(x,as,bs) f10a u 0:1 via as,bs
+ # fit [200:250]  f(x,ac,bc) f10a u 0:2 via ac,bc
+ # fit [200:250]  f(x,ah,bh) f10a u 0:3 via ah,bh
+#p fl(10) u ($0):1 every 10 w p ls 10 t "S N=10" , "" u ($0):2 every 10 w p ls 11 t "C N=10", "" u ($0):3 every 10 w p ls 12 t "H N=10"
+p fl(50) u ($0/50):1  w l ls 13 t "S" , "" u ($0/50):2 w l ls 14 t "C", "" u ($0/50):3 w l ls 15 t "H" ,\
+f(x,as,bs) w l dt 9 lw 4 lc "green" t str(as)."x**".str(bs)."  S" ,\
+f(x,a,b) w l dt 7 lw 4 lc "green" t str(a)."x**".str(b)."  C" ,\
+f(x,ah,bh) w l dt 8 lw 4 lc "green" t str(ah)."x**".str(bh)."  H"
+
+
+set size 0.5,0.45
+set origin 0.5,0.1
+
+unset logscale xy
+unset title
+unset key
+
+
+#p fl(10) u ($0):1 every 10 w p ls 10 t "S N=10" , "" u ($0):2 every 10 w p ls 11 t "C N=10", "" u ($0):3 every 10 w p ls 12 t "H N=10"
+p fl(50) u ($0/50):1 w l ls 13 t "S N=50" , "" u ($0/50):2 w l ls 14 t "C N=50", "" u ($0/50):3 w l ls 15 t "H N=50"
+rep f(x,as,bs) w l dt 9 lw 4 lc "green" t str(as)."x**".str(bs)."  S"
+rep f(x,a,b) w l dt 7 lw 4 lc "green" t str(a)."x**".str(b)."  C"
+rep f(x,ah,bh) w l dt 8 lw 4 lc "green" t str(bh)."x**".str(bh)."  H"
+
+
+
+
+unset multiplot
+#unset output
+
+
+# Final set of parameters            Asymptotic Standard Error
+# =======================            ==========================
+# as              = 1.24897          +/- 0.0005143    (0.04118%)
+# bs              = 0.525023         +/- 0.0001189    (0.02264%)
+
+# correlation matrix of the fit parameters:
+#                 as     bs
+# as              1.000
+# bs             -0.991  1.000
+
+
+# Final set of parameters            Asymptotic Standard Error
+# =======================            ==========================
+# a               = 1                +/- 8.177e-09    (8.177e-07%)
+# b               = 0.5              +/- 2.367e-09    (4.734e-07%)
+
+# correlation matrix of the fit parameters:
+#                 a      b
+# a               1.000
+# b              -0.990  1.000
+
+# Final set of parameters            Asymptotic Standard Error
+# =======================            ==========================
+# ah              = 0.793918         +/- 0.0002486    (0.03131%)
+# bh              = 0.490965         +/- 9.073e-05    (0.01848%)
+
+# correlation matrix of the fit parameters:
+#                 ah     bh
+# ah              1.000
+# bh             -0.990  1.000

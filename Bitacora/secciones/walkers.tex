@@ -21,40 +21,58 @@ Para el caminante 2 sería
 	\label{eq:stw2}
 \end{equation}
 
-Con una cadena de $6$ spines la siguiente es la notacion dada la cadena  las posiciones de los dos caminantes.
-\begin{verbatim}
-	cadena    w1     w2 
-	"000001"  "2"   "0"   "1"
-	"000010"  "1"   "-1"  "1"
-	"000011"  "1"   "0"   "1"
-	"000100"  "0"   "-2"  "1"
-	"000110"  "0"   "-1"  "1"
-	"000111"  "0"   "0"   "1"
-	"001000"  "-1"  "3"   "1"
-	"001100"  "-1"  "-2"  "1"
-	"001110"  "-1"  "-1"  "1"
-	"001111"  "-1"  "0"   "1"
-	"010000"  "-2"  "2"   "1"
-	"011000"  "-2"  "3"   "1"
-	"011100"  "-2"  "-2"  "1"
-	"011110"  "-2"  "-1"  "1"
-	"011111"  "-2"  "0"   "1"
-	"100000"  "3"   "1"   "1"
-	"100001"  "2"   "1"   "1"
-	"100011"  "1"   "1"   "1"
-	"100111"  "0"   "1"   "1"
-	"101111"  "-1"  "1"   "1"
-	"110000"  "3"   "2"   "1"
-	"110001"  "2"   "2"   "1"
-	"110011"  "1"   "2"   "1"
-	"110111"  "0"   "2"   "1"
-	"111000"  "3"   "3"   "1"
-	"111001"  "2"   "3"   "1"
-	"111011"  "1"   "3"   "1"
-	"111100"  "3"   "-2"  "1"
-	"111101"  "2"   "-2"  "1"
-	"111110"  "3"   "-1"  "1"
-\end{verbatim}
+Con una cadena de $8$ spines la siguiente es la notacion dada la cadena  las posiciones de los dos caminantes.
+
+\begin{equation*}
+	0000\tc{blue}{\overset{w_1}{\Bigg{|}}}1111\tc{red}{\underset{w_2}{\Bigg|}}   \rightarrow \ket{0,0}
+\end{equation*}
+
+\begin{equation*}
+	000\tc{blue}{\overset{w_1}{\Bigg{|}}}11111\tc{red}{\underset{w_2}{\Bigg|}}   \rightarrow \ket{-1,0}
+\end{equation*}
+
+\begin{equation*}
+	00000\tc{blue}{\overset{w_1}{\Bigg{|}}}111\tc{red}{\underset{w_2}{\Bigg|}}   \rightarrow \ket{1,0}
+\end{equation*}
+
+
+\begin{equation*}
+	000000\tc{blue}{\overset{w_1}{\Bigg{|}}}11\tc{red}{\underset{w_2}{\Bigg|}}   \rightarrow \ket{2,0}
+\end{equation*}
+
+%\begin{verbatim}
+%	cadena    w1     w2 
+%	"000001"  "2"   "0"   "1"
+%	"000010"  "1"   "-1"  "1"
+%	"000011"  "1"   "0"   "1"
+%	"000100"  "0"   "-2"  "1"
+%	"000110"  "0"   "-1"  "1"
+%	"000111"  "0"   "0"   "1"
+%	"001000"  "-1"  "3"   "1"
+%	"001100"  "-1"  "-2"  "1"
+%	"001110"  "-1"  "-1"  "1"
+%	"001111"  "-1"  "0"   "1"
+%	"010000"  "-2"  "2"   "1"
+%	"011000"  "-2"  "3"   "1"
+%	"011100"  "-2"  "-2"  "1"
+%	"011110"  "-2"  "-1"  "1"
+%	"011111"  "-2"  "0"   "1"
+%	"100000"  "3"   "1"   "1"
+%	"100001"  "2"   "1"   "1"
+%	"100011"  "1"   "1"   "1"
+%	"100111"  "0"   "1"   "1"
+%	"101111"  "-1"  "1"   "1"
+%	"110000"  "3"   "2"   "1"
+%	"110001"  "2"   "2"   "1"
+%	"110011"  "1"   "2"   "1"
+%	"110111"  "0"   "2"   "1"
+%	"111000"  "3"   "3"   "1"
+%	"111001"  "2"   "3"   "1"
+%	"111011"  "1"   "3"   "1"
+%	"111100"  "3"   "-2"  "1"
+%	"111101"  "2"   "-2"  "1"
+%	"111110"  "3"   "-1"  "1"
+%\end{verbatim}
 
 
 Simmulando para $N=10$ y trazando sobre el segundo caminante ($w_2$) podemos ver la distribución de probabilidades, primero el caso clásico
@@ -78,12 +96,12 @@ Simmulando para $N=10$ y trazando sobre el segundo caminante ($w_2$) podemos ver
 
 Comparamos las extensión cuánticas con el mapa clásico para $t=5$ (fig \ref{fig:schwt5logy}).
 
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/SCHwt5logy}
-	\caption{S, C y H para $t=5$, eje $y$ está en escala logaritmica}
-	\label{fig:schwt5logy}
-\end{figure}
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/SCHwt5logy}
+%	\caption{S, C y H para $t=5$, eje $y$ está en escala logaritmica}
+%	\label{fig:schwt5logy}
+%\end{figure}
 
 \begin{figure}[h!]
 	\centering
@@ -94,13 +112,13 @@ Comparamos las extensión cuánticas con el mapa clásico para $t=5$ (fig \ref{f
 
 \newpage
 
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/SCHwt10logy}
-	\caption{S, C y H para $t=5$, eje $y$ está en escala logaritmica}
-	\label{fig:schwt10logy}
-\end{figure}
-
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/SCHwt10logy}
+%	\caption{S, C y H para $t=5$, eje $y$ está en escala logaritmica}
+%	\label{fig:schwt10logy}
+%\end{figure}
+%
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/SCHwt10}
@@ -108,11 +126,26 @@ Comparamos las extensión cuánticas con el mapa clásico para $t=5$ (fig \ref{f
 	\label{fig:schwt10}
 \end{figure}
 
+Con $N=14$ espero ver una mayor diferencia entre los 3 mapas.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.95\linewidth]{fig/ProbSCHw1N14t14}
+	\caption{S, C y H  $N=14$ para $t=14$}
+	\label{fig:probschw1n14t14}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/DesIsingN10}
+	\caption{Desviación estandar del caminante $w_1$ para $N=10$ usando spins y la dinámica de Glauber.  }
+	\label{fig:desisingn10}
+\end{figure}
 
 
 \newpage
 
-\section{Propuesta para mapa para "lazy walkers"}
+\section{Propuesta para mapa para "lazzy walkers"}
 
 La propuesta es contruir dos mapas locales, uno que con $50\%$ haga un paso a la izquierda o se quede en el lugar,  otro que se mueva a la derecha o se quede en el lugar. \\
 
@@ -176,7 +209,7 @@ Buscando replicar esto vamo a usar dos operaciones locales que mueven al camiana
 Con $R$ hacemos un paso a la derecha y con $L$  a la izquierda.
 
 En un principio consideré que la aplicación en promedio de los dos mapas
-deberia ser una paso loca (ahora no estoy seguro).
+deberia ser una paso loca (Comprobe que solosenecesita uno).
 
 
 \begin{equation}
@@ -189,6 +222,8 @@ deberia ser una paso loca (ahora no estoy seguro).
 \end{equation}
 
 Para el caso clásico se podría coinstruir  una matriz de transición del todo el espacio (o casí por eso de las fronteras), en el pasado no ha salido muy bien buscar cosas globales.
+
+
 
 
 \begin{equation}
@@ -215,108 +250,131 @@ Se suma 2 veces más el vector $\vec{p}(t)$ debido a que  no tengo claro como  o
 
 En la base de caminates y trazando sobre el segundo caminante podemos 
 comparar las probabilidades del primer caminate.
-cada vector es el vector de probabilidades, hay que recordar que para Ising
-la primer entrada es  la probabilidad de quilibrio. Compararemos con $N=10$\\
+cada vector es el vector de probabilidades, hay que recordar que para Ising.\\
 
-\begin{verbatim}
---> IsN10C
+Se puede usar solo $R$ o $L$ para hacer la evolución\\
 
-IsN10C = [11x11 double]
-
-0.   0.     0.       0.         0.         0.00002    0.0001     0.000293   0.000657   0.001248   0.002117
-0.   0.     0.       0.         0.000006   0.000027   0.000068   0.000137   0.000238   0.000372   0.000543
-0.   0.     0.       0.000125   0.00045    0.001011   0.001815   0.002852   0.004096   0.005519   0.007088
-0.   0.     0.0025   0.00675    0.012175   0.018334   0.024892   0.031595   0.038253   0.044731   0.050929
-0.   0.05   0.09     0.121875   0.14715    0.167064   0.182624   0.194646   0.203795   0.21061    0.215532
-1.   0.9    0.815    0.7425     0.680437   0.627108   0.581101   0.541247   0.506576   0.476279   0.449684
-0.   0.05   0.09     0.121875   0.14715    0.167064   0.182624   0.194646   0.203795   0.21061    0.215532
-0.   0.     0.0025   0.00675    0.012175   0.018334   0.024892   0.031595   0.038253   0.044731   0.050929
-0.   0.     0.       0.000125   0.00045    0.001011   0.001815   0.002852   0.004096   0.005519   0.007088
-0.   0.     0.       0.         0.000006   0.000027   0.000068   0.000137   0.000238   0.000372   0.000543
-0.   0.     0.       0.         0.         0.         0.         0.000001   0.000003   0.000008   0.000016
-
---> WN10C
-
-WN10C = [10x11 double]
-
-0.   0.     0.       0.         0.0000031   0.0000144   0.0000397   0.0000854   0.0001576   0.0002621   0.0004039
-0.   0.     0.       0.000125   0.0004531   0.001028    0.0018681   0.0029744   0.0043356   0.0059324   0.0077407
-0.   0.     0.0025   0.00675    0.012175    0.0183377   0.0249086   0.0316427   0.0383606   0.0449337   0.0512724
-0.   0.05   0.09     0.121875   0.14715     0.1670656   0.1826314   0.1946689   0.203847    0.2107102   0.2157021
-1.   0.9    0.815    0.7425     0.6804375   0.6271087   0.5811044   0.5412571   0.5065983   0.4763232   0.4497619
-0.   0.05   0.09     0.121875   0.14715     0.1670656   0.1826314   0.1946688   0.2038468   0.2107098   0.215701
-0.   0.     0.0025   0.00675    0.012175    0.0183375   0.0249077   0.0316401   0.0383544   0.0449211   0.05125
-0.   0.     0.       0.000125   0.00045     0.0010141   0.0018309   0.0028971   0.0041975   0.0057102   0.0074094
-0.   0.     0.       0.         0.0000063   0.0000283   0.0000769   0.0001627   0.0002954   0.0004833   0.0007329
-0.   0.     0.       0.         0.          0.0000002   0.0000009   0.0000028   0.0000068   0.000014    0.0000257
-\end{verbatim}
-
-Vemos que en las primeras 4 columnas, que son las probabilidades son iguales, después difieren. \textbf{Tengo que revisar la presición al escribir los archivos, para Ising no use notación cientifica}
+Con solo una matriz de transición estocasticas global queda una matriz tridiagonal con probabilidades que dependen del tamaño del sistema.
 
 
+\begin{equation}
+		\mathcal{J}:  \vec{p}(t+1) = T\vec{p}(t)
+\end{equation}
+
+donde $T$ es
+
+\begin{equation}
+ \quad T =
+	\begin{vmatrix}
+  \ddots& \ddots& 0  & 0  & 0  \\
+  \ddots& Pnm & PmL &  0  & 0 \\
+	0	& PmR & Pnm & PmL & 0  \\
+	0	& 0  & PmR & Pnm&  \ddots \\
+	0	& 0  & 0 & \ddots  & \ddots 
+	\end{vmatrix}
+\end{equation}
  
-\begin{verbatim}
-    --> IsN14C(:,1:10)
-    
-    ans = [15x10 double]
-    
-    0.   0.         0.         0.         0.         0.         0.         0.         0.         0.000001
-    0.   0.         0.         0.         0.         0.         0.         0.         0.         0.
-    0.   0.         0.         0.         0.         0.         0.         0.000001   0.000003   0.000005
-    0.   0.         0.         0.         0.000002   0.000008   0.000021   0.000046   0.000085   0.000142
-    0.   0.         0.         0.000046   0.000169   0.000393   0.000731   0.001191   0.001774   0.00248
-    0.   0.         0.001276   0.003553   0.006605   0.010243   0.014309   0.018674   0.023234   0.027902
-    0.   0.035714   0.066327   0.09252    0.114887   0.133941   0.150126   0.163829   0.175384   0.185081
-    1.   0.928571   0.864796   0.807762   0.756674   0.710832   0.669625   0.632518   0.59904    0.568779
-    0.   0.035714   0.066327   0.09252    0.114887   0.133941   0.150126   0.163829   0.175384   0.185081
-    0.   0.         0.001276   0.003553   0.006605   0.010243   0.014309   0.018674   0.023234   0.027902
-    0.   0.         0.         0.000046   0.000169   0.000393   0.000731   0.001191   0.001774   0.00248
-    0.   0.         0.         0.         0.000002   0.000008   0.000021   0.000046   0.000085   0.000142
-    0.   0.         0.         0.         0.         0.         0.         0.000001   0.000003   0.000005
-    0.   0.         0.         0.         0.         0.         0.         0.         0.         0.
-    0.   0.         0.         0.         0.         0.         0.         0.         0.         0.
-    
-    --> WN14C(:,1:10)
-    
-    ans = [14x10 double]
-    
-    0.   0.          0.          0.          0.          0.          1.038D-09   6.818D-09   2.561D-08   7.219D-08
-    0.   0.          0.          0.          0.          5.810D-08   0.0000003   0.0000011   0.0000026   0.0000055
-    0.   0.          0.          0.          0.0000016   0.0000076   0.0000211   0.0000457   0.000085    0.0001424
-    0.   0.          0.          0.0000456   0.0001692   0.0003931   0.0007311   0.0011906   0.0017742   0.0024803
-    0.   0.          0.0012755   0.0035532   0.0066053   0.0102427   0.0143087   0.0186744   0.0232341   0.0279016
-    0.   0.0357143   0.0663265   0.09252     0.114887    0.1339408   0.1501262   0.1638291   0.1753839   0.1850806
-    1.   0.9285714   0.8647959   0.8077624   0.7566737   0.7108317   0.6696253   0.6325182   0.5990404   0.5687792
-    0.   0.0357143   0.0663265   0.09252     0.114887    0.1339408   0.1501262   0.1638291   0.1753839   0.1850806
-    0.   0.          0.0012755   0.0035532   0.0066053   0.0102427   0.0143087   0.0186744   0.0232341   0.0279016
-    0.   0.          0.          0.0000456   0.0001692   0.0003931   0.0007311   0.0011906   0.0017742   0.0024803
-    0.   0.          0.          0.          0.0000016   0.0000076   0.0000211   0.0000457   0.000085    0.0001424
-    0.   0.          0.          0.          0.          5.810D-08   0.0000003   0.0000011   0.0000026   0.0000055
-    0.   0.          0.          0.          0.          0.          2.075D-09   1.353D-08   5.040D-08   0.0000001
-    0.   0.          0.          0.          0.          0.          0.          3.706D-11   2.779D-10   1.173D-09
-    
-    
-    --> abs(WN14C(:,1:10)-IsN14C(2:15,1:10))
-    
-    ans = [14x10 double]
-    
-    0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   1.0D-09   6.8D-09   2.6D-08   7.2D-08
-    0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   5.8D-08   3.2D-07   5.9D-08   3.7D-07   5.3D-07
-    0.0D+00   0.0D+00   0.0D+00   0.0D+00   3.7D-07   4.5D-07   5.5D-08   3.3D-07   3.0D-08   3.6D-07
-    0.0D+00   0.0D+00   0.0D+00   4.5D-07   2.0D-07   7.7D-08   7.9D-08   3.6D-07   1.6D-07   2.6D-07
-    0.0D+00   0.0D+00   4.9D-07   2.1D-07   3.2D-07   3.4D-07   3.2D-07   3.9D-07   7.0D-08   4.3D-07
-    0.0D+00   2.9D-07   4.7D-07   4.0D-08   0.0D+00   2.0D-07   2.0D-07   1.0D-07   1.0D-07   4.0D-07
-    0.0D+00   4.0D-07   1.0D-07   4.0D-07   3.0D-07   3.0D-07   3.0D-07   2.0D-07   4.0D-07   2.0D-07
-    0.0D+00   2.9D-07   4.7D-07   4.0D-08   0.0D+00   2.0D-07   2.0D-07   1.0D-07   1.0D-07   4.0D-07
-    0.0D+00   0.0D+00   4.9D-07   2.1D-07   3.2D-07   3.4D-07   3.2D-07   3.9D-07   7.0D-08   4.3D-07
-    0.0D+00   0.0D+00   0.0D+00   4.5D-07   2.0D-07   7.7D-08   7.9D-08   3.6D-07   1.6D-07   2.6D-07
-    0.0D+00   0.0D+00   0.0D+00   0.0D+00   3.7D-07   4.5D-07   5.5D-08   3.3D-07   3.0D-08   3.6D-07
-    0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   5.8D-08   3.2D-07   5.3D-08   3.9D-07   4.6D-07
-    0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   2.1D-09   1.4D-08   5.0D-08   1.4D-07
-    0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   3.7D-11   2.8D-10   1.2D-09
-\end{verbatim}
 
-Se puede usar solo $R$ o $L$ para hacer la evolución
+%la primer entrada es  la probabilidad de quilibrio. Compararemos con $N=10$\\
+%
+%\begin{verbatim}
+%--> IsN10C
+%
+%IsN10C = [11x11 double]
+%
+%0.   0.     0.       0.         0.         0.00002    0.0001     0.000293   0.000657   0.001248   0.002117
+%0.   0.     0.       0.         0.000006   0.000027   0.000068   0.000137   0.000238   0.000372   0.000543
+%0.   0.     0.       0.000125   0.00045    0.001011   0.001815   0.002852   0.004096   0.005519   0.007088
+%0.   0.     0.0025   0.00675    0.012175   0.018334   0.024892   0.031595   0.038253   0.044731   0.050929
+%0.   0.05   0.09     0.121875   0.14715    0.167064   0.182624   0.194646   0.203795   0.21061    0.215532
+%1.   0.9    0.815    0.7425     0.680437   0.627108   0.581101   0.541247   0.506576   0.476279   0.449684
+%0.   0.05   0.09     0.121875   0.14715    0.167064   0.182624   0.194646   0.203795   0.21061    0.215532
+%0.   0.     0.0025   0.00675    0.012175   0.018334   0.024892   0.031595   0.038253   0.044731   0.050929
+%0.   0.     0.       0.000125   0.00045    0.001011   0.001815   0.002852   0.004096   0.005519   0.007088
+%0.   0.     0.       0.         0.000006   0.000027   0.000068   0.000137   0.000238   0.000372   0.000543
+%0.   0.     0.       0.         0.         0.         0.         0.000001   0.000003   0.000008   0.000016
+%
+%--> WN10C
+%
+%WN10C = [10x11 double]
+%
+%0.   0.     0.       0.         0.0000031   0.0000144   0.0000397   0.0000854   0.0001576   0.0002621   0.0004039
+%0.   0.     0.       0.000125   0.0004531   0.001028    0.0018681   0.0029744   0.0043356   0.0059324   0.0077407
+%0.   0.     0.0025   0.00675    0.012175    0.0183377   0.0249086   0.0316427   0.0383606   0.0449337   0.0512724
+%0.   0.05   0.09     0.121875   0.14715     0.1670656   0.1826314   0.1946689   0.203847    0.2107102   0.2157021
+%1.   0.9    0.815    0.7425     0.6804375   0.6271087   0.5811044   0.5412571   0.5065983   0.4763232   0.4497619
+%0.   0.05   0.09     0.121875   0.14715     0.1670656   0.1826314   0.1946688   0.2038468   0.2107098   0.215701
+%0.   0.     0.0025   0.00675    0.012175    0.0183375   0.0249077   0.0316401   0.0383544   0.0449211   0.05125
+%0.   0.     0.       0.000125   0.00045     0.0010141   0.0018309   0.0028971   0.0041975   0.0057102   0.0074094
+%0.   0.     0.       0.         0.0000063   0.0000283   0.0000769   0.0001627   0.0002954   0.0004833   0.0007329
+%0.   0.     0.       0.         0.          0.0000002   0.0000009   0.0000028   0.0000068   0.000014    0.0000257
+%\end{verbatim}
+%
+%Vemos que en las primeras 4 columnas, que son las probabilidades son iguales, después difieren. \textbf{Tengo que revisar la presición al escribir los archivos, para Ising no use notación cientifica}
+%
+%
+% 
+%\begin{verbatim}
+%    --> IsN14C(:,1:10)
+%    
+%    ans = [15x10 double]
+%    
+%    0.   0.         0.         0.         0.         0.         0.         0.         0.         0.000001
+%    0.   0.         0.         0.         0.         0.         0.         0.         0.         0.
+%    0.   0.         0.         0.         0.         0.         0.         0.000001   0.000003   0.000005
+%    0.   0.         0.         0.         0.000002   0.000008   0.000021   0.000046   0.000085   0.000142
+%    0.   0.         0.         0.000046   0.000169   0.000393   0.000731   0.001191   0.001774   0.00248
+%    0.   0.         0.001276   0.003553   0.006605   0.010243   0.014309   0.018674   0.023234   0.027902
+%    0.   0.035714   0.066327   0.09252    0.114887   0.133941   0.150126   0.163829   0.175384   0.185081
+%    1.   0.928571   0.864796   0.807762   0.756674   0.710832   0.669625   0.632518   0.59904    0.568779
+%    0.   0.035714   0.066327   0.09252    0.114887   0.133941   0.150126   0.163829   0.175384   0.185081
+%    0.   0.         0.001276   0.003553   0.006605   0.010243   0.014309   0.018674   0.023234   0.027902
+%    0.   0.         0.         0.000046   0.000169   0.000393   0.000731   0.001191   0.001774   0.00248
+%    0.   0.         0.         0.         0.000002   0.000008   0.000021   0.000046   0.000085   0.000142
+%    0.   0.         0.         0.         0.         0.         0.         0.000001   0.000003   0.000005
+%    0.   0.         0.         0.         0.         0.         0.         0.         0.         0.
+%    0.   0.         0.         0.         0.         0.         0.         0.         0.         0.
+%    
+%    --> WN14C(:,1:10)
+%    
+%    ans = [14x10 double]
+%    
+%    0.   0.          0.          0.          0.          0.          1.038D-09   6.818D-09   2.561D-08   7.219D-08
+%    0.   0.          0.          0.          0.          5.810D-08   0.0000003   0.0000011   0.0000026   0.0000055
+%    0.   0.          0.          0.          0.0000016   0.0000076   0.0000211   0.0000457   0.000085    0.0001424
+%    0.   0.          0.          0.0000456   0.0001692   0.0003931   0.0007311   0.0011906   0.0017742   0.0024803
+%    0.   0.          0.0012755   0.0035532   0.0066053   0.0102427   0.0143087   0.0186744   0.0232341   0.0279016
+%    0.   0.0357143   0.0663265   0.09252     0.114887    0.1339408   0.1501262   0.1638291   0.1753839   0.1850806
+%    1.   0.9285714   0.8647959   0.8077624   0.7566737   0.7108317   0.6696253   0.6325182   0.5990404   0.5687792
+%    0.   0.0357143   0.0663265   0.09252     0.114887    0.1339408   0.1501262   0.1638291   0.1753839   0.1850806
+%    0.   0.          0.0012755   0.0035532   0.0066053   0.0102427   0.0143087   0.0186744   0.0232341   0.0279016
+%    0.   0.          0.          0.0000456   0.0001692   0.0003931   0.0007311   0.0011906   0.0017742   0.0024803
+%    0.   0.          0.          0.          0.0000016   0.0000076   0.0000211   0.0000457   0.000085    0.0001424
+%    0.   0.          0.          0.          0.          5.810D-08   0.0000003   0.0000011   0.0000026   0.0000055
+%    0.   0.          0.          0.          0.          0.          2.075D-09   1.353D-08   5.040D-08   0.0000001
+%    0.   0.          0.          0.          0.          0.          0.          3.706D-11   2.779D-10   1.173D-09
+%    
+%    
+%    --> abs(WN14C(:,1:10)-IsN14C(2:15,1:10))
+%    
+%    ans = [14x10 double]
+%    
+%    0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   1.0D-09   6.8D-09   2.6D-08   7.2D-08
+%    0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   5.8D-08   3.2D-07   5.9D-08   3.7D-07   5.3D-07
+%    0.0D+00   0.0D+00   0.0D+00   0.0D+00   3.7D-07   4.5D-07   5.5D-08   3.3D-07   3.0D-08   3.6D-07
+%    0.0D+00   0.0D+00   0.0D+00   4.5D-07   2.0D-07   7.7D-08   7.9D-08   3.6D-07   1.6D-07   2.6D-07
+%    0.0D+00   0.0D+00   4.9D-07   2.1D-07   3.2D-07   3.4D-07   3.2D-07   3.9D-07   7.0D-08   4.3D-07
+%    0.0D+00   2.9D-07   4.7D-07   4.0D-08   0.0D+00   2.0D-07   2.0D-07   1.0D-07   1.0D-07   4.0D-07
+%    0.0D+00   4.0D-07   1.0D-07   4.0D-07   3.0D-07   3.0D-07   3.0D-07   2.0D-07   4.0D-07   2.0D-07
+%    0.0D+00   2.9D-07   4.7D-07   4.0D-08   0.0D+00   2.0D-07   2.0D-07   1.0D-07   1.0D-07   4.0D-07
+%    0.0D+00   0.0D+00   4.9D-07   2.1D-07   3.2D-07   3.4D-07   3.2D-07   3.9D-07   7.0D-08   4.3D-07
+%    0.0D+00   0.0D+00   0.0D+00   4.5D-07   2.0D-07   7.7D-08   7.9D-08   3.6D-07   1.6D-07   2.6D-07
+%    0.0D+00   0.0D+00   0.0D+00   0.0D+00   3.7D-07   4.5D-07   5.5D-08   3.3D-07   3.0D-08   3.6D-07
+%    0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   5.8D-08   3.2D-07   5.3D-08   3.9D-07   4.6D-07
+%    0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   2.1D-09   1.4D-08   5.0D-08   1.4D-07
+%    0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   0.0D+00   3.7D-11   2.8D-10   1.2D-09
+%\end{verbatim}
+
 
 
 \subsection{Versión cuántica}
@@ -344,135 +402,152 @@ Ahora el bloque de $0.5$ de $R$ o $L$ (sólo lo he probado con $R$) será rempla
 
 donde $a= \frac{1}{\sqrt{2}}.$
 
+
+El paso elemental con los operadores de kraus es 
+
 \begin{equation}
-	\rho (t+1) = \frac{1}{N} \left( \sum_{j=2}^{N-1} U^j \rho (t)(U^j)^\dagger + 2\rho(t) \right)
+ \M{}{\mathcal{Q}}{} : \quad	\rho (t+1) = \frac{1}{N} \left( \sum_{j=2}^{N-1} U^j \rho (t)(U^j)^\dagger + 2\rho(t) \right)
 \end{equation}
 
-Primero comparamos los vectores de probabilidad usando $H$.
-
-\begin{verbatim}
---> IsN14H(:,1:10)
-
-ans = [15x10 double]
-
-0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
-0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
-0.   0.        0.        0.        0.        0.        0.        1.0D-06   2.0D-06   4.0D-06
-0.   0.        0.        0.        2.0D-06   7.0D-06   0.00002   0.00004   0.00007   0.00011
-0.   0.        0.        0.00005   0.00016   0.00035   0.00062   0.00096   0.00137   0.00183
-0.   0.        0.00128   0.00337   0.00597   0.00887   0.01193   0.01504   0.01817   0.02125
-0.   0.03571   0.06378   0.08614   0.10424   0.1191    0.13147   0.14192   0.15086   0.15859
-1.   0.92857   0.8699    0.82088   0.77926   0.74335   0.71193   0.68407   0.65908   0.63644
-0.   0.03571   0.06378   0.08614   0.10424   0.1191    0.13147   0.14192   0.15086   0.15859
-0.   0.        0.00128   0.00337   0.00597   0.00887   0.01193   0.01504   0.01817   0.02125
-0.   0.        0.        0.00005   0.00016   0.00035   0.00062   0.00096   0.00137   0.00183
-0.   0.        0.        0.        2.0D-06   7.0D-06   0.00002   0.00004   0.00007   0.00011
-0.   0.        0.        0.        0.        0.        0.        1.0D-06   2.0D-06   4.0D-06
-0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
-0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
-
---> WN14H(:,1:10)
-
-ans = [14x10 double]
-
-0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
-0.   0.        0.        0.        0.        5.8D-08   3.1D-07   9.4D-07   2.2D-06   4.4D-06
-0.   0.        0.        0.        1.6D-06   7.1D-06   0.00002   0.00004   0.00007   0.00011
-0.   0.        0.        0.00005   0.00016   0.00035   0.00062   0.00096   0.00137   0.00183
-0.   0.        0.00128   0.00337   0.00597   0.00887   0.01193   0.01504   0.01816   0.02125
-0.   0.03571   0.06378   0.08614   0.10424   0.11909   0.13147   0.14192   0.15086   0.15859
-1.   0.92857   0.8699    0.82088   0.77926   0.74335   0.71193   0.68407   0.65908   0.63644
-0.   0.03571   0.06378   0.08614   0.10424   0.11909   0.13147   0.14192   0.15086   0.15859
-0.   0.        0.00128   0.00337   0.00597   0.00887   0.01193   0.01504   0.01816   0.02125
-0.   0.        0.        0.00005   0.00016   0.00035   0.00062   0.00096   0.00137   0.00183
-0.   0.        0.        0.        1.6D-06   7.1D-06   0.00002   0.00004   0.00007   0.00011
-0.   0.        0.        0.        0.        5.8D-08   3.0D-07   9.2D-07   2.2D-06   4.3D-06
-0.   0.        0.        0.        0.        0.        2.1D-09   1.3D-08   4.4D-08   1.1D-07
-0.   0.        0.        0.        0.        0.        0.        7.4D-11   5.2D-10   2.0D-09
-\end{verbatim}
-
-\newpage 
-Vectores de probabilidad usando $S$.
-
-
-\begin{verbatim}
---> IsN14S(:,1:10)
-
-ans = [15x10 double]
-
-0.   0.        0.        0.        0.        0.        0.        0.        0.        1.0D-06
-0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
-0.   0.        0.        0.        0.        0.        0.        1.0D-06   3.0D-06   7.0D-06
-0.   0.        0.        0.        2.0D-06   8.0D-06   0.00002   0.00005   0.00011   0.00019
-0.   0.        0.        0.00005   0.00018   0.00044   0.00086   0.00146   0.00227   0.0033
-0.   0.        0.00128   0.00374   0.00727   0.01175   0.01703   0.02297   0.02942   0.03624
-0.   0.03571   0.06888   0.09915   0.12633   0.1503    0.17103   0.18861   0.20315   0.21483
-1.   0.92857   0.85969   0.79413   0.73244   0.67502   0.62211   0.57381   0.5301    0.49086
-0.   0.03571   0.06888   0.09915   0.12633   0.1503    0.17103   0.18861   0.20315   0.21483
-0.   0.        0.00128   0.00374   0.00727   0.01175   0.01703   0.02297   0.02942   0.03624
-0.   0.        0.        0.00005   0.00018   0.00044   0.00086   0.00146   0.00227   0.0033
-0.   0.        0.        0.        2.0D-06   8.0D-06   0.00002   0.00005   0.00011   0.00019
-0.   0.        0.        0.        0.        0.        0.        1.0D-06   3.0D-06   7.0D-06
-0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
-0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
-
---> WN14S(:,1:10)
-
-ans = [14x10 double]
-
-0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
-0.   0.        0.        0.        0.        5.8D-08   3.5D-07   1.2D-06   3.2D-06   7.1D-06
-0.   0.        0.        0.        1.6D-06   8.0D-06   0.00002   0.00005   0.00011   0.00019
-0.   0.        0.        0.00005   0.00018   0.00044   0.00086   0.00146   0.00227   0.0033
-0.   0.        0.00128   0.00374   0.00727   0.01175   0.01703   0.02297   0.02942   0.03624
-0.   0.03571   0.06888   0.09916   0.12633   0.1503    0.17103   0.18861   0.20315   0.21483
-1.   0.92857   0.85969   0.79413   0.73244   0.67502   0.62211   0.57381   0.5301    0.49086
-0.   0.03571   0.06888   0.09916   0.12633   0.1503    0.17103   0.18861   0.20315   0.21483
-0.   0.        0.00128   0.00374   0.00727   0.01175   0.01703   0.02297   0.02942   0.03624
-0.   0.        0.        0.00005   0.00018   0.00044   0.00086   0.00146   0.00227   0.0033
-0.   0.        0.        0.        1.6D-06   8.0D-06   0.00002   0.00005   0.00011   0.00019
-0.   0.        0.        0.        0.        5.8D-08   3.4D-07   1.2D-06   3.1D-06   6.9D-06
-0.   0.        0.        0.        0.        0.        2.1D-09   1.4D-08   5.7D-08   1.7D-07
-0.   0.        0.        0.        0.        0.        0.        7.4D-11   5.9D-10   2.6D-09
-\end{verbatim}
-
-
-
+Comparando el modelo de Ising con la dinámica de Glauber en la base de caminantes y trazando sobre el segundo camiante con esta propuesta de extensión cuántica  para el camiante.\textbf{}
 
 
 \begin{figure}[h]
 	\centering
-	\begin{minipage}{0.48\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{../IsingAndWaker/fig/ProbSHCN14wt5}
-		\label{fig:ProbSHCN14t5}
-	\end{minipage}
-	\hfill
-	\begin{minipage}{0.48\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{../IsingAndWaker/fig/ProbSHCN14wt5ylog}
-		\label{fig:ProbSHCN14t5ylog}
-	\end{minipage}
-	\caption{Probalidad para $N=14$ en el tiempo $t=5$.}
+	\includegraphics[width=0.9\linewidth]{fig/IsingvsWalkerN14t14}
+	\caption{Caminante desde  Ising vs el caminante como proceso estocastico y unos operadores de kraus locales. }
+	\label{fig:globalvsisingn14prob}
 \end{figure}
 
 
 
-\begin{figure}[h]
-	\centering
-	\begin{minipage}{0.48\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{../IsingAndWaker/fig/ProbSHCN100wt47}
-		\label{fig:ProbSHCN14t5}
-	\end{minipage}
-	\hfill
-	\begin{minipage}{0.48\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{../IsingAndWaker/fig/ProbSHCN100wt47ylog}
-		\label{fig:ProbSHCN14t5ylog}
-	\end{minipage}
-	\caption{Probalidad para $N=100$ en el tiempo $t=46$.}
-\end{figure}
+
+
+%Primero comparamos los vectores de probabilidad usando $H$.
+%
+%\begin{verbatim}
+%--> IsN14H(:,1:10)
+%
+%ans = [15x10 double]
+%
+%0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
+%0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
+%0.   0.        0.        0.        0.        0.        0.        1.0D-06   2.0D-06   4.0D-06
+%0.   0.        0.        0.        2.0D-06   7.0D-06   0.00002   0.00004   0.00007   0.00011
+%0.   0.        0.        0.00005   0.00016   0.00035   0.00062   0.00096   0.00137   0.00183
+%0.   0.        0.00128   0.00337   0.00597   0.00887   0.01193   0.01504   0.01817   0.02125
+%0.   0.03571   0.06378   0.08614   0.10424   0.1191    0.13147   0.14192   0.15086   0.15859
+%1.   0.92857   0.8699    0.82088   0.77926   0.74335   0.71193   0.68407   0.65908   0.63644
+%0.   0.03571   0.06378   0.08614   0.10424   0.1191    0.13147   0.14192   0.15086   0.15859
+%0.   0.        0.00128   0.00337   0.00597   0.00887   0.01193   0.01504   0.01817   0.02125
+%0.   0.        0.        0.00005   0.00016   0.00035   0.00062   0.00096   0.00137   0.00183
+%0.   0.        0.        0.        2.0D-06   7.0D-06   0.00002   0.00004   0.00007   0.00011
+%0.   0.        0.        0.        0.        0.        0.        1.0D-06   2.0D-06   4.0D-06
+%0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
+%0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
+%
+%--> WN14H(:,1:10)
+%
+%ans = [14x10 double]
+%
+%0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
+%0.   0.        0.        0.        0.        5.8D-08   3.1D-07   9.4D-07   2.2D-06   4.4D-06
+%0.   0.        0.        0.        1.6D-06   7.1D-06   0.00002   0.00004   0.00007   0.00011
+%0.   0.        0.        0.00005   0.00016   0.00035   0.00062   0.00096   0.00137   0.00183
+%0.   0.        0.00128   0.00337   0.00597   0.00887   0.01193   0.01504   0.01816   0.02125
+%0.   0.03571   0.06378   0.08614   0.10424   0.11909   0.13147   0.14192   0.15086   0.15859
+%1.   0.92857   0.8699    0.82088   0.77926   0.74335   0.71193   0.68407   0.65908   0.63644
+%0.   0.03571   0.06378   0.08614   0.10424   0.11909   0.13147   0.14192   0.15086   0.15859
+%0.   0.        0.00128   0.00337   0.00597   0.00887   0.01193   0.01504   0.01816   0.02125
+%0.   0.        0.        0.00005   0.00016   0.00035   0.00062   0.00096   0.00137   0.00183
+%0.   0.        0.        0.        1.6D-06   7.1D-06   0.00002   0.00004   0.00007   0.00011
+%0.   0.        0.        0.        0.        5.8D-08   3.0D-07   9.2D-07   2.2D-06   4.3D-06
+%0.   0.        0.        0.        0.        0.        2.1D-09   1.3D-08   4.4D-08   1.1D-07
+%0.   0.        0.        0.        0.        0.        0.        7.4D-11   5.2D-10   2.0D-09
+%\end{verbatim}
+%
+%\newpage 
+%Vectores de probabilidad usando $S$.
+%
+%
+%\begin{verbatim}
+%--> IsN14S(:,1:10)
+%
+%ans = [15x10 double]
+%
+%0.   0.        0.        0.        0.        0.        0.        0.        0.        1.0D-06
+%0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
+%0.   0.        0.        0.        0.        0.        0.        1.0D-06   3.0D-06   7.0D-06
+%0.   0.        0.        0.        2.0D-06   8.0D-06   0.00002   0.00005   0.00011   0.00019
+%0.   0.        0.        0.00005   0.00018   0.00044   0.00086   0.00146   0.00227   0.0033
+%0.   0.        0.00128   0.00374   0.00727   0.01175   0.01703   0.02297   0.02942   0.03624
+%0.   0.03571   0.06888   0.09915   0.12633   0.1503    0.17103   0.18861   0.20315   0.21483
+%1.   0.92857   0.85969   0.79413   0.73244   0.67502   0.62211   0.57381   0.5301    0.49086
+%0.   0.03571   0.06888   0.09915   0.12633   0.1503    0.17103   0.18861   0.20315   0.21483
+%0.   0.        0.00128   0.00374   0.00727   0.01175   0.01703   0.02297   0.02942   0.03624
+%0.   0.        0.        0.00005   0.00018   0.00044   0.00086   0.00146   0.00227   0.0033
+%0.   0.        0.        0.        2.0D-06   8.0D-06   0.00002   0.00005   0.00011   0.00019
+%0.   0.        0.        0.        0.        0.        0.        1.0D-06   3.0D-06   7.0D-06
+%0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
+%0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
+%
+%--> WN14S(:,1:10)
+%
+%ans = [14x10 double]
+%
+%0.   0.        0.        0.        0.        0.        0.        0.        0.        0.
+%0.   0.        0.        0.        0.        5.8D-08   3.5D-07   1.2D-06   3.2D-06   7.1D-06
+%0.   0.        0.        0.        1.6D-06   8.0D-06   0.00002   0.00005   0.00011   0.00019
+%0.   0.        0.        0.00005   0.00018   0.00044   0.00086   0.00146   0.00227   0.0033
+%0.   0.        0.00128   0.00374   0.00727   0.01175   0.01703   0.02297   0.02942   0.03624
+%0.   0.03571   0.06888   0.09916   0.12633   0.1503    0.17103   0.18861   0.20315   0.21483
+%1.   0.92857   0.85969   0.79413   0.73244   0.67502   0.62211   0.57381   0.5301    0.49086
+%0.   0.03571   0.06888   0.09916   0.12633   0.1503    0.17103   0.18861   0.20315   0.21483
+%0.   0.        0.00128   0.00374   0.00727   0.01175   0.01703   0.02297   0.02942   0.03624
+%0.   0.        0.        0.00005   0.00018   0.00044   0.00086   0.00146   0.00227   0.0033
+%0.   0.        0.        0.        1.6D-06   8.0D-06   0.00002   0.00005   0.00011   0.00019
+%0.   0.        0.        0.        0.        5.8D-08   3.4D-07   1.2D-06   3.1D-06   6.9D-06
+%0.   0.        0.        0.        0.        0.        2.1D-09   1.4D-08   5.7D-08   1.7D-07
+%0.   0.        0.        0.        0.        0.        0.        7.4D-11   5.9D-10   2.6D-09
+%\end{verbatim}
+%
+%
+%
+%
+%
+%\begin{figure}[h]
+%	\centering
+%	\begin{minipage}{0.48\textwidth}
+%		\centering
+%		\includegraphics[width=\linewidth]{../IsingAndWaker/fig/ProbSHCN14wt5}
+%		\label{fig:ProbSHCN14t5}
+%	\end{minipage}
+%	\hfill
+%	\begin{minipage}{0.48\textwidth}
+%		\centering
+%		\includegraphics[width=\linewidth]{../IsingAndWaker/fig/ProbSHCN14wt5ylog}
+%		\label{fig:ProbSHCN14t5ylog}
+%	\end{minipage}
+%	\caption{Probalidad para $N=14$ en el tiempo $t=5$.}
+%\end{figure}
+%
+%
+%
+%\begin{figure}[h]
+%	\centering
+%	\begin{minipage}{0.48\textwidth}
+%		\centering
+%		\includegraphics[width=\linewidth]{../IsingAndWaker/fig/ProbSHCN100wt47}
+%		\label{fig:ProbSHCN14t5}
+%	\end{minipage}
+%	\hfill
+%	\begin{minipage}{0.48\textwidth}
+%		\centering
+%		\includegraphics[width=\linewidth]{../IsingAndWaker/fig/ProbSHCN100wt47ylog}
+%		\label{fig:ProbSHCN14t5ylog}
+%	\end{minipage}
+%	\caption{Probalidad para $N=100$ en el tiempo $t=46$.}
+%\end{figure}
 
 %\begin{figure}
 %	\centering
@@ -490,8 +565,10 @@ ans = [14x10 double]
 %	\label{fig:var2n100}
 %\end{figure}
 
+\vfill
 
-\section{Otra puesta de extensión cuántica}
+
+\section{Otra propuesta de extensión cuántica}
 
 Queremos un conjuento de operadores que no nos limite al tamaño del modelo de  Ising (número de spins). La propuesta es  3 operadores de Kraus.
 
@@ -518,95 +595,94 @@ Queremos un conjuento de operadores que no nos limite al tamaño del modelo de  
 
 Idealmente  son matrices cuadradas de dimensión par para que en $K_1$ tenga los bloques con operadores $X$ de $2 \times 2 $ Hadamard o S,  y $K_2$ tena un operador menos por el desplazamiento en una entrada. Con $p_{nm}$ como la probabilidad de camiante de no moverse, y tiene la restricción $p_{nm} \in [0.5,1]$ 
 
+
+
 El proceso estocastico asociado a estos operadores de Kraus es es un camiante perezoso que podemos relacionar con una cadena de spins de tamaño $N$ con las probabilidades  de no moverse $P_{nm} = \frac{N-1}{N}$ y de moverse a los lados  $PmL =PmR = \frac{1}{2N}$
 
-\begin{figure}[h]
+
+
+
+\begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/GlobalvsIsingN10prob}
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/GlobalvsIsingN10prob}
 	\caption{Caminante desde  Ising vs el caminante como proceso estocastico y unos operadores de kraus globales. }
 	\label{fig:globalvsisingn10prob}
 \end{figure}
 
+
+
+
 Con estos operadores de Kraus el camiante más velóz que podemos tener es el que no se mueve a mitad de las veces ($P_{nm}=0.5$), el sistema en spins que corresponde.\\
+
 
 Voy a mostrar las 3 distribución de probabilidad  para $N= 2$, $10$, $20$  para diferentes tiempos (en pasos elementales).
 
-\begin{figure}[h]
+\vspace{5cm}
+
+\begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/ProbNqb2_t198}
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/ProbNqb2_t198}
 	\caption{Caminantes que correspoenden a un sistema de 2 spines(si fuera posible).}
 	\label{fig:probnqb2t198}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/ProbNqb10_t99}
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/ProbNqb10_t99}
 	\caption{Caminantes que correspondenaun sistema de 20 spins.}
 	\label{fig:probnqb10t99}
 \end{figure}
 
+\vfill
 
-\begin{figure}[h]
+\begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/ProbNqb20_t245}
+	\includegraphics[width=0.85\linewidth]{../LazzyWalker/fig/ProbNqb20_t245}
 	\caption{Caminantes que corresponden a un sistema de 20 spines.}
 	\label{fig:probnqb20t245}
 \end{figure}
 
 
-Si la distribución de probabilidad del los camiantes tiene la forma $c_1\exp{-c_2  {|x|}^{c_3}}$ debería ser una recta en la fig. \ref{fig:trydistnqb2t198}.
 
-\begin{figure}[h]
+No sé que distribuciones se ajusta a los camiantes. \\
+
+Simulando pasos en el tiempo del orden de pasos de Monte-Carlo tomando $Nqb$ como el caminante perezoso que corresponde al respectivo tamaño de la cadena.\\
+
+
+
+\begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/trydistNqb2_t198}
-	\caption{}
-	\label{fig:trydistnqb2t198}
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/DesviacionN10-N50Mts}
+	\caption{Desviación estantar para $N = 10,50$ en pasos de tiempo de Monte-Carlo}
+	\label{fig:desviacionn10-n50mts}
 \end{figure}
 
 
-No sé que distribuciones se ajusta a los camiantes. 
+El ajuste se realiza con algo de la forma $f(x) = a x^b$  ajustando desde 2 pasos de Monte-Carlo en adelante. 
 
-\newpage
-
-Voy a pasar a poner figuras de la desviación estandar intentado ajustar 
-una función de la forma $a x^{b}$ para posteriormente graficar $b$ vs $Nqb$ repesentando $Nqb$ el caminante correspondiente a una cadena de ese número de spins.\\
-
-Para $Nqb = 10$ y  $28$ . 
-
-
-\begin{figure}[h]
+\begin{table}[h!]
 	\centering
-	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/fitdesNqb10}
-	\caption{Desviación estandar para N = 10 y su ajuste }
-	\label{fig:fitdesnqb10}
+	\begin{tabular}{|c||c|c|}
+		\hline
+		& $a$ & $b$ \\	\hline \hline
+		SyH	& 1.24897   & 0.525023 \\ 	\hline
+		Clásico	& 1 & 0.5  \\   \hline
+		Hadamard	&  0.793918  & 0.490965  \\    \hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+	\centering
+     \includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/fitDesN50t2-50mts}
+	\caption{Desviación para los 3 mapas y sus ajustes.}
+	\label{fig:desviacionn10-n50mts}
 \end{figure}
 
+\hfill
 
-\begin{figure}[h]
-	\centering
-	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/fitdesNqb28}
-	\caption{Desviación estandar para N = 28 y su ajuste}
-	\label{fig:fitdesnqb28}
-\end{figure}
-
-\newpage
-
-Graficando como cambia $b$ conforme aumentamos Nqb.\\
-
-
-\begin{figure}[h]
-	\centering
-	\includegraphics[width=0.8\linewidth]{../LazzyWalker/fig/BvsNqb}
-	\caption{Comparación de B vs qué tan perezoso es el caminante}
-	\label{fig:bvsnqb}
-\end{figure}
-
-
-
-
-
-
-
-
+\begin{itemize}
+	\item Aun no tengo claro que hacer las coliciones
+	\item duda: H es asimetrico en  Ising? osea, llega más a estado  $\ket{0}$ que al estado $\ket{2^{N-1}}$ o al revez?
+\end{itemize}
 
 

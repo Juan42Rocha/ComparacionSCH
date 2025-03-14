@@ -24,8 +24,8 @@ grand('setsd',int(getdate('s')));
 //   Definition of parameters
 // ==========================
 Nqb   = 10;             // Numerode qbits
-Ncase = 'S'
-Mts   = 30 ;
+Ncase = 'C'
+Mts   = 3 ;
 
 dim   = 2^Nqb;          // Dimension del vec
 nstep = Mts*Nqb;         // numero de pasos mc
@@ -165,10 +165,6 @@ magnetizacion(1) = getDomain(Rho,basisMagnetic);
        end // end convex operation
        Rho = tmps / Nqb;
 
-       if(modulo((n-1),Nqb ))==0 then;
-   //       Probvec(:,(n-1)/Nqb +1) = diag(Rho);
-          mprintf("avance "+string((n-1)/Nqb/Mts)+"\n")
-       end
 
        //compute observables
        trRho(n)     = getTrace(Rho);
@@ -180,9 +176,17 @@ magnetizacion(1) = getDomain(Rho,basisMagnetic);
        Hammin(n) = getDomain(Rho,basisHammin);
        Probvec(:,n) = diag(Rho);
        walkers($+1) = allwalks(diag(Rho),Nqb);
-       Probwalk(:,n) = psutrace(walkers(n),Nqb);    
-     end // end time evolution
+       Probwalk(:,n) = psutrace(walkers(n),Nqb);
+      // pause
 
+       if(modulo((n-1),Nqb ))==0 then;
+   //       Probvec(:,(n-1)/Nqb +1) = diag(Rho);
+          mprintf("avance "+string((n-1)/Nqb/Mts)+"\n")
+          pause
+       end
+
+     end // end time evolution
+pause
 // ===== save  =====
   // 
    unt = file('open', filename, 'unknown');

@@ -4,17 +4,17 @@
 // w1 sin ising
 //
 
-exec('../../QInfLib/LCFuct.sci',-2)
-exec('../../QInfLib/Map3qb.sci',-2)
+exec('../../QInfLib/WkFunct.sci',-2)
+
 
 //Ns = [10,12,14,100];
 //for k= 1:4;
-N = 10;
-folderW = "/../data/w1/"
-folderI = "/../data/N"+string(N)+"/";
+N = 8;
+folderW = "../data/w1/"
+folderI = "../data/N"+string(N)+"/";
 
 //Pv_w1C_N10_Mts1_0000011111
-fI = string(N)+"_Mts60_0000011111.ou"
+fI = string(N)+"_Mts30_00001111.ou"
 
 
 ps= fscanfMat(folderI+"Pv_w1S_N"+fI)
