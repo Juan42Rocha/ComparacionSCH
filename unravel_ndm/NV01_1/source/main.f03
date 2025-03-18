@@ -36,6 +36,7 @@
  integer( i4b )      :: modeInitstate    ! (0-2)
  integer( i4b )      :: modeSelection    ! (0-4)
  character( len=25 ) :: char_bnry_in     ! Init state 
+ character( len=1 )  :: Ncase            ! Case of simulation 
 
  character(:), allocatable :: char_bnry  ! Actual init state for each realiz.
  integer( i4b )      :: outSamSize(4)    ! Sample sizes for output
@@ -43,7 +44,7 @@
 !                                                   Variables initialized once
 ! -----------------------------------------------------------------------------
  integer( i4b ),     allocatable :: domain_Basis  ( : )
- integer( i4b ),     allocatable :: mu_basis      ( : )
+ integer( i4b ),     allocatable :: mu_Basis      ( : )
  integer( i4b ),     allocatable :: rndUKF        ( : )
  integer( i4b )                  :: dimH, npart
  real( wp )                      :: rateProj         ! numProjections/Nqb
@@ -79,11 +80,20 @@
 
 !                                     Load parameters from file "parameters.dat"
 ! -----------------------------------------------------------------------------
- NAMELIST /list_of_pars/ Nqb, maxTime,  maxRealizations, numProjections,      &
+ NAMELIST /list_of_pars/ Nqb, maxTime, maxRealizations, Ncase, numProjections,&
                          modeInitstate, modeSelection,   char_bnry_in
  open(  11, file='parameters.dat', status='old' )
  read(  11, NML= list_of_pars )
  close( 11 )
+  
+!                                                check Ncase and numProjections
+! -----------------------------------------------------------------------------
+ if( (Ncase .EQ. "H") .OR. (Ncase .EQ. "S") ) then
+    numProjections = 0
+ else if ( Ncase .EQ. "C" ) then
+    numProjections = Nqb
+ end if
+
 
 !                              select random initial state (not fixed or fixed)
 ! -----------------------------------------------------------------------------
@@ -193,7 +203,7 @@
    call timeEvolution_of_Psi( Nqb     , equireached, modeSelection ,           &
                               maxTime , rateProj   , domain_Basis  , mu_Basis ,& 
                               ket_Psi , domains    , magnetization2, coherence,&
-                              rndUKF  , ProbabilityDistribution    )
+                              rndUKF  , ProbabilityDistribution , Ncase  )
 
  end do 
  call save_Data()
@@ -220,7 +230,7 @@
    call timeEvolution_of_Psi( Nqb     , equireached, modeSelection ,           &
                               maxTime , rateProj   , domain_Basis  , mu_Basis ,& 
                               ket_Psi , domains    , magnetization2, coherence,&
-                              rndUKF  , ProbabilityDistribution    )
+                              rndUKF  , ProbabilityDistribution, Ncase    )
 
  end do
 !do i = 1, maxTime
@@ -248,7 +258,7 @@
    call timeEvolution_of_Psi( Nqb     , equireached, modeSelection ,           &
                               maxTime , rateProj   , domain_Basis  , mu_Basis ,& 
                               ket_Psi , domains    , magnetization2, coherence,&
-                              rndUKF  , ProbabilityDistribution    )
+                              rndUKF  , ProbabilityDistribution, Ncase    )
 
  end do
 !do i = 1, maxTime
@@ -276,7 +286,7 @@
    call timeEvolution_of_Psi( Nqb     , equireached, modeSelection ,           &
                               maxTime , rateProj   , domain_Basis  , mu_Basis ,& 
                               ket_Psi , domains    , magnetization2, coherence,&
-                              rndUKF  , ProbabilityDistribution    )
+                              rndUKF  , ProbabilityDistribution, Ncase    )
 
  end do
 !do i = 1, maxTime
@@ -304,6 +314,7 @@ CONTAINS
     print '(A,I2)',  '# No. of qubits in the chain Nqb = ',Nqb
     print '(A,I3)',  '# No. of MC time steps: maxTime  = ',maxTime
     print '(A,I8)',  '# No. of realizations            = ',maxRealizations
+    print '(A)'   ,  '# Ncase of simulation            = '//Ncase
     print '(A,F6.3)','# Rate of global Projections     = ',numProjections
     print '(A,I2)',  '# mode Init. state               = ',modeInitstate
     print '(A,I2)',  '# Selection mode                 = ',modeSelection
@@ -315,7 +326,7 @@ CONTAINS
     implicit none
     character(:), allocatable :: charInfo
 
-    write( char_mode, '(A,I1,I1,A,I2,A)') 'MIS', modeInitstate, modeSelection,   &
+    write( char_mode, '(A,A,I1,I1,A,I2,A)') 'MI', Ncase, modeInitstate, modeSelection,   &
                       '_', Nqb, '_'
     
     write( char_numP, '(F6.3)') numProjections
@@ -394,7 +405,7 @@ CONTAINS
      close(11) 
 
      open(12, FILE=filename2)
-     ProbabilityDistribution = ProbabilityDistribution / ( npart*realization )
+     ProbabilityDistribution = ProbabilityDistribution / ( realization )
      do i = 1, dimH
         write(12, *) ProbabilityDistribution(i,:)
      end do

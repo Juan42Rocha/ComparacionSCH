@@ -164,7 +164,7 @@ module Lib
           end if     
        end do
        ! ===
-       mu = npos + nneg
+       mu = (npos + nneg)/len_bnr
        ! ===
     end function getMagnetization
 
@@ -347,11 +347,12 @@ module Lib
     !==========================
     ! apply_3qb_UO
     ! 3 qubit unitary operation...
-    subroutine apply_3qb_UO(jth_qb, Nqb, Psi)
+    subroutine apply_3qb_UO(jth_qb, Nqb, Psi,Ncase)
        use my_prec, only: i4b, wp => dp
        implicit none 
        ! === INPUT data ===
        integer(i4b),    intent(in)    :: jth_qb, Nqb
+       character( len = 1)            :: Ncase
        ! === OUTPUT data ===
        real(wp),target, intent(inout) :: Psi(2**Nqb)
        ! === Local variables         
@@ -375,12 +376,24 @@ module Lib
              b6 => Psi(5*dimB+1+pf:6*dimB+pf)
              b7 => Psi(6*dimB+1+pf:7*dimB+pf)
              ! ===
+             if(Ncase == "S") then
              b2 = (b2 - b4) / sqrt(2.0_wp)
              b3 = 0.0_wp
              b4 = b2 + 2*b4 / sqrt(2.0_wp)
              b5 = (b5 - b7) / sqrt(2.0_wp)
              b6 = 0.0_wp
              b7 = b5 + 2*b7 / sqrt(2.0_wp)
+             else if((Ncase == "H") .OR. (Ncase == "C")) then
+             b2 = (b2 + b4) / sqrt(2.0_wp)
+             b3 = 0.0_wp
+             b4 = b2 - 2*b4 / sqrt(2.0_wp)
+             b5 = (b5 + b7) / sqrt(2.0_wp)
+             b6 = 0.0_wp
+             b7 = b5 - 2*b7 / sqrt(2.0_wp)
+             else 
+                print*,  "Error in Ncase"
+                stop
+             end if
           end do   
     end subroutine
 
@@ -436,13 +449,14 @@ module Lib
     !==========================
     ! applyMeasurement
     !
-    subroutine applyMeasurement(jth_qb, Mj, Nqb, Psi)
+    subroutine applyMeasurement(jth_qb, Mj, Nqb, Psi, Ncase)
        use my_prec, only: i4b, wp => dp
        implicit none 
        ! === INPUT data ===
        integer(i4b), intent(in)     :: jth_qb
        character(len=2), intent(in) :: Mj
        integer(i4b), intent(in)     :: Nqb
+       character( len = 1)          :: Ncase
        ! === OUTPUT data
        real(wp), intent(inout) :: Psi(2**Nqb)
        ! === Local variables 
@@ -473,7 +487,7 @@ module Lib
             Psi   = Psi / sqrt(prob3) ! Normalize 
           elseif (Mj=='M4') then !=== quantum measurement
             Psi   = applyProjector(jth_qb, 'P3', Nqb, Psi)
-            call apply_3qb_UO(jth_qb, Nqb, Psi)
+            call apply_3qb_UO(jth_qb, Nqb, Psi,Ncase)
             prob4 = norm2(Psi, 1)**2
             Psi   = Psi / sqrt(prob4) ! Normalize 
           else
@@ -884,7 +898,7 @@ module Lib
  !   li : "l1 norm" or coherence 
  !
  subroutine get_MeasuresDependent_of_Psi( dma, mu2, l1, Psi,                   &
-                                          domain_Basis, mu_basis )
+                                          domain_Basis, mu_Basis )
     implicit none
     real( wp ),     intent( in     ) :: Psi( : )
     real( wp ),     intent( in out ) :: dma, mu2, l1
@@ -916,7 +930,7 @@ module Lib
  subroutine timeEvolution_of_Psi( Nqb    , equireached, modeSelection,          &
                                   maxTime, rateProj   , domain_Basis , mu_Basis,&
                                   Psi    , dma        , mu2          , l1n     ,&
-                                  rndUkF , ProbabilityDistribution   )
+                                  rndUkF , ProbabilityDistribution, Ncase  )
 
     implicit none
     integer( i4b ),     intent( in     ) :: Nqb, modeSelection, maxTime,       &
@@ -932,6 +946,7 @@ module Lib
     integer( i4b )     :: dimH, iqb, indx , time_step, mc_time_step, equiinc
     integer( i4b )     :: randomUpdatesKeptFixed(Nqb)
     real   ( wp  )     :: rnd, prb
+    character( len = 1)            :: Ncase
     
 
    dimH    = 2**Nqb 
@@ -968,9 +983,9 @@ module Lib
 
          call random_number( rnd )
          if ( rnd < prb ) then
-           call applyMeasurement( indx, 'M0', Nqb, Psi )
+           call applyMeasurement( indx, 'M0', Nqb, Psi, Ncase )
          else
-           call applyMeasurement( indx, 'M4', Nqb, Psi )
+           call applyMeasurement( indx, 'M4', Nqb, Psi, Ncase )
          end if
 
          !                                              undo swaps if necessary
@@ -999,7 +1014,7 @@ module Lib
      ProbabilityDistribution(:, time_step) = &
                                  ProbabilityDistribution(:, time_step) + Psi**2
    
-     if ( sum( abs( Psi(2:dimH-1) ) ) == 0.0_wp ) then
+     if ( sum( abs( Psi(2:dimH-1) ) ) < 1.0e-15 ) then
        equireached( time_step ) = equireached( time_step ) + equiinc
        equiinc = 0
      end if
