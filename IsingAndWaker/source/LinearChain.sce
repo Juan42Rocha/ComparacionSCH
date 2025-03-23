@@ -10,8 +10,8 @@
 //exec('quinf.sci',-1) 
 clear
 exec('../../QInfLib/LCFuct.sci',-2)
-exec('../../QInfLib/Map3qb.sci',-2)
 exec('../../QInfLib/WkFunct.sci',-2)
+exec('../../QInfLib/Map3qb.sci',-2)
 
 
 
@@ -23,9 +23,9 @@ grand('setsd',int(getdate('s')));
 // ==========================
 //   Definition of parameters
 // ==========================
-Nqb   = 10;             // Numerode qbits
+Nqb   = 6;             // Numerode qbits
 Ncase = 'C'
-Mts   = 3 ;
+Mts   = 5 ;
 
 dim   = 2^Nqb;          // Dimension del vec
 nstep = Mts*Nqb;         // numero de pasos mc
@@ -34,7 +34,7 @@ nstep = Mts*Nqb;         // numero de pasos mc
 //dir   = './p_0/Rho'; // directory to save the density matrix
 
 ModeSelect  = 1;
-binaryState = '0000011111';
+binaryState = '000111';
 
 
 // ==================================================================
@@ -177,7 +177,7 @@ magnetizacion(1) = getDomain(Rho,basisMagnetic);
        Probvec(:,n) = diag(Rho);
        walkers($+1) = allwalks(diag(Rho),Nqb);
        Probwalk(:,n) = psutrace(walkers(n),Nqb);
-      // pause
+//       pause
 
        if(modulo((n-1),Nqb ))==0 then;
    //       Probvec(:,(n-1)/Nqb +1) = diag(Rho);

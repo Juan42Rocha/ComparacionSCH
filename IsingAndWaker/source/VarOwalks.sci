@@ -9,12 +9,12 @@ exec('../../QInfLib/WkFunct.sci',-2)
 
 //Ns = [10,12,14,100];
 //for k= 1:4;
-N = 8;
+N = 18;
 folderW = "../data/w1/"
-folderI = "../data/N"+string(N)+"/";
+folderI = "../data/N"+string(N)+"/";	
 
-//Pv_w1C_N10_Mts1_0000011111
-fI = string(N)+"_Mts30_00001111.ou"
+//Pv_w1C_N10_Mts30_0000011111
+fI = string(N)+"_Mts60_000000000111111111.ou"
 
 
 ps= fscanfMat(folderI+"Pv_w1S_N"+fI)

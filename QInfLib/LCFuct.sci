@@ -1,4 +1,4 @@
-// =====================================================
+/// =====================================================
 // Functions for N-qubit Linear Chain         
 // =====================================================
 
@@ -842,29 +842,16 @@ endfunction
 
 //===================================================
 //  function para pasar un vector de estados con camiantes
-// a las fronteras 
+//  a las posiciones de los camiantes 
 //===================================================
-function  [count] = allwalks(p,Nqb)
+function  [count] = allwalks(p,N)
     t = find(p~=0);
     t2 = size(t,2);
     count = zeros(t2,3);
     for k=1:t2;
-        str = dec2bin(t(k)-1,Nqb);
+        str = dec2bin(t(k)-1,N);
 	wlpos = IsingToWalker(str);
         count(k,:) = [wlpos  p(t(k))];
     end
-
-end
-
-
-//==================================================
-// pseudo traza sobre el segundo camiante
-//==================================================
-function [w1] = psutrace(walkers,Nqb)
-   n = size(walkers);
-   w1 = zeros(Nqb+1,1);
-   for k=-Nqb/2:Nqb/2
-       w1(k+Nqb/2+1) = sum(walkers(walkers(:,1)==k,3))
-   end
 
 end
