@@ -897,16 +897,17 @@ module Lib
  !  mu2 : square of magnetization
  !   li : "l1 norm" or coherence 
  !
- subroutine get_MeasuresDependent_of_Psi( dma, mu2, l1, Psi,                   &
+ subroutine get_MeasuresDependent_of_Psi( dma, mu2, Pe, l1, Psi,             &
                                           domain_Basis, mu_Basis )
     implicit none
     real( wp ),     intent( in     ) :: Psi( : )
-    real( wp ),     intent( in out ) :: dma, mu2, l1
+    real( wp ),     intent( in out ) :: dma, mu2, l1 ,Pe
     integer( i4b ), intent( in     ) :: domain_Basis( : ), mu_Basis( : )
 
      dma  = dma  +        domains_of_Psi( Psi, domain_Basis )
      mu2  = mu2  + magnetization2_of_Psi( Psi, mu_Basis     )
      l1   = l1   +        l1_norm_of_Psi( Psi               )
+     Pe   = Pe + abs( Psi( 1 ) )**2 + abs( Psi( size(Psi) )  )**2
  end subroutine
 
 
@@ -930,14 +931,15 @@ module Lib
  subroutine timeEvolution_of_Psi( Nqb    , equireached, modeSelection,          &
                                   maxTime, rateProj   , domain_Basis , mu_Basis,&
                                   Psi    , dma        , mu2          , l1n     ,&
+                                  Pe  , &
                                   rndUkF , ProbabilityDistribution, Ncase  )
 
     implicit none
     integer( i4b ),     intent( in     ) :: Nqb, modeSelection, maxTime,       &
-                                            domain_Basis(:)   , mu_Basis(:)
+                                            domain_Basis(:)   , mu_Basis(:)    
     integer( i4b ),     intent( in out ) :: equireached(:)
     real   ( wp  ),     intent( in out ) :: Psi(:) , dma(:), mu2(:), l1n(:),   &
-                                            rateProj !, sumrho
+                                            Pe(:)  , rateProj !, sumrho
     real   ( wp  ),     intent( in out ) :: ProbabilityDistribution(:,:)
     integer( i4b ),     intent( in     ) :: rndUKF(:) 
    !type(sparseMatrix), intent( in out ) :: ro(:)
@@ -1007,14 +1009,14 @@ module Lib
      !                                       measures dependent of Psi only
      ! ------------------------------------------------------------------------
      call get_MeasuresDependent_of_Psi( dma(time_step),                    &
-                                        mu2(time_step),                    &
+                                        mu2(time_step), Pe(time_step) ,    &
                                         l1n(time_step), Psi,               &
                                         domain_Basis  , mu_Basis )
 
      ProbabilityDistribution(:, time_step) = &
                                  ProbabilityDistribution(:, time_step) + Psi**2
    
-     if ( sum( abs( Psi(2:dimH-1) ) ) < 1.0e-15 ) then
+     if ( sum( abs( Psi(2:dimH-1) ) ) < 1.0e-20) then
        equireached( time_step ) = equireached( time_step ) + equiinc
        equiinc = 0
      end if

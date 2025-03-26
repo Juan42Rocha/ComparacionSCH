@@ -62,9 +62,10 @@
  real( wp ),         allocatable :: domains(:)  , magnetization2(:),           &
                                     coherence(:), av_coherence(:)  ,           &
                                     av_purity(:), trace(:),                    &
-                                    ProbabilityDistribution(:,:)
+                                    ProbabilityDistribution(:,:), ProbEq(:)
  integer( i4b ),     allocatable :: equireached(:)
- real( wp )                      :: doma, mag2, cohe, av_cohe, av_puri, sumrho
+ real( wp )                      :: doma, mag2, cohe, av_cohe, av_puri, sumrho,&
+                                    av_ProbEq
 
 !                                                          Auxiliary variables
 ! -----------------------------------------------------------------------------
@@ -134,7 +135,8 @@
 
 !       Allocation of variables: Observables calculated on the run from ket_Psi
 ! -----------------------------------------------------------------------------
- allocate( domains(maxTime), magnetization2(maxTime), coherence(maxTime) )
+ allocate( domains(maxTime), magnetization2(maxTime), coherence(maxTime) ,    &
+         ProbEq(maxTime))
 
 !                        Observables calculated from the average density matrix
 ! -----------------------------------------------------------------------------
@@ -148,13 +150,14 @@
  av_purity      = 0.0_wp
  equireached    = 0              ! number of realizations, reached equilibrium
  trace          = 0.0_wp
-
+ ProbEq         = 1.0_wp 
+ 
 
 !                                                   Variables for the dynamics
 ! -----------------------------------------------------------------------------
  dimH= 2**Nqb
  
- allocate( domain_Basis( dimH ), mu_Basis( dimH ),  &
+ allocate( domain_Basis( dimH ), mu_Basis( dimH ),                           &
            ProbabilityDistribution( dimH, maxTime ) )
  allocate( ket_Psi( dimH ), ket_Psi1( dimH ), ket_Psi2( dimH ), ket_Psi3( dimH ) )
 !allocate( Rho( maxTime  ), Rho1( maxTime  ), Rho2( maxTime  ), Rho3( maxTime  ) )
@@ -203,6 +206,7 @@
    call timeEvolution_of_Psi( Nqb     , equireached, modeSelection ,           &
                               maxTime , rateProj   , domain_Basis  , mu_Basis ,& 
                               ket_Psi , domains    , magnetization2, coherence,&
+                              ProbEq  , &
                               rndUKF  , ProbabilityDistribution , Ncase  )
 
  end do 
@@ -230,6 +234,7 @@
    call timeEvolution_of_Psi( Nqb     , equireached, modeSelection ,           &
                               maxTime , rateProj   , domain_Basis  , mu_Basis ,& 
                               ket_Psi , domains    , magnetization2, coherence,&
+                              ProbEq  , &
                               rndUKF  , ProbabilityDistribution, Ncase    )
 
  end do
@@ -258,6 +263,7 @@
    call timeEvolution_of_Psi( Nqb     , equireached, modeSelection ,           &
                               maxTime , rateProj   , domain_Basis  , mu_Basis ,& 
                               ket_Psi , domains    , magnetization2, coherence,&
+                              ProbEq  , &
                               rndUKF  , ProbabilityDistribution, Ncase    )
 
  end do
@@ -286,6 +292,7 @@
    call timeEvolution_of_Psi( Nqb     , equireached, modeSelection ,           &
                               maxTime , rateProj   , domain_Basis  , mu_Basis ,& 
                               ket_Psi , domains    , magnetization2, coherence,&
+                              ProbEq  , &
                               rndUKF  , ProbabilityDistribution, Ncase    )
 
  end do
@@ -381,10 +388,10 @@ CONTAINS
 
 
      open(11, FILE=filename)
-    !write(11, '(A)') '# time     coherence       domains       magnetization2   '//    &
+    !write(11, '(A)') '# time     coherence       domains        magnetization2   '//    &
     !                 'av_coherence   av_purity   equireached'
 
-     write(11, '(A)') '# time     coherence       domains       magnetization2   equireached'
+     write(11, '(A)') '# time     coherence           domains         ProbEq        magnetization2   equireached'
 
     !tmpRho = sp_Zero()         
      do i= 1,maxTime
@@ -397,9 +404,9 @@ CONTAINS
        doma = domains       ( i ) / ( npart*realization ) 
        mag2 = magnetization2( i ) / ( npart*realization )
        cohe = coherence     ( i ) / ( npart*realization )
-
+       av_ProbEq = ProbEq   ( i ) / ( npart*realization )
       !write(11, 111) i, cohe, doma, mag2, av_cohe, av_puri, equireached(i)
-       write(11, 111) i, cohe, doma, mag2, equireached(i)
+       write(11, 111) i, cohe, doma, av_ProbEq, mag2, equireached(i)
      end do
 
      close(11) 
@@ -412,7 +419,7 @@ CONTAINS
      close(12) 
 
   !111 format( I5,2X,F16.10,2X,F16.10,2X,F16.10,2X,F16.10,2X,F16.10,I12 )
-   111 format( I5,2X,F16.10,2X,F16.10,2X,F16.10,2X,I12 )
+   111 format( I5,2X,F16.10,2X,F16.10,2X,F16.10,2X,F16.10,2X,I12 )
  end subroutine
 
 
