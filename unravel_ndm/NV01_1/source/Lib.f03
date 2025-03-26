@@ -1012,9 +1012,16 @@ module Lib
                                         mu2(time_step), Pe(time_step) ,    &
                                         l1n(time_step), Psi,               &
                                         domain_Basis  , mu_Basis )
+     ! save only the probibilities with two domains and equilibrium state                        
+     ProbabilityDistribution(1,time_step) =                                &
+                           ProbabilityDistribution(1,time_step) + Psi(1)**2
+     
+     ProbabilityDistribution(Nqb**2-Nqb+2,time_step) =                     &
+             ProbabilityDistribution(Nqb**2-Nqb+2,time_step) + Psi(dimH)**2
 
-     ProbabilityDistribution(:, time_step) = &
-                                 ProbabilityDistribution(:, time_step) + Psi**2
+     ProbabilityDistribution(2:Nqb**2-Nqb+1, time_step) =                  &
+                       ProbabilityDistribution(2:Nqb**2-Nqb+1, time_step)  &
+                                          + pack(Psi**2,domain_Basis == 2)
    
      if ( sum( abs( Psi(2:dimH-1) ) ) < 1.0e-20) then
        equireached( time_step ) = equireached( time_step ) + equiinc

@@ -158,7 +158,7 @@
  dimH= 2**Nqb
  
  allocate( domain_Basis( dimH ), mu_Basis( dimH ),                           &
-           ProbabilityDistribution( dimH, maxTime ) )
+           ProbabilityDistribution( Nqb**2-Nqb+2, maxTime ) )
  allocate( ket_Psi( dimH ), ket_Psi1( dimH ), ket_Psi2( dimH ), ket_Psi3( dimH ) )
 !allocate( Rho( maxTime  ), Rho1( maxTime  ), Rho2( maxTime  ), Rho3( maxTime  ) )
 
@@ -412,9 +412,9 @@ CONTAINS
      close(11) 
 
      open(12, FILE=filename2)
-     ProbabilityDistribution = ProbabilityDistribution / ( realization )
-     do i = 1, dimH
-        write(12, *) ProbabilityDistribution(i,:)
+     ! ProbabilityDistribution =  ProbabilityDistribution / ( realization )
+     do i = 1, Nqb**2-Nqb+2
+        write(12, *) ProbabilityDistribution(i,:)/ ( npart*realization -npart)
      end do
      close(12) 
 
