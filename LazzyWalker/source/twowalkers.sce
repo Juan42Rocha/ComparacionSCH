@@ -57,7 +57,7 @@ for k=1:N*Mts;
       rho  = Tc*nrho*Tc'
       DistW1(:,k+1)  = psutrace( vectokets( diag(rho),N),1,1,N );
       ProbEq(k+1) = 1-sum(DistW1(:,k+1));
-      Cohere(k+1) = sum(rho)-1+ProbEq(k+1);
+      Cohere(k+1) = sum(abs(rho))-1+ProbEq(k+1);
    end
 
 end 

@@ -1,13 +1,13 @@
 \section{Ising Walker}
 
-Para algun estado cada frontera es un  caminate, vamos a considerar estados con  dos camiantes.
+Para algún estado cada frontera es un  caminante, vamos a considerar estados con  dos caminantes.
 
 \begin{equation}
 	00\dots000\tc{blue}{\overset{w_1}{\Bigg{|}}}111\dots11\tc{red}{\underset{w_2}{\Bigg|}} 
 	\label{eq:st0}
 \end{equation}
 
-Con $N$ spines y dos caminates vamos a cosiderar  el estado \ref{eq:st0} como el estado inicial donde los dos caminantes estan en $0$. Cada caminante puede estar en las posiciones de  $ w_1,w_2 \in [-\frac{N}{2} +1, \frac{N}{2} ] $ en el camiante 1 sería
+Con $N$ spins y dos caminares vamos a considerar  el estado \ref{eq:st0} como el estado inicial donde los dos caminantes están en $0$. Cada caminante puede estar en las posiciones de  $ w_1,w_2 \in [-\frac{N}{2} +1, \frac{N}{2} ] $ en el caminante 1 sería
 
 \begin{equation}
 	0\tc{blue}{\os{-\frac{N}{2}+1}{\Bigg{|}}}0\tc{blue}{\os{-\frac{N}{2}+2}{\Bigg{|}}}\dots\tc{blue}{\os{-3}{\Bigg{|}}}0\tc{blue}{\os{-2}{\Bigg{|}}}0\tc{blue}{\os{-1}{\Bigg{|}}}0\tc{blue}{\os{0}{\Bigg{|}}}1\tc{blue}{\os{1}{\Bigg{|}}}1\tc{blue}{\os{2}{\Bigg{|}}}1\tc{blue}{\os{3}{\Bigg{|}}}\dots\tc{blue}{\os{\frac{N}{2}-2}{\Bigg{|}}}1\tc{blue}{\os{\frac{N}{2}-1}{\Bigg{|}}}1 \tc{blue}{\os{\frac{N}{2}}{\Bigg{|}}}
@@ -21,7 +21,7 @@ Para el caminante 2 sería
 	\label{eq:stw2}
 \end{equation}
 
-Con una cadena de $8$ spines la siguiente es la notacion dada la cadena  las posiciones de los dos caminantes.
+Con una cadena de $8$ spins la siguiente es la notación dada la cadena  las posiciones de los dos caminantes.
 
 \begin{equation*}
 	0000\tc{blue}{\overset{w_1}{\Bigg{|}}}1111\tc{red}{\underset{w_2}{\Bigg|}}   \rightarrow \ket{0,0}
@@ -39,6 +39,14 @@ Con una cadena de $8$ spines la siguiente es la notacion dada la cadena  las pos
 \begin{equation*}
 	000000\tc{blue}{\overset{w_1}{\Bigg{|}}}11\tc{red}{\underset{w_2}{\Bigg|}}   \rightarrow \ket{2,0}
 \end{equation*}
+
+donde $\ket{w_1,w_2} = \ket{w_1} \otimes \ket{w_2}$ con $w_1,w_2 \in \{-\frac{N}{2}+1, \dots -1,0,1, \dots \frac{N}{2} \}$.
+
+$\ket{w_k} = \delta_{w_k+\frac{N}{2},j} \hat{e}_{j}$
+
+   
+
+
 
 %\begin{verbatim}
 %	cadena    w1     w2 
@@ -75,20 +83,20 @@ Con una cadena de $8$ spines la siguiente es la notacion dada la cadena  las pos
 %\end{verbatim}
 
 
-Simmulando para $N=10$ y trazando sobre el segundo caminante ($w_2$) podemos ver la distribución de probabilidades, primero el caso clásico
+Simulando para $N=10$ y trazando sobre el segundo caminante ($w_2$) podemos ver la distribución de probabilidades, primero el caso clásico
 
 
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/Cw1t11}
-	\caption{$10$ pasos del caminate-ising, la posición $-5$ corresponde ala probabilidad de equilibrio .}
+	\caption{$10$ pasos del caminante-ising, la posición $-5$ corresponde ala probabilidad de equilibrio .}
 	\label{fig:cw1t11}
 \end{figure}
 
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/Cw1t5}
-	\caption{$5$ pasos del caminate-ising, con estos pasos aun no se llega al equilibrio .}
+	\caption{$5$ pasos del caminante-ising, con estos pasos aun no se llega al equilibrio .}
 	\label{fig:cw1t5}
 \end{figure}
 
@@ -145,11 +153,11 @@ Con $N=14$ espero ver una mayor diferencia entre los 3 mapas.
 
 \newpage
 
-\section{Propuesta para mapa para "lazzy walkers"}
+\section{Propuesta para mapa para "Lazzy Walkers"}
 
-La propuesta es contruir dos mapas locales, uno que con $50\%$ haga un paso a la izquierda o se quede en el lugar,  otro que se mueva a la derecha o se quede en el lugar. \\
+La propuesta es construir dos mapas locales, uno que con $50\%$ haga un paso a la izquierda o se quede en el lugar,  otro que se mueva a la derecha o se quede en el lugar. \\
 
-Con espines la probabilidad de moverse del camiante depende del tamaño del sistema para la versión clasica o el primer paso (sin coherencias previas) de las extensiones cuánticas tenemos:
+Con espines la probabilidad de moverse del caminante depende del tamaño del sistema para la versión clásica o el primer paso (sin coherencias previas) de las extensiones cuánticas tenemos:
 
 \begin{equation}
 \begin{split}
@@ -159,11 +167,11 @@ Con espines la probabilidad de moverse del camiante depende del tamaño del sist
 \end{split}
 \end{equation}
 
-donde $N$ es e número de espines o en el espacio de los 2 caminantes es el número de posicione accesibles. Estas probabilidades son resultado de que al aplicar el mapa local con las reglas de Glober para cada caminante solo hay 2 espines en los que se puede aplicar y modicar su posición, en todas las todos los otros espines los camiantes no se mueven. Dichos 2 espines  son los que  mueven  el camiante a la izquierda  o a la derecha.\\
+donde $N$ es e número de espines o en el espacio de los 2 caminantes es el número de posicione accesibles. Estas probabilidades son resultado de que al aplicar el mapa local con las reglas de Glauber para cada caminante solo hay 2 espines en los que se puede aplicar y mordicar su posición, en todas las todos los otros espines los caminantes no se mueven. Dichos 2 spins  son los que  mueven  el caminante a la izquierda  o a la derecha.\\
 
 \subsection{Versión clásica}
 
-Buscando replicar esto vamo a usar dos operaciones locales que mueven al camianate  o lo dejean en su lugar. 
+Buscando replicar esto vamos a usar dos operaciones locales que mueven al caminante  o lo deja en su lugar. 
 
 \begin{equation}
 \begin{split}
@@ -209,7 +217,7 @@ Buscando replicar esto vamo a usar dos operaciones locales que mueven al camiana
 Con $R$ hacemos un paso a la derecha y con $L$  a la izquierda.
 
 En un principio consideré que la aplicación en promedio de los dos mapas
-deberia ser una paso loca (Comprobe que solosenecesita uno).
+debería ser una paso loca (Comprobé que solo se necesita uno).
 
 
 \begin{equation}
@@ -221,7 +229,7 @@ deberia ser una paso loca (Comprobe que solosenecesita uno).
 	\end{vmatrix}
 \end{equation}
 
-Para el caso clásico se podría coinstruir  una matriz de transición del todo el espacio (o casí por eso de las fronteras), en el pasado no ha salido muy bien buscar cosas globales.
+Para el caso clásico se podría construir  una matriz de transición del todo el espacio (o casi por eso de las fronteras), en el pasado no ha salido muy bien buscar cosas globales.
 
 
 
@@ -230,7 +238,7 @@ Para el caso clásico se podría coinstruir  una matriz de transición del todo 
    \vec{p}(t+1) = \frac{1}{N} \left( \sum_{j=2}^{N-1} T^j \vec{p}(t) + 2\vec{p}(t) \right)
 \end{equation}
 
-Se suma 2 veces más el vector $\vec{p}(t)$ debido a que  no tengo claro como  operar en las fronteras  ya que ahí es donde será la primer colisión. Para la contrucción de $T^j$ se pone en un bloque de $3\times 3$ la matriz $T$ donde $j$ es el centro de la matriz. Por ejemplo para $N=10$ la forma de $T^5$ es 
+Se suma 2 veces más el vector $\vec{p}(t)$ debido a que  no tengo claro como  operar en las fronteras  ya que ahí es donde será la primer colisión. Para la construcción de $T^j$ se pone en un bloque de $3\times 3$ la matriz $T$ donde $j$ es el centro de la matriz. Por ejemplo para $N=10$ la forma de $T^5$ es 
 
 \begin{equation}
 	T^5 = 
@@ -248,13 +256,13 @@ Se suma 2 veces más el vector $\vec{p}(t)$ debido a que  no tengo claro como  o
 	\end{vmatrix}
 \end{equation}
 
-En la base de caminates y trazando sobre el segundo caminante podemos 
-comparar las probabilidades del primer caminate.
+En la base de caminantes y trazando sobre el segundo caminante podemos 
+comparar las probabilidades del primer caminante.
 cada vector es el vector de probabilidades, hay que recordar que para Ising.\\
 
 Se puede usar solo $R$ o $L$ para hacer la evolución\\
 
-Con solo una matriz de transición estocasticas global queda una matriz tridiagonal con probabilidades que dependen del tamaño del sistema.
+Con solo una matriz de transición estocásticas global queda una matriz tridiagonal con probabilidades que dependen del tamaño del sistema.
 
 
 \begin{equation}
@@ -380,7 +388,7 @@ donde $T$ es
 \subsection{Versión cuántica}
 
 
-Ahora el bloque de $0.5$ de $R$ o $L$ (sólo lo he probado con $R$) será remplazado por  $H$  o $S$ tendrendemos $U$   y  construyendo igual que con $T^j$  tendremos $U^j$.  Haciendo el cambio  ya se cumple que  $(U^j)^\dagger (U^j) = \mathbb{1}$
+Ahora el bloque de $0.5$ de $R$ o $L$ (sólo lo he probado con $R$) será remplazado por  $H$  o $S$ tendremos $U$   y  construyendo igual que con $T^j$  tendremos $U^j$.  Haciendo el cambio  ya se cumple que  $(U^j)^\dagger (U^j) = \mathbb{1}$
 
 \begin{equation}
 	\begin{split}
@@ -403,19 +411,19 @@ Ahora el bloque de $0.5$ de $R$ o $L$ (sólo lo he probado con $R$) será rempla
 donde $a= \frac{1}{\sqrt{2}}.$
 
 
-El paso elemental con los operadores de kraus es 
+El paso elemental con los operadores de Kraus es 
 
 \begin{equation}
  \M{}{\mathcal{Q}}{} : \quad	\rho (t+1) = \frac{1}{N} \left( \sum_{j=2}^{N-1} U^j \rho (t)(U^j)^\dagger + 2\rho(t) \right)
 \end{equation}
 
-Comparando el modelo de Ising con la dinámica de Glauber en la base de caminantes y trazando sobre el segundo camiante con esta propuesta de extensión cuántica  para el camiante.\textbf{}
+Comparando el modelo de Ising con la dinámica de Glauber en la base de caminantes y trazando sobre el segundo caminante con esta propuesta de extensión cuántica  para el caminante.\textbf{}
 
 
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.9\linewidth]{fig/IsingvsWalkerN14t14}
-	\caption{Caminante desde  Ising vs el caminante como proceso estocastico y unos operadores de kraus locales. }
+	\caption{Caminante desde  Ising vs el caminante como proceso estocástico y unos operadores de Kraus locales. }
 	\label{fig:globalvsisingn14prob}
 \end{figure}
 
@@ -570,7 +578,7 @@ Comparando el modelo de Ising con la dinámica de Glauber en la base de caminant
 
 \section{Otra propuesta de extensión cuántica}
 
-Queremos un conjuento de operadores que no nos limite al tamaño del modelo de  Ising (número de spins). La propuesta es  3 operadores de Kraus.
+Queremos un conjunto de operadores que no nos limite al tamaño del modelo de  Ising (número de spins). La propuesta es  3 operadores de Kraus.
 
 \begin{equation}
 	K_1 = \sqrt{1-P_{nm}}
@@ -593,11 +601,11 @@ Queremos un conjuento de operadores que no nos limite al tamaño del modelo de  
 	   \qquad  K_3 = \sqrt{2P_{nm}-1}  \quad  \mathbb{1}
 \end{equation}
 
-Idealmente  son matrices cuadradas de dimensión par para que en $K_1$ tenga los bloques con operadores $X$ de $2 \times 2 $ Hadamard o S,  y $K_2$ tena un operador menos por el desplazamiento en una entrada. Con $p_{nm}$ como la probabilidad de camiante de no moverse, y tiene la restricción $p_{nm} \in [0.5,1]$ 
+Idealmente  son matrices cuadradas de dimensión par para que en $K_1$ tenga los bloques con operadores $X$ de $2 \times 2 $ Hadamard o S,  y $K_2$ tena un operador menos por el desplazamiento en una entrada. Con $p_{nm}$ como la probabilidad de caminante de no moverse, y tiene la restricción $p_{nm} \in [0.5,1]$ 
 
 
 
-El proceso estocastico asociado a estos operadores de Kraus es es un camiante perezoso que podemos relacionar con una cadena de spins de tamaño $N$ con las probabilidades  de no moverse $P_{nm} = \frac{N-1}{N}$ y de moverse a los lados  $PmL =PmR = \frac{1}{2N}$
+El proceso estocástico asociado a estos operadores de Kraus es es un caminante perezoso que podemos relacionar con una cadena de spins de tamaño $N$ con las probabilidades  de no moverse $P_{nm} = \frac{N-1}{N}$ y de moverse a los lados  $PmL =PmR = \frac{1}{2N}$
 
 
 
@@ -605,14 +613,16 @@ El proceso estocastico asociado a estos operadores de Kraus es es un camiante pe
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/GlobalvsIsingN10prob}
-	\caption{Caminante desde  Ising vs el caminante como proceso estocastico y unos operadores de kraus globales. }
+	\caption{Caminante desde  Ising vs el caminante como proceso estocástico y unos operadores de Kraus globales. }
 	\label{fig:globalvsisingn10prob}
 \end{figure}
 
 
 
 
-Con estos operadores de Kraus el camiante más velóz que podemos tener es el que no se mueve a mitad de las veces ($P_{nm}=0.5$), el sistema en spins que corresponde.\\
+
+
+Con estos operadores de Kraus el caminante más veloz que podemos tener es el que no se mueve a mitad de las veces ($P_{nm}=0.5$), el sistema en spins que corresponde.\\
 
 
 Voy a mostrar las 3 distribución de probabilidad  para $N= 2$, $10$, $20$  para diferentes tiempos (en pasos elementales).
@@ -622,16 +632,18 @@ Voy a mostrar las 3 distribución de probabilidad  para $N= 2$, $10$, $20$  para
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/ProbNqb2_t198}
-	\caption{Caminantes que correspoenden a un sistema de 2 spines(si fuera posible).}
+	\caption{Caminantes que corresponden a un sistema de 2 spines(si fuera posible).}
 	\label{fig:probnqb2t198}
 \end{figure}
 
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/ProbNqb10_t99}
-	\caption{Caminantes que correspondenaun sistema de 20 spins.}
+	\caption{Caminantes que corresponden a un sistema de 20 spins.}
 	\label{fig:probnqb10t99}
 \end{figure}
+
+\tc{red}{Recordatorio: Agregar distribución de prob para N = 10,50 para mostrar que son parecidas}
 
 \vfill
 
@@ -644,16 +656,16 @@ Voy a mostrar las 3 distribución de probabilidad  para $N= 2$, $10$, $20$  para
 
 
 
-No sé que distribuciones se ajusta a los camiantes. \\
+No sé que distribuciones se ajusta a los caminantes. \\
 
-Simulando pasos en el tiempo del orden de pasos de Monte-Carlo tomando $Nqb$ como el caminante perezoso que corresponde al respectivo tamaño de la cadena.\\
+Simulando pasos en el tiempo del orden de pasos de Monte-Carlo tomando $Nqb$ como el caminante perezoso que corresponde al respectivo tamaño de la cadena.
 
 
 
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/DesviacionN10-N50Mts}
-	\caption{Desviación estantar para $N = 10,50$ en pasos de tiempo de Monte-Carlo}
+	\caption{Desviación estandar para $N = 10,50$ en pasos de tiempo de Monte-Carlo}
 	\label{fig:desviacionn10-n50mts}
 \end{figure}
 
@@ -671,18 +683,188 @@ El ajuste se realiza con algo de la forma $f(x) = a x^b$  ajustando desde 2 paso
 	\end{tabular}
 \end{table}
 
-\begin{figure}[h!]
+\begin{figure}[!h]
 	\centering
      \includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/fitDesN50t2-50mts}
 	\caption{Desviación para los 3 mapas y sus ajustes.}
 	\label{fig:desviacionn10-n50mts}
 \end{figure}
 
+\tc{red}{Recordatorio: hacer fits en  valores más pequeños o graficar los datos de S/C  y H/C}
+
+
 \hfill
 
-\begin{itemize}
-	\item Aun no tengo claro que hacer las coliciones
-	\item duda: H es asimetrico en  Ising? osea, llega más a estado  $\ket{0}$ que al estado $\ket{2^{N-1}}$ o al revez?
-\end{itemize}
+\subsection{Caminante perezoso con condiciones periódicas }
 
+En principio con un pequeño cambio podemos tener un mapa con condiciones de frontera periódicas, esta condiciones de frontera implican que estos operadores deberían ser invariantes antes permutaciones cíclicas cada dos espacios. Si se hace  una permutación en un espacio $K_1$ intercambia de forma con $K_2$. 
+
+\begin{equation}
+	K_1 = \sqrt{1-P_{nm}}
+	\begin{vmatrix}
+		X & & & & &\\
+		& X & & & &\\
+		& & & \ddots & &\\
+		& & & & X & \\
+		& & & & & X  
+	\end{vmatrix} 
+	\quad    
+	K_2 =  \sqrt{1-P_{nm}}
+	\begin{vmatrix}
+		X_{2,2} & & & & &X_{2,1}\\
+		& X & & & &\\
+		& & & \ddots & &\\
+		& & & & X & \\
+		X_{1,2}& & & & & X_{1,1}  
+	\end{vmatrix} 	
+	\quad  K_3 = \sqrt{2P_{nm}-1}   \mathbb{1}
+\end{equation}
+
+Buscar que estos operadores de Kraus sean de dimensión par para que $K_1$ tenga bloques completos del operador $X$ que representa las matrices $2 \times 2$ Hadarmard o SyH.El cambio es poder en las esquinas de $K_2$  las entradas del operador $X$ seleccionado. 
+
+\tc{red}{Recordatorio: Quiero ver que tan diferente es el sistema con 
+condiciones de frontera periódicas vs los caminantes extraídos de Ising}
+
+\section{Dos caminantes perezosos }
+
+\subsection{Versión clásica de dos caminantes}
+Para los caminantes perezosos clásicos donde en un paso de tiempo solo se puede mover un caminante a la vez  la matriz de transición estocástica es
+
+\begin{equation}
+	T_{ww} = \dfrac{1}{2}(T_w \otimes \mathbb{1}  +  \mathbb{1} \otimes T_w)
+\end{equation}
+
+Donde $T_w$ es la matriz de transición de un caminante perezoso con $Pnm = \frac{N-2}{N}$ ,  $PmL=PmR = \frac{1}{N}$ con $N$ siendo el número de espacios accesibles (para el símil con Ising $N$ es el número de spins). Si se busca que $T_{ww}$ tenga condiciones de frontera periódicas $T_w$ debería tenerlas las condiciones periódicas.  Esta matriz de transición $T_w$ no es la misma que evoluciona a un solo caminante  $T$. 
+
+La relación entre $T$ de un solo caminante y la  $T_w$ usada para tener 2 caminantes es $T_w = 2T - \mathbb{1} $. 
+
+\begin{equation}
+	\mathcal{J}:\qquad  \vec{p}' = T_{ww} \vec{p}
+\end{equation}
+
+
+\subsection{Versión semi-cuántica de dos caminantes }
+
+Para la matriz $T_w$  conocemos un conjunto de operadores de Kraus $\{K_i\}_{i=1}^{3}$ con los que podemos construir los operadores de Kraus  de $T_{ww}$
+
+\begin{equation}
+	KwI_{i} = \frac{1}{\sqrt{2}}\left( K_i \otimes \mathbb{1} \right), \qquad 	KIw_{i} = \frac{1}{\sqrt{2}}\left(  \mathbb{1} \otimes K_i \right), \quad i=1,2,3
+\end{equation}
+
+\begin{equation}
+	\M{}{Q}{}: \quad \rho' =  \sum_{i=1}^3  \left( KwI_i ~\ \rho ~\  KwI_i ^\dagger +  KIw_i ~\  \rho ~\  KIw_i ^\dagger   \right)
+\end{equation}
+
+\subsection{Caminantes con colisiones.}
+
+Para las colisiones se construye el operador que elimina a los caminantes que se encuentran en la misma posición.
+
+\begin{equation}
+	T_c = \mathbb{1} -  \sum_{j=-\frac{N}{2}+1}^{\frac{N}{2} } \ketbra{w_j,w_j}
+\end{equation}
+
+Este operador no conserva la probabilidad, elimina la probabilidad de las caminantes que se interpreta colisionaron al estar en la misma posición. 
+
+
+\subsection{N=10 Ising vs Walkers}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/ProbEqN10IsingvsWalkers}
+	\caption{Probabilidad  de equilibrio en Ising para $N=10$ spins comparando con al probabilidad de aniquilación entre 2 caminantes perezosos.}
+	\label{fig:probeqn10isingvswalkers}
+\end{figure}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DistrW1N10IsingvsWalkers}
+	\caption{Distribuciones de probabilidad de la frontera $01$ y del primer caminante en $4$ pasos elementales, en $5$ y $10$ pasos de Monte-Carlo.}
+	\label{fig:distrw1n10isingvswalkers}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DesviacionN10IsingvsWalkers}
+	\caption{}
+	\label{fig:desviacionn10isingvswalkers}
+\end{figure}
+
+\vspace{5cm}
+\subsection{N=14 Ising vs Walkers}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/ProbEqN14IsingvsWalkers}
+	\caption{Probabilidad  de equilibrio en Ising para $N=14$ spins comparando con al probabilidad de aniquilación entre 2 caminantes perezosos.}
+	\label{fig:probeqn14isingvswalkers}
+\end{figure}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DistrW1N14IsingvsWalkers}
+	\caption{Distribuciones de probabilidad de la frontera $01$ ..}
+	\label{fig:distrw1n14isingvswalkers}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DesviacionN14IsingvsWalkers}
+	\caption{}
+	\label{fig:desviacionn14isingvswalkers}
+\end{figure}
+
+\newpage 
+\subsection{N=18 Ising vs Walkers}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/ProbEqN18IsingvsWalkers}
+	\caption{Probabilidad  de equilibrio en Ising para $N=18$ spins comparando con al probabilidad de aniquilación entre 2 caminantes perezosos.}
+	\label{fig:probeqn18isingvswalkers}
+\end{figure}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DistrW1N18IsingvsWalkers2}
+	\caption{Distribuciones de probabilidad de la frontera $01$ .}
+	\label{fig:distrw1n18isingvswalkers}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DesviacionN18IsingvsWalkers}
+	\caption{}
+	\label{fig:desviacionn18isingvswalkers}
+\end{figure}
+
+\newpage
+
+\subsection{otros}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/ProbEqN40Walkers}
+	\caption{Probabilidad  de equilibrio en Ising para $N=40$ spins comparando con al probabilidad de aniquilación entre 2 caminantes perezosos.}
+	\label{fig:probeqn40vswalkers}
+\end{figure}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DistrW1N40Walkers}
+	\caption{ .}
+	\label{fig:distrw1n40walkers}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DesviacionN40Walkers}
+	\caption{}
+	\label{fig:desviacionn40walkers}
+\end{figure}
 

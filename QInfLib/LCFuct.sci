@@ -855,3 +855,21 @@ function  [count] = allwalks(p,N)
     end
 
 end
+
+
+//===================================================
+//  function para pasar un vector de estados de isings
+// con 2 dominios 
+//  a las posiciones de los camiantes 
+//===================================================
+function  [count] = allwalks2dom(domidx,p,N)
+    t = find(p~=0);
+    t2 = size(t,2);
+    count = zeros(t2,3);
+    for k=1:t2;
+        str = dec2bin(domidx(t(k))-1,N);
+	wlpos = IsingToWalker(str);
+        count(k,:) = [wlpos  p(t(k))];
+    end
+
+end
