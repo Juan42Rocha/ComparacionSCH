@@ -18,8 +18,8 @@ exec('../../QInfLib/WkFunct.sci',-2)
 
 // ======================================================
 // Parametros 
-N = 10 ;        // Espacio accesible, con esto definimos que tan lento es         
-Mts = 120;      // pasos de montecalro
+N = 40 ;        // Espacio accesible, con esto definimos que tan lento es         
+Mts = 360;      // pasos de montecalro
 //Hcase = "S";   // caso "S", "C", "H"
 
 function [Cohere,ProbEq,DistW1]=twowalkers(N,Mts,Hcase);
@@ -42,7 +42,7 @@ else
    rho = kbW(N/2,N,N/2,N,N);
    DistW1(:,1) = psutrace( vectokets(diag(rho),N),1,1,N);
    ProbEq(1) = 1-sum(DistW1(:,1));
-   Cohere(1) = sum(rho)-1;
+   Cohere(1) = sum(abs(rho))-1;
 end
 
 // ======================================================
@@ -66,9 +66,12 @@ end
 
 // ======================================================
 // Desviaciones
-[CoheC,ProbEC,DistC] = twowalkers(N,Mts,"C");
-[CoheS,ProbES,DistS] = twowalkers(N,Mts,"S");
+[CoheC,ProbEC,DistC] = twowalkers(N,Mts,"C"); 
+disp("Termino C")
+[CoheS,ProbES,DistS] = twowalkers(N,Mts,"S"); 
+disp("Termino S")
 [CoheH,ProbEH,DistH] = twowalkers(N,Mts,"H");
+disp("Termino H")
 
 [x,m1,dh] = variancewalker(DistH);
 [x,m1,dc] = variancewalker(DistC);
@@ -92,8 +95,7 @@ fprintfMat("../2wdata/S/"+filename2,[t',ProbES,CoheS],"%6e")
 fprintfMat("../2wdata/C/"+filename2,[t',ProbEC,CoheC],"%6e")
 
 
-
-
+exit
 
 
 
