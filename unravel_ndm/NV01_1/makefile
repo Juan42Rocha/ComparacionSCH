@@ -2,7 +2,7 @@
 .DELETE_ON_ERROR:
 # Define compiler	
 FC = gfortran
-OPTFLAGS = -O3
+OPTFLAGS = -O3  -fopenmp
 FFLAGS = $(OPTFLAGS)
 #
 main : obj/my_prec.o obj/Class_Sparse.o obj/sparseMatrix_Class.o obj/Lib.o obj/main.o
