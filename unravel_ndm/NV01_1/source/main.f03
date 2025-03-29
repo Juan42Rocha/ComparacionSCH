@@ -25,7 +25,7 @@
  use my_prec, only: i4b, wp => dp
  use Lib
  use sparseMatrix_Class
-
+ use omp_lib
  implicit none
 !                                                                    Parameters 
 ! -----------------------------------------------------------------------------
@@ -185,6 +185,7 @@
 !end do
 
  npart= 1
+ !$omp parallel do private(realization,ket_Psi) reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence)
  do realization= 1, maxRealizations
 
    if (modeInitstate == 0) call rnd_perm_of_bnry(char_bnry)
@@ -210,6 +211,8 @@
                               rndUKF  , ProbabilityDistribution , Ncase  )
 
  end do 
+ !$omp end parallel do
+
  call save_Data()
 
 !do i = 1, maxTime
@@ -217,6 +220,7 @@
 !end do
 
  npart= 2
+ !$omp parallel do private(realization,ket_Psi) reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence)
  do realization= 1, maxRealizations
 
    if (modeInitstate == 0) call rnd_perm_of_bnry(char_bnry)
@@ -238,6 +242,7 @@
                               rndUKF  , ProbabilityDistribution, Ncase    )
 
  end do
+ !$omp end parallel do
 !do i = 1, maxTime
 !  Rho ( i ) = sp_plus( Rho(i) , Rho1(i) )
 !  Rho1( i ) = sp_Zero( )
@@ -246,6 +251,7 @@
  call save_Data()
 
  npart= 3
+ !$omp parallel do private(realization,ket_Psi) reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence)
  do realization= 1, maxRealizations
 
    if (modeInitstate == 0) call rnd_perm_of_bnry(char_bnry)
@@ -267,6 +273,7 @@
                               rndUKF  , ProbabilityDistribution, Ncase    )
 
  end do
+ !$omp end parallel do
 !do i = 1, maxTime
 !  Rho ( i ) = sp_plus( Rho(i) , Rho1(i) )
 !  Rho1( i ) = sp_Zero( )
@@ -275,6 +282,7 @@
  call save_Data()
 
  npart= 4
+ !$omp parallel do private(realization,ket_Psi) reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence)
  do realization= 1, maxRealizations
 
    if (modeInitstate == 0) call rnd_perm_of_bnry(char_bnry)
@@ -296,6 +304,7 @@
                               rndUKF  , ProbabilityDistribution, Ncase    )
 
  end do
+ !$omp end parallel do
 !do i = 1, maxTime
 !  Rho( i ) = sp_plus( Rho(i) , Rho1(i) )
 !end do
@@ -401,20 +410,20 @@ CONTAINS
       !av_cohe = getCoherence_spM( tmpRho )
       !av_puri = getPurity_spM( tmpRho )
 
-       doma = domains       ( i ) / ( npart*realization ) 
-       mag2 = magnetization2( i ) / ( npart*realization )
-       cohe = coherence     ( i ) / ( npart*realization )
-       av_ProbEq = ProbEq   ( i ) / ( npart*realization )
+       doma = domains       ( i ) / ( npart*maxRealizations +1) 
+       mag2 = magnetization2( i ) / ( npart*maxRealizations +1)
+       cohe = coherence     ( i ) / ( npart*maxRealizations +1)
+       av_ProbEq = ProbEq   ( i ) / ( npart*maxRealizations +1 )
       !write(11, 111) i, cohe, doma, mag2, av_cohe, av_puri, equireached(i)
        write(11, 111) i, cohe, doma, av_ProbEq, mag2, equireached(i)
      end do
-
+     print*, "Prob. Eq. Final = ", av_ProbEq , " con  " , maxTime ,"  Pasos de montecarlo"
      close(11) 
 
      open(12, FILE=filename2)
      ! ProbabilityDistribution =  ProbabilityDistribution / ( realization )
      do i = 1, Nqb**2-Nqb+2
-        write(12, *) ProbabilityDistribution(i,:)/ ( npart*realization -npart)
+        write(12, *) ProbabilityDistribution(i,:)/ ( npart*maxRealizations )
      end do
      close(12) 
 

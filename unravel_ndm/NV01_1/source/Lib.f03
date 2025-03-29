@@ -908,6 +908,7 @@ module Lib
      mu2  = mu2  + magnetization2_of_Psi( Psi, mu_Basis     )
      l1   = l1   +        l1_norm_of_Psi( Psi               )
      Pe   = Pe + abs( Psi( 1 ) )**2 + abs( Psi( size(Psi) )  )**2
+     
  end subroutine
 
 
@@ -1022,12 +1023,11 @@ module Lib
      ProbabilityDistribution(2:Nqb**2-Nqb+1, time_step) =                  &
                        ProbabilityDistribution(2:Nqb**2-Nqb+1, time_step)  &
                                           + pack(Psi**2,domain_Basis == 2)
-   
+  
      if ( sum( abs( Psi(2:dimH-1) ) ) < 1.0e-20) then
        equireached( time_step ) = equireached( time_step ) + equiinc
        equiinc = 0
      end if
-
 !    sumrho = sumrho + sum( ro( time_step )%row )
    enddo     ! ------------------------------------------- time evolution ended
      
