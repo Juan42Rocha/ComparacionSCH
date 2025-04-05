@@ -131,9 +131,12 @@ function [k1,k2,k3] = KrausLWalker(N,pnm,Nc);
   k1 = eye(N,N);
   k2 = eye(N,N);
   k3 = eye(N,N);
+//  t  = eye(N,N);
   a = sqrt(1-pnm);
   b = sqrt(2*pnm-1);
   if Nc == "H" then
+     op = [-1 1 ; 1 1]./sqrt(2);
+  elseif Nc == "H2" then
      op = [1 1 ; 1 -1]./sqrt(2);
   elseif Nc == "S" then
      op = [1 -1; 1 1]./sqrt(2);
@@ -142,11 +145,6 @@ function [k1,k2,k3] = KrausLWalker(N,pnm,Nc);
      //quit();
      break;
   end
-
-  for k = 1:2:N;
-     k1(k:k+1,k:k+1) = op;
-  end
-
   k2(2:N-1,2:N-1) = k1(1:N-2,1:N-2);
   k2(1,1) = op(2,2);
   k2(N,N) = op(1,1);
@@ -154,7 +152,7 @@ function [k1,k2,k3] = KrausLWalker(N,pnm,Nc);
   k2(1,N) = op(2,1);
   k1 = k1*a;
   k2 = k2*a;
-  k3 = k3*b
+  k3 = k3*b;
 end
 
 
@@ -225,6 +223,20 @@ function st =vectokets(p,N);
     st = [w1',w2',p(a)];
 end
 
+function [ktbr] = rhotokets(rho,N);
+    [a,b] = find(rho~=0);
+    ktbr = zeros(size(a,2),5)
+    w2k = (modulo(a,N)==0).*N + (modulo(a,N)~=0).*modulo(a,N);
+    w1k = floor(a/N)+ (w2k~=N).*1;	;
+    w2b = (modulo(b,N)==0).*N + (modulo(b,N)~=0).*modulo(b,N);
+    w1b = floor(b/N)+ (w2b~=N).*1;
+    for k=1:size(w2k,2);
+       ktbr(k,:) = [w1k(k),w2k(k),w1b(k),w2b(k),rho(a(k),b(k))];
+    end
+
+end
+
+
 // =================================================
 // Indice del vector de estado diferente de cero
 // para dos camiantes
@@ -255,3 +267,85 @@ function Tc = TmatColision(N)
 end
 
 
+// =================================================
+// =================================================
+// =================================================
+
+
+// =================================================
+// Local Kraus operator to replicate the Glauber
+// dinamics with the inicial estate
+//      0000 ... 01 ... 11111
+// pos   position of local operation
+// w     number of walker target w={1,2}
+// Hcase superpositions operator Hadamard o S
+// N     size of the space 
+// =================================================
+function k = Lkraus(pos,w,Hcase,N)
+
+  if Hcase == "H" then
+    if w == 1 then
+      op = [-1 1; 1 1]./sqrt(2);
+    else
+      op = [1 1; 1 -1]./sqrt(2);
+    end
+  elseif Hcase == "S" then
+    if w == 1 then
+      op = [1 1; -1 1]./sqrt(2);
+    else
+      op = [1 -1; 1 1]./sqrt(2);
+    end
+  end
+
+  k = eye(N,N);
+  // if w==1 then
+  //   bound = 1;
+     t = [pos-1:pos];
+  // else
+  //   bound = N;
+  //   t = [pos:pos+1];
+  // end
+  
+  if pos~=1 then
+    k(t,t) = op;
+  else
+    k(1,1) = op(2,2);
+    k(N,N) = op(1,1);
+    k(N,1) = op(1,2);
+    k(1,N) = op(2,1);  
+  end
+
+end 
+
+
+// =================================================
+// Local proyecto to aniquilate the walkers
+// this proyector is sigma_x in ising
+// =================================================
+function Tc = ProjecMov(idx,N)
+  Tc = eye(N^2,N^2);
+  if idx == 1 then
+     w1 = N;
+     w2 = 1;
+  else
+     w1 = idx;
+     w2 = idx-1;
+  end
+
+  ww = PosToIdWalker(w1,w2,N);
+  Tc(ww,ww)  = 0 ;
+   ww = PosToIdWalker(w2,w1,N);
+  Tc(ww,ww)  = 0 ;
+  
+end
+
+// =================================================
+// All combinations of two walkers position
+// =================================================
+function [w1,w2] = TwowalkersIndex(N);
+
+  w = [1:N]';
+ 
+  w1 = kron(w,ones(1:N)');
+  w2 = kron(ones(1:N)',w);
+end

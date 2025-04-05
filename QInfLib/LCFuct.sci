@@ -856,6 +856,20 @@ function  [count] = allwalks(p,N)
 
 end
 
+function [rhowa] = Rhoallwalks(rho,N);
+  [a,b] = find(rho~=0);
+  t = size(a,2);
+  rhowa = zeros(t,5); 
+  
+  for k=1:t
+     trk = dec2bin(a(k)-1,N);
+     trb = dec2bin(b(k)-1,N);
+     wk = IsingToWalker(trk);
+     wb = IsingToWalker(trb);
+     rhowa(k,:) = [wk wb rho(a(k),b(k))];
+  end
+end
+
 
 //===================================================
 //  function para pasar un vector de estados de isings

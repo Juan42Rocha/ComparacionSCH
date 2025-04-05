@@ -23,9 +23,9 @@ grand('setsd',int(getdate('s')));
 // ==========================
 //   Definition of parameters
 // ==========================
-Nqb   = 6;             // Numerode qbits
-Ncase = 'C'
-Mts   = 5 ;
+Nqb   = 10;             // Numerode qbits
+Ncase = 'H'
+Mts   = 1 ;
 
 dim   = 2^Nqb;          // Dimension del vec
 nstep = Mts*Nqb;         // numero de pasos mc
@@ -34,7 +34,7 @@ nstep = Mts*Nqb;         // numero de pasos mc
 //dir   = './p_0/Rho'; // directory to save the density matrix
 
 ModeSelect  = 1;
-binaryState = '000111';
+binaryState = '0000011111';
 
 
 // ==================================================================
@@ -121,7 +121,8 @@ for j=1:maxNumberStates
     // Choose initial pure states with same magnetization 
     //	PromEmin=zeros(nstep,1);
     //
-             Rho = initialState;
+             Rho =  initialState;
+	     Rho(32,16) =  1;
 	   trRho = zeros(nstep+1);
           domain = zeros(nstep+1);
 	  Purity = zeros(nstep+1);
@@ -141,7 +142,7 @@ for j=1:maxNumberStates
 magnetizacion(1) = getDomain(Rho,basisMagnetic);
        Hammin(1) = getDomain(Rho,basisHammin);
     walkers($+1) = allwalks(diag(Rho),Nqb);
-   Probwalk(:,1) = psutrace(walkers(1),Nqb);
+   Probwalk(:,1) = psutrace(walkers(1),1,-Nqb/2,Nqb/2);
     // Energy(1) = diag(Rho)'*HH; 
   Probvec(:,1) = diag(Rho);
   
@@ -154,7 +155,7 @@ magnetizacion(1) = getDomain(Rho,basisMagnetic);
        tmps= 0;
    
        for idx = 1:Nqb  // loop for convex operation
-  	  
+  	  pause
            if kindstep(n-1) == 0 then;
                tmp = ClasicalStep(idx,so1,so2,Rho,Nqb,Ncase);
            else;
@@ -164,7 +165,7 @@ magnetizacion(1) = getDomain(Rho,basisMagnetic);
            tmps  = tmps + tmp;
        end // end convex operation
        Rho = tmps / Nqb;
-
+           
 
        //compute observables
        trRho(n)     = getTrace(Rho);
@@ -176,8 +177,8 @@ magnetizacion(1) = getDomain(Rho,basisMagnetic);
        Hammin(n) = getDomain(Rho,basisHammin);
        Probvec(:,n) = diag(Rho);
        walkers($+1) = allwalks(diag(Rho),Nqb);
-       Probwalk(:,n) = psutrace(walkers(n),Nqb);
-//       pause
+       Probwalk(:,n) = psutrace(walkers(n),1,-Nqb/2,Nqb/2);
+       pause
 
        if(modulo((n-1),Nqb ))==0 then;
    //       Probvec(:,(n-1)/Nqb +1) = diag(Rho);

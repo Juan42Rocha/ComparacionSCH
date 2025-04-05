@@ -18,8 +18,8 @@ exec('../../QInfLib/WkFunct.sci',-2)
 
 // ======================================================
 // Parametros 
-N = 40 ;        // Espacio accesible, con esto definimos que tan lento es         
-Mts = 360;      // pasos de montecalro
+N = 10 ;        // Espacio accesible, con esto definimos que tan lento es         
+Mts = 120;      // pasos de montecalro
 //Hcase = "S";   // caso "S", "C", "H"
 
 function [Cohere,ProbEq,DistW1]=twowalkers(N,Mts,Hcase);
@@ -34,12 +34,12 @@ Tc = TmatColision(N);
 if Hcase == "C" then
    t = TmatLazzyW((N-2)/N,1/N,N);
    T = Tc*(kron(t,eye(N,N))+kron(eye(N,N),t))/2;
-   P  =ketWW(N/2,N,N)
+   P  =ketWW(N/2,N,N)    // condicion incicial
    DistW1(:,1) = psutrace( vectokets(P),1,1,N);
    ProbEq(1) = 1-sum(DistW1(:,1));
 else
-   [K11,K12,K13,K21,K22,K23] = KraustwoLWalkers(N,Hcase,Hcase);
-   rho = kbW(N/2,N,N/2,N,N);
+   [K11,K12,K13,K21,K22,K23] = KraustwoLWalkers(N,Hcase,"H2");
+   rho = kbW(N/2,N,N/2,N,N);+kbW(N/2+1,N,N/2,N,N);  // condicion inicial
    DistW1(:,1) = psutrace( vectokets(diag(rho),N),1,1,N);
    ProbEq(1) = 1-sum(DistW1(:,1));
    Cohere(1) = sum(abs(rho))-1;
@@ -54,6 +54,7 @@ for k=1:N*Mts;
       ProbEq(k+1)   = 1-sum(DistW1(:,k+1));
    else
       nrho = K11*rho*K11'+K12*rho*K12'+K13*rho*K13'+K21*rho*K21'+K22*rho*K22'+K23*rho*K23';
+      	   
       rho  = Tc*nrho*Tc'
       DistW1(:,k+1)  = psutrace( vectokets( diag(rho),N),1,1,N );
       ProbEq(k+1) = 1-sum(DistW1(:,k+1));
@@ -95,7 +96,7 @@ fprintfMat("../2wdata/S/"+filename2,[t',ProbES,CoheS],"%6e")
 fprintfMat("../2wdata/C/"+filename2,[t',ProbEC,CoheC],"%6e")
 
 
-exit
+//exit
 
 
 
