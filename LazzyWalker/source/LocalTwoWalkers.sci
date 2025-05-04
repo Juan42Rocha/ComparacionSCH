@@ -14,7 +14,7 @@
 exec('../../QInfLib/LCFuct.sci',-1)
 exec('../../QInfLib/wkFunct.sci',-1)
 
-function [Cohere,ProbEq,Distw1,Probww] = LocalTwoWalkers(N,Ncase,Mts);
+function [Cohere,ProbEq,Distw1,Probww] = LocalTwoWalkers(N,kState,Ncase,Mts);
 
 // ==========================
 //   Definition of parameters
@@ -34,13 +34,13 @@ Id = eye(N,N);
 
 
 if Ncase ~= "C" then;
-    Rho = kbW(N/2,N,N/2,N,N);
+    Rho = InitialState(Ncase,N,kState);
     Probww(:,1) = diag(Rho);
     Distw1(:,1) = psutrace(vectokets(diag(Rho),N),1,1,N);
 else
     Tw = TmatLazzyW((N-2)/N,1/N,N);
     T = TmatColision(N)*(kron(Tw,eye(N,N))+kron(eye(N,N),Tw))/2
-    P = ketWW(N/2,N,N)    // condicion incicial1
+    P = InitialState(Ncase,N,kState);   // condicion incicial1
     Probww(:,1) = P;
     Distw1(:,1) = psutrace(vectokets(P,N),1,1,N)
 end
@@ -54,8 +54,15 @@ for k = 1:Mts;         // ciclo sobre mts
             for idx = 1:N; // ciclo suma convexa
 		K1 = Lkraus(idx,1,Ncase,N);
 		K2 = Lkraus(idx,2,Ncase,N);
-		K = kron(K1,K2)*ProjecMov(idx,N);
-		t = t + K*Rho*K'; 	    
+		//K = kron(K1,K2)*ProjecMov(idx,N);
+		K = KProy(kron(K1,K2),idx,N);
+		[isubsp] = find(diag(K) ~= 1);
+		Rhotem = Rho;
+		Rhotem(:,isubsp) =   Rhotem*K(isubsp,:)';
+		Rhotem(isubsp,:) = K(isubsp,:)*Rhotem; 
+		t = t + Rhotem ;
+		// t = t + K*Rho*K';
+		
             end   // fin ciclo sobre suma convexa
 	
 	    Rho = (t/N);
@@ -75,18 +82,21 @@ end   // fin ciclo sobre mts
 
 end
 
-N = 18;
-Mts = 120;
 
+N = 10;
+Mts = 10;
+kState = 3;
+
+kname = kStateName(kState);
 
 // ======================================================
 //  [Cohere,ProbEq,Distw1,Probww] = LocalTwoWalkers(N,Ncase,Mts);
 
-[CoheC,ProbEC,DistC,ProbwwC] = LocalTwoWalkers(N,"C",Mts); 
+[CoheC,ProbEC,DistC,ProbwwC] = LocalTwoWalkers(N,kState,"C",Mts); 
 disp("Termino C")
-[CoheS,ProbES,DistS,ProbwwS] = LocalTwoWalkers(N,"S",Mts); 
+[CoheS,ProbES,DistS,ProbwwS] = LocalTwoWalkers(N,kState,"S",Mts); 
 disp("Termino S")
-[CoheH,ProbEH,DistH,ProbwwH] = LocalTwoWalkers(N,"H",Mts); 
+[CoheH,ProbEH,DistH,ProbwwH] = LocalTwoWalkers(N,kState,"H",Mts); 
 disp("Termino H")
 
 [x,m1,dh] = variancewalker(DistH);
@@ -98,15 +108,15 @@ disp("Termino H")
 // save
 
 
-filename = "ProbN"+string(N)+"_Mts"+string(Mts)+".dat"
+filename = "ProbN"+string(N)+"_Mts"+string(Mts)+kname+".dat"
 fprintfMat("../Local2wdata/H/"+filename,[x',DistH],"%6e")
 fprintfMat("../Local2wdata/S/"+filename,[x',DistS],"%6e")
 fprintfMat("../Local2wdata/C/"+filename,[x',DistC],"%6e")
-fprintfMat("../Local2wdata/Des/SCH_N"+string(N)+"_Mts"+string(Mts)+".dat",[ds',dc',dh'],"%6e")
+fprintfMat("../Local2wdata/Des/SCH_N"+string(N)+"_Mts"+string(Mts)+kname+".dat",[ds',dc',dh'],"%6e")
 
 t = [0:N*Mts]/N;
 
-filename2 = "ProbEqN"+string(N)+"_Mts"+string(Mts)+".dat"
+filename2 = "ProbEqN"+string(N)+"_Mts"+string(Mts)+kname+".dat"
 fprintfMat("../Local2wdata/H/"+filename2,[t',ProbEH,CoheH],"%6e")
 fprintfMat("../Local2wdata/S/"+filename2,[t',ProbES,CoheS],"%6e")
 fprintfMat("../Local2wdata/C/"+filename2,[t',ProbEC,CoheC],"%6e")
@@ -114,7 +124,9 @@ fprintfMat("../Local2wdata/C/"+filename2,[t',ProbEC,CoheC],"%6e")
 
 [pos1,pos2] = TwowalkersIndex(N);
 
-filename3 = "ProbWWN"+string(N)+"_Mts"+string(Mts)+".dat"
+filename3 = "ProbWWN"+string(N)+"_Mts"+string(Mts)+kname+".dat"
 fprintfMat("../Local2wdata/H/"+filename3,[pos1,pos2,ProbwwH],"%6e")
 fprintfMat("../Local2wdata/S/"+filename3,[pos1,pos2,ProbwwS],"%6e")
 fprintfMat("../Local2wdata/C/"+filename3,[pos1,pos2,ProbwwC],"%6e")
+
+toc

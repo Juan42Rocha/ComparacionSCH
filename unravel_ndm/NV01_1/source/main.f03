@@ -150,7 +150,7 @@
  av_purity      = 0.0_wp
  equireached    = 0              ! number of realizations, reached equilibrium
  trace          = 0.0_wp
- ProbEq         = 1.0_wp 
+ ProbEq         = 0.0_wp 
  
 
 !                                                   Variables for the dynamics
@@ -410,10 +410,10 @@ CONTAINS
       !av_cohe = getCoherence_spM( tmpRho )
       !av_puri = getPurity_spM( tmpRho )
 
-       doma = domains       ( i ) / ( npart*maxRealizations +1) 
-       mag2 = magnetization2( i ) / ( npart*maxRealizations +1)
-       cohe = coherence     ( i ) / ( npart*maxRealizations +1)
-       av_ProbEq = ProbEq   ( i ) / ( npart*maxRealizations +1 )
+       doma = domains       ( i ) / ( npart*maxRealizations ) 
+       mag2 = magnetization2( i ) / ( npart*maxRealizations )
+       cohe = coherence     ( i ) / ( npart*maxRealizations )
+       av_ProbEq = ProbEq   ( i ) / ( npart*maxRealizations )
       !write(11, 111) i, cohe, doma, mag2, av_cohe, av_puri, equireached(i)
        write(11, 111) i, cohe, doma, av_ProbEq, mag2, equireached(i)
      end do

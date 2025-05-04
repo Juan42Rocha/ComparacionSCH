@@ -319,7 +319,7 @@ end
 
 
 // =================================================
-// Local proyecto to aniquilate the walkers
+// Local proyecto to annihilate the walkers
 // this proyector is sigma_x in ising
 // =================================================
 function Tc = ProjecMov(idx,N)
@@ -334,10 +334,26 @@ function Tc = ProjecMov(idx,N)
 
   ww = PosToIdWalker(w1,w2,N);
   Tc(ww,ww)  = 0 ;
-   ww = PosToIdWalker(w2,w1,N);
+  ww = PosToIdWalker(w2,w1,N);
   Tc(ww,ww)  = 0 ;
-  
 end
+function K =  KProy(K,idx,N);
+  if idx == 1 then
+     w1 = N;
+     w2 = 1;
+  else
+     w1 = idx;
+     w2 = idx-1;
+  end
+  ww = PosToIdWalker(w1,w2,N);
+  K(:,ww) = 0;
+  K(ww,:) = 0;
+  ww = PosToIdWalker(w2,w1,N);
+  K(:,ww) = 0;
+  K(ww,:) = 0;
+end
+
+
 
 // =================================================
 // All combinations of two walkers position
@@ -349,3 +365,103 @@ function [w1,w2] = TwowalkersIndex(N);
   w1 = kron(w,ones(1:N)');
   w2 = kron(ones(1:N)',w);
 end
+
+
+
+
+// =================================================
+// Selector of initial state
+// kState:
+// 0 : distance between walkers equal to N/2
+// 1 : distance between walkers equal to 3N/8
+// 2 : distance between walkers equal to N/4
+// 3 : distance between walkers equal to N/8
+// 4 : random distances
+// =================================================
+function  Istate =  InitialState(Ncase,N,kState)
+ 
+  if Ncase ~= "C" then;
+     if kState == 0 then;
+         Istate = kbW(N/2,N,N/2,N,N);
+     elseif kState == 1 then;
+         prob = modulo(N,8)/8;
+	 pos = int(N/8);
+     	 Istate = (1-prob)*kbW(N/2,pos,N/2,pos,N);
+     	 Istate = Istate + prob*kbW(N/2,pos+1,N/2,pos+1,N);
+     elseif kState == 2 then;
+         prob = modulo(N,4)/4;
+	 pos = int(N/4);
+     	 Istate = (1-prob)*kbW(N/2,pos,N/2,pos,N);
+     	 Istate = Istate + prob*kbW(N/2,pos+1,N/2,pos+1,N);
+     elseif kState == 3 then;
+         prob = modulo(N,8/3)/(8/3);
+	 pos = int(3*N/8);
+     	 Istate = (1-prob)*kbW(N/2,pos,N/2,pos,N);
+     	 Istate = Istate + prob*kbW(N/2,pos+1,N/2,pos+1,N);
+     elseif kState == 4 then;
+     	 Istate = 0;
+         for j = 1:N;
+	     for k = 1:N;
+	         if j ~= k then
+		    Istate =  Istate + kbW(j,k,j,k,N);
+ 		 end
+             end
+	 end
+	 Istate = Istate/(N^2-N);
+     else  
+         disp("Error en kState")
+	 exit
+     end
+  else
+     if kState == 0 then;
+         Istate = ketWW(N/2,N,N);
+     elseif kState == 1 then;
+         prob = modulo(N,8)/8;
+	 pos = int(N/8);
+     	 Istate = (1-prob)*ketWW(N/2,pos,N);
+     	 Istate = Istate + prob*ketWW(N/2,pos+1,N);
+     elseif kState == 2 then;
+         prob = modulo(N,4)/4;
+	 pos = int(N/4);
+     	 Istate = (1-prob)*ketWW(N/2,pos,N);
+     	 Istate = Istate + prob*ketWW(N/2,pos+1,N);
+     elseif kState == 3 then;
+         prob = modulo(N,8/3)/(8/3);
+	 pos = int(3*N/8);
+         Istate = (1-prob)*ketWW(N/2,pos,N);
+     	 Istate = Istate + prob*ketWW(N/2,pos+1,N);
+     elseif kState == 4 then;
+     	 Istate = 0;
+         for j = 1:N;
+	     for k = 1:N;
+	         if j ~= k then
+		    Istate =  Istate + ketWW(j,k,N);
+ 		 end
+             end
+	 end
+	 Istate = Istate/(N^2-N);
+     else  
+         disp("Error en kState")
+	 exit
+     end
+  end
+
+
+end
+
+function strg = kStateName(kState)
+  if kState == 0 then;
+     strg = "";     
+  elseif kState == 1 then;
+     strg = "3N8";  
+  elseif kState == 2 then;
+     strg = "N4";
+  elseif kState == 3 then;
+     strg = "N8";
+  elseif kState == 4 then;
+     strg = "allPos";
+  else  
+     disp("Error en kState")
+     exit
+  end
+ end

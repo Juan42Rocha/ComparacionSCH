@@ -790,31 +790,31 @@ Este operador no conserva la probabilidad, elimina la probabilidad de las camina
 	\label{fig:desviacionn10isingvswalkers}
 \end{figure}
 
-\vspace{5cm}
-\subsection{N=14 Ising vs Walkers}
-
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/ProbEqN14IsingvsWalkers}
-	\caption{Probabilidad  de equilibrio en Ising para $N=14$ spins comparando con al probabilidad de aniquilación entre 2 caminantes perezosos.}
-	\label{fig:probeqn14isingvswalkers}
-\end{figure}
-
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DistrW1N14IsingvsWalkers}
-	\caption{Distribuciones de probabilidad de la frontera $01$ ..}
-	\label{fig:distrw1n14isingvswalkers}
-\end{figure}
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DesviacionN14IsingvsWalkers}
-	\caption{}
-	\label{fig:desviacionn14isingvswalkers}
-\end{figure}
+%\vspace{5cm}
+%\subsection{N=14 Ising vs Walkers}
+%
+%
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/ProbEqN14IsingvsWalkers}
+%	\caption{Probabilidad  de equilibrio en Ising para $N=14$ spins comparando con al probabilidad de aniquilación entre 2 caminantes perezosos.}
+%	\label{fig:probeqn14isingvswalkers}
+%\end{figure}
+%
+%
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DistrW1N14IsingvsWalkers}
+%	\caption{Distribuciones de probabilidad de la frontera $01$ ..}
+%	\label{fig:distrw1n14isingvswalkers}
+%\end{figure}
+%
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DesviacionN14IsingvsWalkers}
+%	\caption{}
+%	\label{fig:desviacionn14isingvswalkers}
+%\end{figure}
 
 \newpage 
 \subsection{N=18 Ising vs Walkers}
@@ -834,37 +834,339 @@ Este operador no conserva la probabilidad, elimina la probabilidad de las camina
 	\caption{Distribuciones de probabilidad de la frontera $01$ .}
 	\label{fig:distrw1n18isingvswalkers}
 \end{figure}
+%
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DesviacionN18IsingvsWalkers}
+%	\caption{}
+%	\label{fig:desviacionn18isingvswalkers}
+%\end{figure}
+
+%\newpage
+%
+%\subsection{otros}
+%
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/ProbEqN40Walkers}
+%	\caption{Probabilidad  de equilibrio en Ising para $N=40$ spins comparando con al probabilidad de aniquilación entre 2 caminantes perezosos.}
+%	\label{fig:probeqn40vswalkers}
+%\end{figure}
+%
+%
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DistrW1N40Walkers}
+%	\caption{ .}
+%	\label{fig:distrw1n40walkers}
+%\end{figure}
+%
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DesviacionN40Walkers}
+%	\caption{}
+%	\label{fig:desviacionn40walkers}
+%\end{figure}
+
+\newpage
+
+\section{Dos caminante perezosos con operadores de Kraus locales}
+
+
+\subsection{Acción de los operadores de Kraus sobre spines }
+
+Para el caso particular donde tenemos un estado con dos fronteras, podemos saber como actúan los operadores de kraus $\{K_{1}^j,K_{2}^j\}$ sobre el spin $j$  y como se ve reflejado eso en la base de caminantes.
+
+Por ejemplo para el estado  $\ket{000111}$,  el operador $K_{1}^j$ con cualquier $j$ es cero. Nos interesa la acción del segundo operador $K_{2}^j$  que para $j=2,5$ (contando desde la izquierda a la derecha y comenzando a contar en 1) regresa el mismo estado y para $j=1,3,4$ y $6$  tenemos la superposición.\\
+
+Con $j=2$ y con Hadamard tenemos 
+
+\begin{equation}
+	K_{4}^{(4)} \ket{000111} = \frac{1}{\sqrt{2}} (\ket{000011} - \ket{000111})
+\end{equation}
+
+En caminantes nos queda (con numeración global) 
+
+
+\begin{equation}
+	K_{4}^{(4)} \ket{3,6} = \frac{1}{\sqrt{2}} (\ket{4,6} - \ket{3,5})
+\end{equation}
+
+\tc{red}{Luego puedo adaptarlo a la nomenclatura usual en spins, por ahora es más fácil si coincide el spin con la frontera a la derecha}
+
+Entonces para  los caminantes/fronteras que están a más de un spin de distancia tenemos 
+
+
+\begin{align}
+K_{2}^a \ket{a,b} =& \frac{1}{\sqrt{2}}( \ket{a-1,b} + \ket{a,b} ) \\
+K_{2}^{a+1} \ket{a,b} =& \frac{1}{\sqrt{2}}( \ket{a+1,b} - \ket{a,b} )
+\end{align}
+
+Con el walker 2 tenemos algo parecido  
+
+\begin{align}
+K_{2}^b \ket{a,b} = &\frac{1}{\sqrt{2}}( \ket{a,b-1} - \ket{a,b} )\\
+K_{2}^{b+1} \ket{a,b} =& \frac{1}{\sqrt{2}}( \ket{a,b+1} + \ket{a,b} )
+\end{align}
+
+En principio el operador de kraus $K_{2}^j$ solo modifica un caminante al a vez así que debería ser algo así como $K_{2}^j = \mathbb{1} \otimes X $  o bien $K_{2}^j = X \otimes \mathbb{1} $ pero como  las fronteras no pueden estar a uno de distancia porque en se aplica $K_{1}^j$ y tampoco pueden estar en la misma posición  el operador de kraus local que hace los desplazamientos  sin importar que caminante sea tiene la forma 
+
+\begin{equation}
+	Kw^j= (X_1^j \otimes X_2^j) P^j 
+\end{equation}
+
+donde para $1<j \leq N$ (para $j=1$ se tienen que considerar las condiciones de frontera periódicas) y $P^j$ es el proyector que limita a los caminantes a moverse  solo  cuando están lejos de la aniquilación. 
+
+\begin{equation}
+  X_1^j =   \mathbb{1}_{j-2,j-2} \oplus U1_{H,S} \oplus  \mathbb{1}_{N-j,N-j} 
+\end{equation}
+
+\begin{equation}
+	X_2^j =   \mathbb{1}_{j-2,j-2} \oplus U2_{H,S} \oplus  \mathbb{1}_{N-j,N-j} 
+\end{equation}
+
+Si bien $U1_{H,S}$ y $U2_{H,S}$ pueden ser iguales si queremos replicar exactamente la matriz de densidad en Ising  tienen que ser diferentes. 
+
+Para Hadamard tenemos 
+\begin{equation}
+	U1_{H} = \dfrac{1}{\sqrt{2}} \begin{vmatrix}
+	   -1 & 1 \\
+		1 & 1
+	\end{vmatrix}
+	\qquad
+	U2_{H} = \dfrac{1}{\sqrt{2}} \begin{vmatrix}
+		1 & 1 \\
+		1 &-1
+	\end{vmatrix}
+\end{equation}
+
+Con $S$ es 
+\begin{equation}
+	U1_{S} = \dfrac{1}{\sqrt{2}} \begin{vmatrix}
+		1 & 1 \\
+		-1 & 1
+	\end{vmatrix}
+	\qquad
+	U2_{S} = \dfrac{1}{\sqrt{2}} \begin{vmatrix}
+		1 & -1 \\
+		1 & 1
+	\end{vmatrix}
+\end{equation}
+
+ Como el operador  de Kraus $K_{1}^j$ es que hace la aniquilación en spins (la aniquilación en caminante) y para nuestro caso vamos a perder la norma.
+ 
+ Ejemplo de la acción de $K_{1}^j$ 
+ 
+
+\begin{equation}
+	K_{4}^{(4)} \ket{000100} = \ket{000000}
+\end{equation}
+ 
+ En caminantes es  cuando $\abs{a-b}=1$
+ 
+\begin{align}
+	K_{1}^a \ket{a,b} = & 0 \\
+	K_{1}^{b} \ket{b,a} =& 0
+\end{align} 
+
+Entonces necesitamos separar cuando  los caminantes se mueven y cuando se aniquilan. 
+
+\begin{equation}
+	P^j = \mathbb{1} - \ketbra{j,j-1}{j,j-1} - \ketbra{j-1,j}{j-1,j}
+\end{equation}
+
+Nota: en las simulación que muestro también reste el proyector $\ketbra{j}{j}$ no debería hacer diferencia. 
+Entonces un paso elemental es 
+
+
+\begin{equation}
+	\rho(t+1) = \frac{1}{N} \sum_{j=1}^{N} Kw^j \rho(t) {Kw^j}^\dagger
+\end{equation}
+
+
+El observable que corresponde a la probabilidad de equilibrio es la probabilidad de aniquilación y corresponde a la la traza que pierde $\rho$.
+
+\begin{equation}
+	\text{Prob.Eq}(t) = \text{Prob.Aniquilación}(t) = 1-tr(\rho(t))
+\end{equation}
+
+\vspace{5cm}
+
+\subsection{Comparación }
+
+Voy a comparar con $N=10$ donde Ising se calculo con el exacto numérico y con $N=18$ donde Ising se calculo con unraveling.
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DesviacionN18IsingvsWalkers}
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/Local2wfig/ProbEqIsingVsWalkersN10}
 	\caption{}
-	\label{fig:desviacionn18isingvswalkers}
+	\label{fig:probeqisingvswalkersn10}
+\end{figure}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/Local2wfig/ProbEqIsingVsWalkersN18}
+	\caption{}
+	\label{fig:probeqisingvswalkersn18}
+\end{figure}
+
+\vspace{2cm}
+
+\subsection{Tiempos medios }
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.95\linewidth]{../LazzyWalker/Local2wfig/HaltimeProbEq2x2}
+	\caption{}
+	\label{fig:haltimeprobeq2x2}
+\end{figure}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../LazzyWalker/Local2wfig/hattimevsNfits}
+	\caption{}
+	\label{fig:hattimevsn}
+\end{figure}
+
+\vspace{2cm}
+Quiero comparar con el exponente con los datos reportados por Gustavo-Soham-Thomas 
+
+\begin{table}[h!]
+\begin{center}
+\begin{tabular}{|c||c|c|c|} \hline
+	     & S & Clásico & Hadamard \\ \hline \hline
+ Ising	 & 1.781   & x & 2.073 \\ \hline
+w [10-20]& 1.853 & x & 2.138  \\ \hline
+w [20-40]& 1.909 & x & 2.064 \\ \hline
+\end{tabular}
+\end{center}
+\end{table}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/Local2wfig/hattimevsNfitsAndIsing}
+	\caption{}
+	\label{fig:hattimevsnfitsandising}
+\end{figure}
+
+
+
+\newpage
+\section{Propuesta para visualizar la probabilidad conjunta}
+
+La propuesta es visualizar en lugar de dos caminantes unidimensionales a un caminante en dos dimensiones  o bien solo graficar posición del caminante 1 vs la posición del caminante 2.  Acá la escala de color está en escala logarítmica. 
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{../LazzyWalker/Local2wfig/distwwN18inicial}
+	\caption{}
+	\label{fig:distwwn18inicial}
+\end{figure}
+
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.1\linewidth]{../LazzyWalker/Local2wfig/distww3x3}
+	\caption{}
+	\label{fig:distww3x3}
+\end{figure}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.1\linewidth]{../LazzyWalker/Local2wfig/distww3x3N40}
+	\caption{}
+	\label{fig:distww3x3n40}
 \end{figure}
 
 \newpage
 
-\subsection{otros}
+\subsection{Otras condiciones iniciales}
+
+Elegir como condición inicial aleatoria donde los dos caminantes tengan una separación de  $N/2$  \\
+\textbf{La probabilidad de equilibrio  es igual que al iniciar solo de la condición incial $\ketbra{d/2,d}$}
+
+
+\begin{itemize}
+
+\item Elegir aleatoriamente las dos posiciones de los caminantes de tal forma que no se aniquilen instantaneamente.
+
+\begin{equation}
+	\rho(t=0) = \frac{1}{N^2-N} \sum_{i \neq j}^{N} \ketbra{i,j}
+\end{equation}
+
+\item  Iniciar con una separación entre los camiante de $N/8$
+
+\begin{equation}
+	\rho(t=0) =  \ketbra{\frac{N}{2},\frac{3N}{8}}
+\end{equation}
+
+
+\item  Iniciar con una separación entre los camiante de $N/4$
+
+\begin{equation}
+	\rho(t=0) =  \ketbra{\frac{N}{2},\frac{N}{4}}
+\end{equation}
+
+
+\item  Iniciar con una separación entre los camiante de $3N/8$
+
+\begin{equation}
+	\rho(t=0) =  \ketbra{\frac{N}{2},\frac{N}{8}}
+\end{equation}
+
+\end{itemize}
+
+
+Cuando se empiza con posiciones (y por ello distancias) aleatorias en los caminantes
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/ProbEqN40Walkers}
-	\caption{Probabilidad  de equilibrio en Ising para $N=40$ spins comparando con al probabilidad de aniquilación entre 2 caminantes perezosos.}
-	\label{fig:probeqn40vswalkers}
-\end{figure}
-
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DistrW1N40Walkers}
-	\caption{ .}
-	\label{fig:distrw1n40walkers}
-\end{figure}
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../LazzyWalker/2wfig/DesviacionN40Walkers}
+	\includegraphics[width=0.7\linewidth]{../LazzyWalker/Local2wfig/distwwN10allpos}
 	\caption{}
-	\label{fig:desviacionn40walkers}
+	\label{fig:distwwn10allpos}
 \end{figure}
 
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.85\linewidth]{../LazzyWalker/Local2wfig/ProbEq1posVsNposN40}
+	\caption{Probabilidad de equilibrio con la condición inicial $\ket{N/2,N}$ vs un estado aleatorio $\ket{i,j}$}
+	\label{fig:probeq1posvsnposn40}
+\end{figure}
+
+
+Para el resto de condiciones iniciales los tiempos medios del proceso clásico son los siguientes   
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.85\linewidth]{../LazzyWalker/Local2wfig/HalftimeAllClasical}
+	\caption{}
+	\label{fig:halftimeallclasical}
+\end{figure}
+
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.85\linewidth]{../LazzyWalker/Local2wfig/HalftimeSomeDwfit-loglog}
+	\caption{}
+	\label{fig:halftimesomedistances}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+ 
