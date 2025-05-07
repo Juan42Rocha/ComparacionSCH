@@ -408,6 +408,11 @@ function  Istate =  InitialState(Ncase,N,kState)
              end
 	 end
 	 Istate = Istate/(N^2-N);
+     elseif kState == 5 then;
+         prob = modulo(N,6)/(6);
+	 pos = int(N/6);
+     	 Istate = (1-prob)*kbW(N/2,pos,N/2,pos,N);
+     	 Istate = Istate + prob*kbW(N/2,pos+1,N/2,pos+1,N);
      else  
          disp("Error en kState")
 	 exit
@@ -440,6 +445,11 @@ function  Istate =  InitialState(Ncase,N,kState)
              end
 	 end
 	 Istate = Istate/(N^2-N);
+     elseif kState == 5 then;
+         prob = modulo(N,6)/(6);
+	 pos = int(N/6);
+     	 Istate = (1-prob)*ketWW(N/2,pos,N);
+     	 Istate = Istate + prob*ketWW(N/2,pos+1,N/2,N);
      else  
          disp("Error en kState")
 	 exit
@@ -460,6 +470,8 @@ function strg = kStateName(kState)
      strg = "N8";
   elseif kState == 4 then;
      strg = "allPos";
+  elseif kState == 5 then;
+     strg = "N3";
   else  
      disp("Error en kState")
      exit

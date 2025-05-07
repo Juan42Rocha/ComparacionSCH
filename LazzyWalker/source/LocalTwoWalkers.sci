@@ -12,7 +12,7 @@
 // Load quantum information libraries
 
 exec('../../QInfLib/LCFuct.sci',-1)
-exec('../../QInfLib/wkFunct.sci',-1)
+exec('../../QInfLib/WkFunct.sci',-1)
 
 function [Cohere,ProbEq,Distw1,Probww] = LocalTwoWalkers(N,kState,Ncase,Mts);
 
@@ -83,9 +83,13 @@ end   // fin ciclo sobre mts
 end
 
 
-N = 10;
-Mts = 10;
-kState = 3;
+for N = [10:26 30 40 ];
+Mts = 120;
+
+if N== 30 then; Mts =180; end
+if N== 40 then; Mts =280; end
+if N== 50 then; Mts =420; end
+kState = 5;
 
 kname = kStateName(kState);
 
