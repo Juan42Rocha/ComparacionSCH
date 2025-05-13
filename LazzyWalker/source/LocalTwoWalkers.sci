@@ -133,4 +133,4 @@ fprintfMat("../Local2wdata/H/"+filename3,[pos1,pos2,ProbwwH],"%6e")
 fprintfMat("../Local2wdata/S/"+filename3,[pos1,pos2,ProbwwS],"%6e")
 fprintfMat("../Local2wdata/C/"+filename3,[pos1,pos2,ProbwwC],"%6e")
 
-toc
+end

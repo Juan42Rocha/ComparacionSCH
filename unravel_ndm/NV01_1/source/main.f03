@@ -185,9 +185,12 @@
 !end do
 
  npart= 1
- !$omp parallel do private(realization,ket_Psi) reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence)
+ !$omp parallel do private(realization,ket_Psi,char_bnry)
+ !reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence,equireached)
  do realization= 1, maxRealizations
 
+   char_bnry = trim( adjustl( char_bnry_in ) )
+  
    if (modeInitstate == 0) call rnd_perm_of_bnry(char_bnry)
    call bin2vec(char_bnry, ket_Psi)
 
@@ -220,8 +223,11 @@
 !end do
 
  npart= 2
- !$omp parallel do private(realization,ket_Psi) reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence)
+ !$omp parallel do private(realization,ket_Psi,char_bnry)
+ !reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence,equireached)
  do realization= 1, maxRealizations
+
+   char_bnry = trim( adjustl( char_bnry_in ) )
 
    if (modeInitstate == 0) call rnd_perm_of_bnry(char_bnry)
    call bin2vec(char_bnry, ket_Psi)
@@ -251,8 +257,11 @@
  call save_Data()
 
  npart= 3
- !$omp parallel do private(realization,ket_Psi) reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence)
+ !$omp parallel do private(realization,ket_Psi,char_bnry)
+ !reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence,equireached)
  do realization= 1, maxRealizations
+
+   char_bnry = trim( adjustl( char_bnry_in ) )
 
    if (modeInitstate == 0) call rnd_perm_of_bnry(char_bnry)
    call bin2vec(char_bnry, ket_Psi)
@@ -282,8 +291,11 @@
  call save_Data()
 
  npart= 4
- !$omp parallel do private(realization,ket_Psi) reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence)
+ !$omp parallel do private(realization,ket_Psi,char_bnry)
+ !reduction(+:domains,magnetization2,ProbEq,ProbabilityDistribution,coherence,equireached)
  do realization= 1, maxRealizations
+
+   char_bnry = trim( adjustl( char_bnry_in ) )
 
    if (modeInitstate == 0) call rnd_perm_of_bnry(char_bnry)
    call bin2vec(char_bnry, ket_Psi)

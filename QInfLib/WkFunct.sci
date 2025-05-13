@@ -449,7 +449,7 @@ function  Istate =  InitialState(Ncase,N,kState)
          prob = modulo(N,6)/(6);
 	 pos = int(N/6);
      	 Istate = (1-prob)*ketWW(N/2,pos,N);
-     	 Istate = Istate + prob*ketWW(N/2,pos+1,N/2,N);
+     	 Istate = Istate + prob*ketWW(N/2,pos+1,N);
      else  
          disp("Error en kState")
 	 exit
