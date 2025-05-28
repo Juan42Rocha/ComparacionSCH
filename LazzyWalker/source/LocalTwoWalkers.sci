@@ -34,7 +34,7 @@ Id = eye(N,N);
 
 
 if Ncase ~= "C" then;
-    Rho = InitialState(Ncase,N,kState);
+    Rho = InitialState(Ncase,N,kState);//kbW(N/2,N,N/2,1,N);
     Probww(:,1) = diag(Rho);
     Distw1(:,1) = psutrace(vectokets(diag(Rho),N),1,1,N);
 else
@@ -64,9 +64,9 @@ for k = 1:Mts;         // ciclo sobre mts
 		// t = t + K*Rho*K';
 		
             end   // fin ciclo sobre suma convexa
-	
+	    
 	    Rho = (t/N);
-	    Probww(:,cont+1) = diag(Rho);
+ 	    Probww(:,cont+1) = diag(Rho);
 	    Distw1(:,cont+1) = psutrace(vectokets(diag(Rho),N),1,1,N)  
 	    ProbEq(cont+1) = 1 - sum(Distw1(:,cont+1));
 	    Cohere(cont+1) = sum(abs(Rho)) -1 +ProbEq(cont+1);	    
@@ -83,13 +83,13 @@ end   // fin ciclo sobre mts
 end
 
 
-for N = [10:26 30 40 ];
+for N = [14:2:18]//:26 30 40 ];
 Mts = 120;
-
+disp(N)
 if N== 30 then; Mts =180; end
 if N== 40 then; Mts =280; end
 if N== 50 then; Mts =420; end
-kState = 5;
+kState = 6;
 
 kname = kStateName(kState);
 

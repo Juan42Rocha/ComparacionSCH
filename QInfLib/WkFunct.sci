@@ -145,6 +145,9 @@ function [k1,k2,k3] = KrausLWalker(N,pnm,Nc);
      //quit();
      break;
   end
+  for k=1:2:N;
+     k1(k:k+1,k:k+1) = op;
+  end
   k2(2:N-1,2:N-1) = k1(1:N-2,1:N-2);
   k2(1,1) = op(2,2);
   k2(N,N) = op(1,1);
@@ -377,85 +380,63 @@ end
 // 2 : distance between walkers equal to N/4
 // 3 : distance between walkers equal to N/8
 // 4 : random distances
+// 5 : distance between walkers equal to N/3
+// 6 : initial state from Ising needs a clasical
+//     simulation with 40k realization and
+//     10 montecarlo  steps
 // =================================================
-function  Istate =  InitialState(Ncase,N,kState)
- 
-  if Ncase ~= "C" then;
-     if kState == 0 then;
-         Istate = kbW(N/2,N,N/2,N,N);
-     elseif kState == 1 then;
-         prob = modulo(N,8)/8;
-	 pos = int(N/8);
-     	 Istate = (1-prob)*kbW(N/2,pos,N/2,pos,N);
-     	 Istate = Istate + prob*kbW(N/2,pos+1,N/2,pos+1,N);
-     elseif kState == 2 then;
-         prob = modulo(N,4)/4;
-	 pos = int(N/4);
-     	 Istate = (1-prob)*kbW(N/2,pos,N/2,pos,N);
-     	 Istate = Istate + prob*kbW(N/2,pos+1,N/2,pos+1,N);
-     elseif kState == 3 then;
-         prob = modulo(N,8/3)/(8/3);
-	 pos = int(3*N/8);
-     	 Istate = (1-prob)*kbW(N/2,pos,N/2,pos,N);
-     	 Istate = Istate + prob*kbW(N/2,pos+1,N/2,pos+1,N);
-     elseif kState == 4 then;
-     	 Istate = 0;
-         for j = 1:N;
-	     for k = 1:N;
-	         if j ~= k then
-		    Istate =  Istate + kbW(j,k,j,k,N);
- 		 end
-             end
-	 end
-	 Istate = Istate/(N^2-N);
-     elseif kState == 5 then;
-         prob = modulo(N,6)/(6);
-	 pos = int(N/6);
-     	 Istate = (1-prob)*kbW(N/2,pos,N/2,pos,N);
-     	 Istate = Istate + prob*kbW(N/2,pos+1,N/2,pos+1,N);
-     else  
-         disp("Error en kState")
-	 exit
-     end
-  else
-     if kState == 0 then;
-         Istate = ketWW(N/2,N,N);
-     elseif kState == 1 then;
-         prob = modulo(N,8)/8;
-	 pos = int(N/8);
-     	 Istate = (1-prob)*ketWW(N/2,pos,N);
-     	 Istate = Istate + prob*ketWW(N/2,pos+1,N);
-     elseif kState == 2 then;
-         prob = modulo(N,4)/4;
-	 pos = int(N/4);
-     	 Istate = (1-prob)*ketWW(N/2,pos,N);
-     	 Istate = Istate + prob*ketWW(N/2,pos+1,N);
-     elseif kState == 3 then;
-         prob = modulo(N,8/3)/(8/3);
-	 pos = int(3*N/8);
-         Istate = (1-prob)*ketWW(N/2,pos,N);
-     	 Istate = Istate + prob*ketWW(N/2,pos+1,N);
-     elseif kState == 4 then;
-     	 Istate = 0;
-         for j = 1:N;
-	     for k = 1:N;
-	         if j ~= k then
-		    Istate =  Istate + ketWW(j,k,N);
- 		 end
-             end
-	 end
-	 Istate = Istate/(N^2-N);
-     elseif kState == 5 then;
-         prob = modulo(N,6)/(6);
-	 pos = int(N/6);
-     	 Istate = (1-prob)*ketWW(N/2,pos,N);
-     	 Istate = Istate + prob*ketWW(N/2,pos+1,N);
-     else  
-         disp("Error en kState")
-	 exit
-     end
-  end
+function  Istate =  InitialState(Hcase,N,kState)
+   Istate = 0;
+   if kState == 0 then;
+      Istate = ketWW(N/2,N,N);
+   elseif kState == 1 then;
+      prob = modulo(N,8)/8;
+      pos = int(N/8);
+      Istate = (1-prob)*ketWW(N/2,pos,N);
+      Istate = Istate + prob*ketWW(N/2,pos+1,N);
+   elseif kState == 2 then;
+      prob = modulo(N,4)/4;
+      pos = int(N/4);
+      Istate = (1-prob)*ketWW(N/2,pos,N);
+      Istate = Istate + prob*ketWW(N/2,pos+1,N);
+   elseif kState == 3 then;
+      prob = modulo(N,8/3)/(8/3);
+      pos = int(3*N/8);
+      Istate = (1-prob)*ketWW(N/2,pos,N);
+      Istate = Istate + prob*ketWW(N/2,pos+1,N);
+   elseif kState == 4 then;
+      for j = 1:N;
+         for k = 1:N;
+	   if j ~= k then
+	     Istate =  Istate + ketWW(j,k,N);
+	   end
+         end
+      end
+      Istate = Istate/(N^2-N);
+   elseif kState == 5 then;
+      prob = modulo(N,6)/(6);
+      pos = int(N/6);
+      Istate = (1-prob)*ketWW(N/2,pos,N);
+      Istate = Istate + prob*ketWW(N/2,pos+1,N);
+   elseif kState == 6 then;
+      fdir = "../../unravel_ndm/data/PD/MIC00_"+string(N)+"_"+string(N)+".000_40k_PD.dat"
+      data = fscanfMat(fdir);
+      dom = getDomainOfBasis(N);
+      indx= find(dom==2);
+      c = allwalks2dom(indx,data(2:N^2-N+1,10)./sum(data(2:N^2-N+1,10)),N);
 
+      for j=1:size(c,1);
+        w1 = c(j,1)+N/2; w2 =  modulo(c(j,2)+N-1,N)+1;
+        Istate = Istate +  c(j,3)*ketWW(w1,w2,N);
+      end;
+   else
+     disp("Error en kState")
+     exit
+   end
+
+   if Hcase ~= "C" then
+     Istate = diag(Istate);
+   end
 
 end
 
@@ -472,7 +453,9 @@ function strg = kStateName(kState)
      strg = "allPos";
   elseif kState == 5 then;
      strg = "N3";
-  else  
+  elseif kState == 6 then;
+     strg = "Is";
+  else
      disp("Error en kState")
      exit
   end
