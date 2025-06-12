@@ -384,6 +384,8 @@ end
 // 6 : initial state from Ising needs a clasical
 //     simulation with 40k realization and
 //     10 montecarlo  steps
+// 7 : initila state with de fit from Ising
+//     using the distribution of the distances
 // =================================================
 function  Istate =  InitialState(Hcase,N,kState)
    Istate = 0;
@@ -429,6 +431,18 @@ function  Istate =  InitialState(Hcase,N,kState)
         w1 = c(j,1)+N/2; w2 =  modulo(c(j,2)+N-1,N)+1;
         Istate = Istate +  c(j,3)*ketWW(w1,w2,N);
       end;
+   elseif kState == 7 then;
+      a = -1.279318e-03;
+      b = 2.216863e-02;
+      c = -9.996421e-03;
+      for j=1:N/2
+          p = abs((a*(j*(18/N))^2 +b*(j*(18/N))+c)*18/N);
+	  if j<N/2 then;
+	     p = 2*p;
+	  end
+       	  Istate = Istate + p*ketWW(j,N,N);
+      end
+      Istate = Istate./sum(Istate);
    else
      disp("Error en kState")
      exit
@@ -455,6 +469,8 @@ function strg = kStateName(kState)
      strg = "N3";
   elseif kState == 6 then;
      strg = "Is";
+  elseif kState == 7 then;
+     strg = "Isdist"
   else
      disp("Error en kState")
      exit
