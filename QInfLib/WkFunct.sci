@@ -157,7 +157,37 @@ function [k1,k2,k3] = KrausLWalker(N,pnm,Nc);
   k2 = k2*a;
   k3 = k3*b;
 end
+function [k1,k2,k3] = KrausWalker(N,pnm,Nc);
 
+  k1 = eye(N,N);
+  k2 = eye(N,N);
+  k3 = eye(N,N);
+//  t  = eye(N,N);
+  a = sqrt(pnm);//sqrt(1-pnm);
+  b = sqrt(1-pnm);//sqrt(2*pnm-1);
+  if Nc == "H" then
+     op = [-a  b ; b a]./sqrt(2);
+  elseif Nc == "H2" then
+     op = [a b ; b -a]./sqrt(2);
+  elseif Nc == "S" then
+     op = [a -b; b a]./sqrt(2);
+  else;
+     disp("Error en operdor H o S")
+     //quit();
+     break;
+  end
+  for k=1:2:N;
+     k1(k:k+1,k:k+1) = op;
+  end
+  k2(2:N-1,2:N-1) = k1(1:N-2,1:N-2);
+  k2(1,1) = op(2,2);
+  k2(N,N) = op(1,1);
+  k2(N,1) = op(1,2);
+  k2(1,N) = op(2,1);
+//  k1 = k1*a;
+//  k2 = k2*a;
+//  k3 = k3*b;
+end
 
 function [K11,K12,K13,K21,K22,K23] = KraustwoLWalkers(N,Nc,Nc2)
    [k11,k12,k13]= KrausLWalker(N,(N-2)/N,Nc);

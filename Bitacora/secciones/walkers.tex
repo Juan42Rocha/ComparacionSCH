@@ -42,7 +42,7 @@ Con una cadena de $8$ spins la siguiente es la notación dada la cadena  las pos
 
 donde $\ket{w_1,w_2} = \ket{w_1} \otimes \ket{w_2}$ con $w_1,w_2 \in \{-\frac{N}{2}+1, \dots -1,0,1, \dots \frac{N}{2} \}$.
 
-$\ket{w_k} = \delta_{w_k+\frac{N}{2},j} \hat{e}_{j}$
+
 
    
 
@@ -83,26 +83,25 @@ $\ket{w_k} = \delta_{w_k+\frac{N}{2},j} \hat{e}_{j}$
 %\end{verbatim}
 
 
-Simulando para $N=10$ y trazando sobre el segundo caminante ($w_2$) podemos ver la distribución de probabilidades, primero el caso clásico
+%Simulando para $N=10$ y trazando sobre el segundo caminante ($w_2$) podemos ver la distribución de probabilidades, primero el caso clásico
 
+%
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/Cw1t11}
+%	\caption{$10$ pasos del caminante-ising, la posición $-5$ corresponde ala probabilidad de equilibrio .}
+%	\label{fig:cw1t11}
+%\end{figure}
+%
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/Cw1t5}
+%	\caption{$5$ pasos del caminante-ising, con estos pasos aun no se llega al equilibrio .}
+%	\label{fig:cw1t5}
+%\end{figure}
+%
 
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/Cw1t11}
-	\caption{$10$ pasos del caminante-ising, la posición $-5$ corresponde ala probabilidad de equilibrio .}
-	\label{fig:cw1t11}
-\end{figure}
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/Cw1t5}
-	\caption{$5$ pasos del caminante-ising, con estos pasos aun no se llega al equilibrio .}
-	\label{fig:cw1t5}
-\end{figure}
-
-\newpage
-
-Comparamos las extensión cuánticas con el mapa clásico para $t=5$ (fig \ref{fig:schwt5logy}).
+%Comparamos las extensión cuánticas con el mapa clásico para $t=5$ .
 
 %\begin{figure}[h!]
 %	\centering
@@ -110,15 +109,15 @@ Comparamos las extensión cuánticas con el mapa clásico para $t=5$ (fig \ref{f
 %	\caption{S, C y H para $t=5$, eje $y$ está en escala logaritmica}
 %	\label{fig:schwt5logy}
 %\end{figure}
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/SCHwt5}
-	\caption{S, C y H para $t=5$}
-	\label{fig:schwt5}
-\end{figure}
-
-\newpage
+%
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/SCHwt5}
+%	\caption{S, C y H para $t=5$}
+%	\label{fig:schwt5}
+%\end{figure}
+%
+%\newpage
 
 %\begin{figure}[h!]
 %	\centering
@@ -127,12 +126,12 @@ Comparamos las extensión cuánticas con el mapa clásico para $t=5$ (fig \ref{f
 %	\label{fig:schwt10logy}
 %\end{figure}
 %
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/SCHwt10}
-	\caption{S, C y H para $t=10$}
-	\label{fig:schwt10}
-\end{figure}
+%\begin{figure}[h!]
+%	\centering
+%	\includegraphics[width=0.9\linewidth]{../IsingAndWaker/fig/SCHwt10}
+%	\caption{S, C y H para $t=10$}
+%	\label{fig:schwt10}
+%\end{figure}
 
 Con $N=14$ espero ver una mayor diferencia entre los 3 mapas.
 
@@ -170,98 +169,7 @@ Con espines la probabilidad de moverse del caminante depende del tamaño del sis
 donde $N$ es e número de espines o en el espacio de los 2 caminantes es el número de posicione accesibles. Estas probabilidades son resultado de que al aplicar el mapa local con las reglas de Glauber para cada caminante solo hay 2 espines en los que se puede aplicar y mordicar su posición, en todas las todos los otros espines los caminantes no se mueven. Dichos 2 spins  son los que  mueven  el caminante a la izquierda  o a la derecha.\\
 
 \subsection{Versión clásica}
-
-Buscando replicar esto vamos a usar dos operaciones locales que mueven al caminante  o lo deja en su lugar. 
-
-\begin{equation}
-\begin{split}
-	R = 
-\begin{vmatrix}
-	 1 & 0 & 0\\ 
-	 0 & 0.5 & 0.5 \\ 
-	 0 & 0.5 & 0.5 
-\end{vmatrix}
-\begin{vmatrix}
-	0 \\ 
-	1  \\ 
-	0  
-\end{vmatrix}
-=
-\begin{vmatrix}
-	0 \\ 
-	0.5  \\ 
-	0.5  
-\end{vmatrix}
-  & \qquad \qquad
-	L = 
-	\begin{vmatrix}
-		0.5 & 0.5 & 0\\ 
-		0.5 & 0.5 & 0\\ 
-		0   & 0 & 1
-	\end{vmatrix}
-	\begin{vmatrix}
-		0 \\ 
-		1  \\ 
-		0  
-	\end{vmatrix}
-	=
-	\begin{vmatrix}
-		0.5 \\ 
-		0.5  \\ 
-		0  
-	\end{vmatrix}
-\end{split}
-\end{equation}
-
-
-Con $R$ hacemos un paso a la derecha y con $L$  a la izquierda.
-
-En un principio consideré que la aplicación en promedio de los dos mapas
-debería ser una paso loca (Comprobé que solo se necesita uno).
-
-
-\begin{equation}
-	T = \frac{R+L}{2} =
-	\begin{vmatrix}
-	 0.75 & 0.25 & 0\\ 
-	 0.25 & 0.5 & 0.25\\ 
-	 0 & 0.25 & 0.75
-	\end{vmatrix}
-\end{equation}
-
-Para el caso clásico se podría construir  una matriz de transición del todo el espacio (o casi por eso de las fronteras), en el pasado no ha salido muy bien buscar cosas globales.
-
-
-
-
-\begin{equation}
-   \vec{p}(t+1) = \frac{1}{N} \left( \sum_{j=2}^{N-1} T^j \vec{p}(t) + 2\vec{p}(t) \right)
-\end{equation}
-
-Se suma 2 veces más el vector $\vec{p}(t)$ debido a que  no tengo claro como  operar en las fronteras  ya que ahí es donde será la primer colisión. Para la construcción de $T^j$ se pone en un bloque de $3\times 3$ la matriz $T$ donde $j$ es el centro de la matriz. Por ejemplo para $N=10$ la forma de $T^5$ es 
-
-\begin{equation}
-	T^5 = 
-	\begin{vmatrix}
-		1 &  0 &  0 &  0  &   0  &   0  &   0 &  0 &  0 &  0 \\
-		0 &  1 &  0 &  0  &   0  &   0  &   0 &  0 &  0 &  0\\
-		0 &  0 &  1 &  0  &   0  &   0  &   0 &  0 &  0 &  0\\
-		0 &  0 &  0 & 0.75&  0.25&   0  &   0 &  0 &  0 &  0\\
-		0 &  0 &  0 & 0.25&  0.5 &  0.25&   0 &  0 &  0 &  0\\
-		0 &  0 &  0 &  0  &  0.25&  0.75&   0 &  0 &  0 &  0\\
-		0 &  0 &  0 &  0  &   0  &   0  &   1 &  0 &  0 &  0\\
-		0 &  0 &  0 &  0  &   0  &   0  &   0 &  1 &  0 &  0\\
-		0 &  0 &  0 &  0  &   0  &   0  &   0 &  0 &  1 &  0\\
-		0 &  0 &  0 &  0  &   0  &   0  &   0 &  0 &  0 & 1
-	\end{vmatrix}
-\end{equation}
-
-En la base de caminantes y trazando sobre el segundo caminante podemos 
-comparar las probabilidades del primer caminante.
-cada vector es el vector de probabilidades, hay que recordar que para Ising.\\
-
-Se puede usar solo $R$ o $L$ para hacer la evolución\\
-
+	
 Con solo una matriz de transición estocásticas global queda una matriz tridiagonal con probabilidades que dependen del tamaño del sistema.
 
 
@@ -664,7 +572,7 @@ Simulando pasos en el tiempo del orden de pasos de Monte-Carlo tomando $Nqb$ com
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/DesviacionN10-N50Mts}
+	\includegraphics[width=0.6\linewidth]{../LazzyWalker/fig/DesviacionN10-N50Mts}
 	\caption{Desviación estandar para $N = 10,50$ en pasos de tiempo de Monte-Carlo}
 	\label{fig:desviacionn10-n50mts}
 \end{figure}
@@ -683,17 +591,15 @@ El ajuste se realiza con algo de la forma $f(x) = a x^b$  ajustando desde 2 paso
 	\end{tabular}
 \end{table}
 
-\begin{figure}[!h]
+\begin{figure}[h!]
 	\centering
-     \includegraphics[width=0.9\linewidth]{../LazzyWalker/fig/fitDesN50t2-50mts}
+     \includegraphics[width=0.6\linewidth]{../LazzyWalker/fig/fitDesN50t2-50mts}
 	\caption{Desviación para los 3 mapas y sus ajustes.}
 	\label{fig:desviacionn10-n50mts}
 \end{figure}
 
-\tc{red}{Recordatorio: hacer fits en  valores más pequeños o graficar los datos de S/C  y H/C}
 
 
-\hfill
 
 \subsection{Caminante perezoso con condiciones periódicas }
 
@@ -722,8 +628,61 @@ En principio con un pequeño cambio podemos tener un mapa con condiciones de fro
 
 Buscar que estos operadores de Kraus sean de dimensión par para que $K_1$ tenga bloques completos del operador $X$ que representa las matrices $2 \times 2$ Hadarmard o SyH.El cambio es poder en las esquinas de $K_2$  las entradas del operador $X$ seleccionado. 
 
-\tc{red}{Recordatorio: Quiero ver que tan diferente es el sistema con 
-condiciones de frontera periódicas vs los caminantes extraídos de Ising}
+\section{Caminante menos perezoso y puede qué "más" cuántico}
+
+Otra propuesta para camiante cuántico sin moneda que no tiene limitaciones en la probabilidad de no moverse. 
+
+\begin{equation}
+	K_1 = 
+	\begin{vmatrix}
+		X & & & & &\\
+		& X & & & &\\
+		& & & \ddots & &\\
+		& & & & X & \\
+		& & & & & X  
+	\end{vmatrix} 
+	\quad    
+	K_2 = 
+	\begin{vmatrix}
+		X_{2,2} & & & & &X_{2,1}\\
+		& X & & & &\\
+		& & & \ddots & &\\
+		& & & & X & \\
+		X_{1,2}& & & & & X_{1,1}  
+	\end{vmatrix} 	
+\end{equation}
+
+Aquí $X$  es la siguiente matrix 
+
+\begin{equation}
+	X = \frac{1}{\sqrt{2}}
+	\begin{vmatrix}
+		\sqrt{P_{nm}} & \sqrt{1-P_{nm}} \\
+		\sqrt{1-P_{nm}} & -\sqrt{P_{nm}} 
+	\end{vmatrix}
+	\quad \text{o} \quad
+	X = \frac{1}{\sqrt{2}}
+	\begin{vmatrix}
+		\sqrt{P_{nm}} & -\sqrt{1-P_{nm}} \\
+		\sqrt{1-P_{nm}} & \sqrt{P_{nm}} 
+	\end{vmatrix}
+\end{equation}
+
+donde $P_{nm}$ es la probabilidad de que el caminante no se mueva,
+tanto si $P_{nm}=0$  como $P_{nm}=1$, con el primero que deberia corresponder al caminante $50/50$ no hay diferencias entre las extensiones cuanticas  y el proceso clásico, para el otro el camiante no se mueve así que no hay dinámica. Para $P_{nm}=0.5$ los operadores de Kraus son iguales a los de la sección anteior.
+
+\subsection{Simulaciones}
+
+Hay mucho que revisar 
+
+-comparar que  para valores donde ambos canales pueden modelar son extensiones diferentes
+
+- revisar que pasa con caminantes com Pnm menores que 0.5
+
+- revisar que pasa con camiantes donde Pnm es pequeño quiza menora 0.05 o 0.001
+
+
+
 
 \section{Dos caminantes perezosos }
 
@@ -1022,13 +981,6 @@ Voy a comparar con $N=10$ donde Ising se calculo con el exacto numérico y con $
 	\label{fig:haltimeprobeq2x2}
 \end{figure}
 
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.8\linewidth]{../LazzyWalker/Local2wfig/hattimevsNfits}
-	\caption{}
-	\label{fig:hattimevsn}
-\end{figure}
 
 \vspace{2cm}
 Quiero comparar con el exponente con los datos reportados por Gustavo-Soham-Thomas 
