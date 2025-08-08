@@ -9,23 +9,24 @@ exec('../../QInfLib/Map3qb.sci',-2)
 //  or quantical 
 
 function genTransitionMat()
-    Nqb = 10;
+    Nqb = 8;
     Nstep = "C"
     kstep = 0;
     nn = 2^Nqb;
+    step = 1;
+
 
     T = zeros(nn,nn);
     so1 = swapOperation(Nqb, 1);
     so2 = so1';
     for k =1:nn;
-       
         Rho = zeros(nn,nn)
         Rho(k,k) = 1;
-        T(:,k) = TransitionVec(Rho,Nqb,Nqb,kstep,Nstep,so1,so2);
+        T(:,k) = TransitionVec(Rho,Nqb,step,kstep,Nstep,so1,so2);
 	 mprintf("avance "+string(k/nn)+"\n")
     end
      //pause
-    savematfile([Nstep+"_Nqb"+string(Nqb)+"_nstp"+string(Nqb)+".mat"],"T")
+    savematfile([Nstep+"_Nqb"+string(Nqb)+"_nstp"+string(st)+".mat"],"T")
 
 endfunction
 

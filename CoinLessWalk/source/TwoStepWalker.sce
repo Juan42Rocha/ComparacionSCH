@@ -48,16 +48,16 @@ for k=2:t+1;
 end
 end
 //
-t = 200;
+t = 40;
 //
 Ps = TwoStepWalker(t,"S");
-[x,m,vars] = variancewalker(Ps);
+[x,m1,vars,m3,m4] = variancewalker(Ps);
 
 Pc = TwoStepWalker(t,"C");
-[x,m,varc] = variancewalker(Pc);
+[x,m,varc,m3,m4] = variancewalker(Pc);
 
 Ph = TwoStepWalker(t,"H2");
-[x,m,varh] = variancewalker(Ph);
+[x,m,varh,m3,m4] = variancewalker(Ph);
 
 tv = [0:t];
 
@@ -66,7 +66,7 @@ varS(1:2:$) = vars;
 
 varH = varc*%nan;
 varH(1:2:$) = varh;
-
+pause
 //fprintfMat("../data/varSCH.dat",[tv' varS' varc' varH'],"%6e")
 //
 //fprintfMat("../data/DPS.dat",[x',Ps],"%6e")

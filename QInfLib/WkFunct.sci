@@ -21,20 +21,6 @@ function [fp] = PasoCwalk(p,l,r)
    fp(n) = p(n)*c+p(n-1)*r;
 end
 
-// //===================================================
-// // calcula varianza del camiante prob es la matriz
-// // formada por los vectores de probabilidad
-// // donde donde cada columna es la prob para un tiemp
-// //===================================================
-// function [x,m1,var] = variancewalker(prob)
-  
-//     [nx,nt] = size(prob);
-//     x(1:nx) = [-nx/2+1:nx/2];
-//     m1 = x*prob;
-//     m2 = x.^2*prob;
-//     var = m2-m1.^2;
-    
-// end
 
 
 //===================================================
@@ -80,12 +66,29 @@ function [L,R] = Qwalkstep(n,p,Ncase)
 end
 
 
+// //===================================================
+// // calcula varianza del camiante prob es la matriz
+// // formada por los vectores de probabilidad
+// // donde donde cada columna es la prob para un tiemp
+// //===================================================
+// function [x,m1,var] = variancewalker(prob)
+  
+//     [nx,nt] = size(prob);
+//     x(1:nx) = [-nx/2+1:nx/2];
+//     m1 = x*prob;
+//     m2 = x.^2*prob;
+//     var = m2-m1.^2;
+    
+// end
+
+
+
 //===================================================
 // calcula varianza del camiante prob es la matriz
 // formada por los vectores de probabilidad
 // donde donde cada columna es la prob para un tiempo
 //===================================================
-function [x,m1,var] = variancewalker(prob)
+function [x,m1,m2,m3,m4] = variancewalker(prob)
   
     [nx,nt] = size(prob);
     x(1:nx) = [-nx/2+1:nx/2];
@@ -95,6 +98,8 @@ function [x,m1,var] = variancewalker(prob)
     end
     m1 = x*prob;
     m2 = x.^2*prob;
+    m3 = x.^3*prob;
+    m4 = x.^4*prob;
     var = sqrt(m2-m1.^2);
     
 end
@@ -117,7 +122,13 @@ function [L,R] = Cwalkstep(n,p)
 
 end
 
+function [H] = GeneralSuperPos(p,phi,theta)
+   p2 = sqrt(1-p);
+   p1 = sqrt(p);
+   H = [ p1               , p2*exp(%i*phi)  ;  
+         p2*exp(%i*theta) ,-p1*exp(%i*(phi+theta))  ];
 
+end
 
 // =================================================
 // Operadores de  kraus para walker perezoso
@@ -188,7 +199,52 @@ function [k1,k2,k3] = KrausWalker(N,pnm,Nc);
 //  k2 = k2*a;
 //  k3 = k3*b;
 end
+function [k1,k2] = GeneralKrausWalker(N,p,phi,theta);
 
+  k1 = eye(N,N);
+  k2 = eye(N,N);
+  op = GeneralSuperPos(p,phi,theta);
+  for k=1:2:N;
+     k1(k:k+1,k:k+1) = op./sqrt(2);
+  end
+  k2(2:N-1,2:N-1) = k1(1:N-2,1:N-2);
+  k2(1,1) = op(2,2);
+  k2(N,N) = op(1,1);
+  k2(N,1) = op(1,2);
+  k2(1,N) = op(2,1);
+end
+function [k1,k2] = CombinatedKrausWalker(N,p);
+
+  k1 = eye(N,N);
+  k2 = eye(N,N);
+  op1 = real(GeneralSuperPos(p,0,0));
+  op2 = real(GeneralSuperPos(p,%pi,0));
+  for k=1:2:N/2;
+     k1(k:k+1,k:k+1) = op1./sqrt(2);
+  end
+  for k=N/2+2:2:N;
+     k1(k:k+1,k:k+1) = op2./sqrt(2);
+  end
+  //k2(2:N-1,2:N-1) = k1(3:N,3:N);
+  k2(2:N-1,2:N-1) = k1(1:N-2,1:N-2);
+  k2(1,1) = op2(2,2)/sqrt(2);
+  k2(N,N) = op2(1,1)/sqrt(2);
+  k2(N,1) = op2(1,2)/sqrt(2);
+  k2(1,N) = op2(2,1)/sqrt(2);
+end
+
+
+
+
+// =================================================
+// Operadores de kraus para dos caminates con la forma 
+//  kwi  =  t K1 (x) Id  
+//  kwi  =  t K2 (x) Id  
+//  kwi  =  t K3 (x) Id  
+//  kiw  =  t Id (x) k1  
+//  kiw  =  t Id (x) k2  
+//  kiw  =  t Id (x) k3  
+// =================================================
 function [K11,K12,K13,K21,K22,K23] = KraustwoLWalkers(N,Nc,Nc2)
    [k11,k12,k13]= KrausLWalker(N,(N-2)/N,Nc);
    [k21,k22,k23]= KrausLWalker(N,(N-2)/N,Nc2);
@@ -213,10 +269,6 @@ function [w1] = psutrace(walkers,w,Poi,Pof)
        w1(k-Poi+1) = sum(walkers(walkers(:,w)==k,3))
    end
 end
-
-
-
-
 
 
 // =================================================
@@ -256,6 +308,13 @@ function st =vectokets(p,N);
     st = [w1',w2',p(a)];
 end
 
+// =================================================
+//  función para reescribir una matriz de densidad 
+//  para un sistema de dos camiantes w1 (x) w2 
+//  y regresa  un array de la siguiente forma 
+//
+// [ket_w1  ket_w2  bra_w1 bra_w2 rho(| w1,w2 x w1,s2|) ]
+// =================================================
 function [ktbr] = rhotokets(rho,N);
     [a,b] = find(rho~=0);
     ktbr = zeros(size(a,2),5)
@@ -268,87 +327,6 @@ function [ktbr] = rhotokets(rho,N);
     end
 
 end
-
-
-// =================================================
-// Indice del vector de estado diferente de cero
-// para dos camiantes
-// =================================================
-function  [id] = PosToIdWalker(w1,w2,N)
-   id = (w1 - 1)*N+w2;
-end
-
-// =================================================
-// Matriz de trnsicion de  un camiante perezoso 
-// =================================================
-function  T =  TmatLazzyW(Pnm,Pm,N)
-    T =  diag(ones(1,N)*Pnm)+diag(ones(1,N-1)*Pm,1) +diag(ones(1,N-1)*Pm,-1);
-    T(N,1) = Pm;
-    T(1,N) = Pm;
-end 
-
-// =================================================
-// Proyecto que elimina los caminates que estan en
-// la misma posicion
-// =================================================
-function Tc = TmatColision(N)
-  Tc = eye(N^2,N^2);
-  for w1=1:N
-      ww = PosToIdWalker(w1,w1,N);
-      Tc(ww,ww)  = 0 ;  
-  end
-end
-
-
-// =================================================
-// =================================================
-// =================================================
-
-
-// =================================================
-// Local Kraus operator to replicate the Glauber
-// dinamics with the inicial estate
-//      0000 ... 01 ... 11111
-// pos   position of local operation
-// w     number of walker target w={1,2}
-// Hcase superpositions operator Hadamard o S
-// N     size of the space 
-// =================================================
-function k = Lkraus(pos,w,Hcase,N)
-
-  if Hcase == "H" then
-    if w == 1 then
-      op = [-1 1; 1 1]./sqrt(2);
-    else
-      op = [1 1; 1 -1]./sqrt(2);
-    end
-  elseif Hcase == "S" then
-    if w == 1 then
-      op = [1 1; -1 1]./sqrt(2);
-    else
-      op = [1 -1; 1 1]./sqrt(2);
-    end
-  end
-
-  k = eye(N,N);
-  // if w==1 then
-  //   bound = 1;
-     t = [pos-1:pos];
-  // else
-  //   bound = N;
-  //   t = [pos:pos+1];
-  // end
-  
-  if pos~=1 then
-    k(t,t) = op;
-  else
-    k(1,1) = op(2,2);
-    k(N,N) = op(1,1);
-    k(N,1) = op(1,2);
-    k(1,N) = op(2,1);  
-  end
-
-end 
 
 
 // =================================================
@@ -439,9 +417,9 @@ function  Istate =  InitialState(Hcase,N,kState)
    elseif kState == 4 then;
       for j = 1:N;
          for k = 1:N;
-	   if j ~= k then
-	     Istate =  Istate + ketWW(j,k,N);
-	   end
+	       if j ~= k then
+	          Istate =  Istate + ketWW(j,k,N);
+	       end
          end
       end
       Istate = Istate/(N^2-N);
@@ -505,4 +483,5 @@ function strg = kStateName(kState)
      disp("Error en kState")
      exit
   end
- end
+end
+

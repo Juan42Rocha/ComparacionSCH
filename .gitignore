@@ -6,6 +6,7 @@
 *.aux
 *.log
 *.ini
+*.eps
 *.o
 *~ 
 *.
