@@ -208,21 +208,24 @@ function [k1,k2] = GeneralKrausWalker(N,p,phi,theta);
      k1(k:k+1,k:k+1) = op./sqrt(2);
   end
   k2(2:N-1,2:N-1) = k1(1:N-2,1:N-2);
-  k2(1,1) = op(2,2);
-  k2(N,N) = op(1,1);
-  k2(N,1) = op(1,2);
-  k2(1,N) = op(2,1);
+  k2(1,1) = op(2,2)./sqrt(2);
+  k2(N,N) = op(1,1)./sqrt(2);
+  k2(N,1) = op(1,2)./sqrt(2);
+  k2(1,N) = op(2,1)./sqrt(2);
 end
-function [k1,k2] = CombinatedKrausWalker(N,p);
+function [k1,k2] = CombinatedKrausWalker(N,p,indxcut);
 
   k1 = eye(N,N);
   k2 = eye(N,N);
+  
   op1 = real(GeneralSuperPos(p,0,0));
   op2 = real(GeneralSuperPos(p,%pi,0));
-  for k=1:2:N/2;
+  for k=1:2:N/2+2*indxcut-2;
      k1(k:k+1,k:k+1) = op1./sqrt(2);
   end
-  for k=N/2+2:2:N;
+  idx1 = 1;
+  if modulo(N,4)~=0 then; idx1 = 2; end 
+  for k=N/2+idx1+indxcut*2-2:2:N;
      k1(k:k+1,k:k+1) = op2./sqrt(2);
   end
   //k2(2:N-1,2:N-1) = k1(3:N,3:N);

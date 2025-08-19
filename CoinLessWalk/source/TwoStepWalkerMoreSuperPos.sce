@@ -17,7 +17,7 @@
 exec('../../QInfLib/LCFuct.sci',-1)
 exec('../../QInfLib/WkFunct.sci',-1)
 
-function [P]=TwoStepWalkerMoreSuperPos(t,Ncase,theta);
+function [P,Cohe]=TwoStepWalkerMoreSuperPos(t,Ncase,theta);
 //t = 20;
 N = 2*t+2
 //Ncase = "H2";
@@ -28,9 +28,11 @@ if Ncase ~= "C" then;
     rho(N/2,N/2) = 1;    
     [k1,k2]=GeneralKrausWalker(N,0.5,0,theta);
     P = zeros(N,t+1);
+    Cohe = zeros(t+1,1);
     P(:,1) = diag(rho);
 else 
     P = zeros(N,t+1);
+    Cohe = zeros(t+1,1);
     P(N/2,1) = 1; 
 end 
 
@@ -40,6 +42,7 @@ for k=2:t+1;
         rho = k1*rho*k1' + k2*rho*k2';//+ c*rho*c' ;
 //pause
         P(1:2:$,k) = diag(rho)(N/4+1:3*N/4);
+        Cohe(k) = sum(abs(rho))-1;
     else// 
         P(:,k) = PasoCwalk(P(:,k-1),0.5,0.5); 
     end 
@@ -55,19 +58,22 @@ m2S = zeros(t+1,int(%pi/dtheta)+1)*%nan;
 m3S = zeros(t+1,int(%pi/dtheta)+1)*%nan;
 m4S = zeros(t+1,int(%pi/dtheta)+1)*%nan;
 
-Pc = TwoStepWalkerMoreSuperPos(t,"C",0);
+Cohe = zeros(t+1,int(%pi/dtheta)+1)*%nan;
+
+[Pc, Chc] = TwoStepWalkerMoreSuperPos(t,"C",0);
 [x,m1,m2,m3,m4] = variancewalker(Pc);
 fprintfMat("../Generaldata/DProbC.dat",[x',real(Pc)],"%8e")
 cont = 1;
 for theta=0:dtheta:%pi;
 
-    Ps = TwoStepWalkerMoreSuperPos(t,"S",theta);
+    [Ps,Chs] = TwoStepWalkerMoreSuperPos(t,"S",theta);
     [x,m1s,m2s,m3s,m4s] = variancewalker(Ps);
 
     m1S(1:2:$,cont) = real(m1s)';
     m2S(1:2:$,cont) = real(m2s)';
     m3S(1:2:$,cont) = real(m3s)';
-    m4S(1:2:$,cont) = real(m4s)';
+    m4S(1:2:$,cont) = real(m4s./(m2s.^2))';
+    Cohe(1:2:$,cont) = real(Chs)';
 
 fprintfMat(msprintf("../Generaldata/DProbQ%1.0fpi8.dat",cont-1),[x',real(Ps)],"%8e")
     cont = cont + 1;
@@ -91,6 +97,7 @@ fprintfMat("../Generaldata/m1kpi8.dat",[tv' m1' m1S],"%6e")
 fprintfMat("../Generaldata/m2kpi8.dat",[tv' m2' m2S],"%6e")
 fprintfMat("../Generaldata/m3kpi8.dat",[tv' m3' m3S],"%6e")
 fprintfMat("../Generaldata/m4kpi8.dat",[tv' m4' m4S],"%6e")
+fprintfMat("../Generaldata/Cohepi8.dat",[tv' (tv.*0)' Cohe],"%6e")
 //
 //fprintfMat("../data/DPC.dat",[x',Pc],"%6e")
 //fprintfMat("../data/DPH.dat",[x',Ph],"%6e")

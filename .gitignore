@@ -44,7 +44,7 @@ unravel_ndm/NV01_1/main
 PerturbationMethodIsing1d/
 Github/
 
-
+*png
 
 #archivos pesados
 *LazzyWalker/data/*/ProbMts50_Nqb32.dat
@@ -52,4 +52,5 @@ Github/
 *LazzyWalker/data/*/ProbMts50_Nqb40.dat
 *LazzyWalker/data/*/ProbMts50_Nqb50.dat
 
-
+*data*
+*.mat

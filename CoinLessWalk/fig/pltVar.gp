@@ -1,6 +1,6 @@
 reset
 #set term wxt size 1200,850
-set terminal epslatex color colortext size 6.2 ,5.  font ",12"   standalone
+set terminal epslatex color colortext size 7.2,6.  font ",12"   standalone
 set output  "VarSCH.tex"
 
 f = "../data/varSCH.dat"
@@ -17,10 +17,12 @@ fit [11:201] fp(x,as,bs) f u 1:2 via as,bs
 fit [11:201] fp(x,ac,bc) f u 1:3 via ac,bc
 fit [11:201] fp(x,ah,bh) f u 1:4 via ah,bh
 
+
 set yl "$\\sigma$"
-set xl "t[steps]"
+set xl "Time[steps]"
 set k l t offset -3.2,0
 set xr [-2:205]
+set xtics 10
 
 set lt  1 pt  7 lc "blue"
 set lt  2 pt  7 lc "black"

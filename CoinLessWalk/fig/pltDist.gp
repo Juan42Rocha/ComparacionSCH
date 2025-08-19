@@ -1,6 +1,6 @@
 #set term wxt size 1200,850
 reset
-set terminal epslatex color colortext size 6.2,5  font ",12"   standalone
+set terminal epslatex color colortext size 7.2,6  font ",12"   standalone
 set output  "ProbSCH100.tex"
 
 #fc = "../data/DPC.dat"
@@ -15,11 +15,12 @@ cld(y) = abs(y)<1e-40 ? 1/0 : y
 
 t = 100
 
-set multiplot layout 2,1  margins 0.18,0.97,0.1,0.9 spacing 0.03
+set multiplot layout 2,1  margins 0.11,0.98,0.09,0.93 spacing 0.02
 set yl "Probability"
 set k l offset -2,0
 set title "Time = ".str("%g",t*2)
-set xr[-t-3:t+3]
+set xr[-t/2-3:t/2+3]
+set xtics  5
 set format x "" 
 set label 1 "a)" at 90,0.14    
 
@@ -34,11 +35,10 @@ pl fs u 1:(cld(column(t+2)))   every 2 w l lt 1 t "SyH ($\\theta = \\pi$)",\
 
 
 set logscale y
-set xtics   25
 set xl "Position"
 set format y "$10^{%L}$"
 set format x "%g"
-set yr [1e-10:1]
+set yr [1e-5:0.5]
 unset title
 unset k
 unset label 1

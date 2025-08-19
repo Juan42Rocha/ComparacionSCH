@@ -17,7 +17,7 @@
 exec('../../QInfLib/LCFuct.sci',-1)
 exec('../../QInfLib/WkFunct.sci',-1)
 
-function [P]=TwoStepWalkerCombinated(t,Ncase);
+function [P]=TwoStepWalkerCombinated(t,Ncase,cut);
 //t = 20;
 N = 2*t+2
 //Ncase = "H2";
@@ -26,7 +26,7 @@ if Ncase ~= "C" then;
     t = t/2;
     rho = zeros(N,N);
     rho(N/2,N/2) = 1;    
-    [k1,k2]=CombinatedKrausWalker(N,0.5);
+    [k1,k2]=CombinatedKrausWalker(N,0.5,cut);
     P = zeros(N,t+1);
     P(:,1) = diag(rho);
 else 
@@ -47,21 +47,24 @@ for k=2:t+1;
 end
 end
 //
-t = 40;
+t = 200;
 //
-m1S = zeros(t+1,1)*%nan;
-m2S = zeros(t+1,1)*%nan;
-m3S = zeros(t+1,1)*%nan;
-m4S = zeros(t+1,1)*%nan;
 
 Pc = TwoStepWalkerCombinated(t,"C");
 [x,m1,m2,m3,m4] = variancewalker(Pc);
 fprintfMat("../Combinateddata/DProbC.dat",[x',real(Pc)],"%8e")
 
-Ps = TwoStepWalkerCombinated(t,"S");
+for cut = 0:20
+disp(cut)
+m1S = zeros(t+1,1)*%nan;
+m2S = zeros(t+1,1)*%nan;
+m3S = zeros(t+1,1)*%nan;
+m4S = zeros(t+1,1)*%nan;
+
+Ps = TwoStepWalkerCombinated(t,"S",-cut);
 [x,m1s,m2s,m3s,m4s] = variancewalker(Ps);
     
-fprintfMat(msprintf("../Combinateddata/DProbQHPi.dat",theta),[x',real(Ps)],"%8e")
+fprintfMat(msprintf("../Combinateddata/DProbQSm%g.dat",cut),[x',real(Ps)],"%8e")
 
 m1S(1:2:$,1) = real(m1s)';
 m2S(1:2:$,1) = real(m2s)';
@@ -72,14 +75,15 @@ m4S(1:2:$,1) = real(m4s)';
 //pause
 
 tv = [0:t];
-fprintfMat("../Combinateddata/m1H.dat",[tv' m1' m1S],"%6e")
-fprintfMat("../Combinateddata/m2H.dat",[tv' m2' m2S],"%6e")
-fprintfMat("../Combinateddata/m3H.dat",[tv' m3' m3S],"%6e")
-fprintfMat("../Combinateddata/m4H.dat",[tv' m4' m4S],"%6e")
+fprintfMat("../Combinateddata/m1Sm"+string(cut)+".dat",[tv' m1' m1S],"%6e")
+fprintfMat("../Combinateddata/m2Sm"+string(cut)+".dat",[tv' m2' sqrt(real(m2S-m1S.^2))],"%6e")
+fprintfMat("../Combinateddata/m3Sm"+string(cut)+".dat",[tv' m3' m3S],"%6e")
+fprintfMat("../Combinateddata/m4Sm"+string(cut)+".dat",[tv' m4' m4S],"%6e")
 //
 //fprintfMat("../data/DPC.dat",[x',Pc],"%6e")
 //fprintfMat("../data/DPH.dat",[x',Ph],"%6e")
 
+end
 
 function F = DFTM(N)
     F = zeros(N, N);
