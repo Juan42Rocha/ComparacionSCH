@@ -57,11 +57,11 @@ endfunction
 // This fuction is the extension of Map5qb, to be applied to a linear
 // N qubit chain
 // ==================================================================
-function [lst] = MapNqb(Nqb,idx,Ncase)
+function [lst] = MapNqb(Nqb,idx,Ncase,theta)
    L  = eye(2^(idx-2), 2^(idx-2));
    R  = eye(2^(Nqb-idx-1), 2^(Nqb-idx-1));
    //
-   lst0 = Map3qb(Ncase);
+   lst0 = Map3qb(Ncase,theta);
    lst  = list();
    for element = lst0
      new = kron(L,kron( element,R));
@@ -708,26 +708,26 @@ endfunction
 //  
 // 
 // ==============================================
-function [tmp] = QuantumStep(idx,so1,so2,Rho,Nqb,Ncase);
+function [tmp] = QuantumStep(idx,so1,so2,Rho,Nqb,Ncase,theta);
     if (idx ==1) then;
         nidx = 2;
-	tmp = so2*Rho*so1;
+        tmp = so2*Rho*so1;
     elseif (idx == Nqb) then;
         nidx = Nqb-1;
-	tmp = so1*Rho*so2;
-     else
+        tmp = so1*Rho*so2;
+    else
         tmp = Rho;
-	nidx = idx;
-     end
+        nidx = idx;
+    end
 
-     lstKraus   = MapNqb(Nqb,nidx,Ncase);
-     tmp        = applyMap(lstKraus, tmp);
+    lstKraus   = MapNqb(Nqb,nidx,Ncase,theta);
+    tmp        = applyMap(lstKraus, tmp);
 
-     if (idx ==1) then;
-	 tmp = so1*tmp*so2;
-     elseif (idx == Nqb) then;
-	tmp = so2*tmp*so1;
-     end
+    if (idx ==1) then;
+        tmp = so1*tmp*so2;
+    elseif (idx == Nqb) then;
+        tmp = so2*tmp*so1;
+    end
 
 end
 

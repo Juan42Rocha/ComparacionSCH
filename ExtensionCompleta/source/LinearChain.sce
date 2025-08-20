@@ -22,8 +22,10 @@ grand('setsd',int(getdate('s')));
 //   Definition of parameters
 // ==========================
 Nqb   = 8;             // Numerode qbits
-Ncase = 'S'
-Mts   = 30;
+Ncase = 'C'     // "G" para usar theta
+theta = 7*%pi/8
+Mts   = 15;
+
 
 dim   = 2^Nqb;          // Dimension del vec
 nstep = Mts*Nqb;         // numero de pasos mc
@@ -41,7 +43,7 @@ nstep = Mts*Nqb;         // numero de pasos mc
 //    2   : maximal mixture  id / dim
 //
 //    3   :  mixture  of  all magnetic zero states
-ModeSelect  = 1;
+ModeSelect  = 3;
 binaryState = '00001111';
 
 // ===============================
@@ -85,6 +87,7 @@ if (ModeSelect==0) then
    infoState    = getInitialStates(Nqb, 1);
    initialState = infoState.matrix;
    filename     = '../data/N'+string(Nqb)+'/'+Nc+'_N'+string(Nqb)+'_Mts'+string(Mts)+'_'+binaryState+'_'+string(Nqb)+'.ou';
+   filenameProbvec = '../data/N'+string(Nqb)+'/Prob'+Ncase+'_N'+string(Nqb)+'_Mts'+string(Mts)+'.ou';
 elseif (ModeSelect==1) then
    initialState = bin2projector(binaryState, Nqb);
    filename     = '../data/N'+string(Nqb)+'/'+Nc+'_N'+string(Nqb)+'_Mts'+string(Mts)+'_'+binaryState+'_'+'.ou'; 
@@ -99,10 +102,15 @@ else
    psi0 =  psi0/sum(psi0);
    initialState = diag(psi0); 
    //filename = './data/N'+string(Nqb)+'/'+Ncase+string(qstep1)+'_'+string(qstep2)+'_N'+string(Nqb)+'_Mts'+string(Mts)+'mag0mixv3.ou';
-   filename = '../data/N'+string(Nqb)+'/'+Ncase+'_N'+string(Nqb)+'_Mts'+string(Mts)+'mag0mix.ou';
+  if Nc == "C" then
+    filename = '../data/N'+string(Nqb)+'/'+Nc+'_N'+string(Nqb)+'_Mts'+string(Mts)+'mag0mix.ou';
    //filenameProbvec = './data/N'+string(Nqb)+'/Prob'+Ncase+string(qstep1)+'_'+string(qstep2)+'_N'+string(Nqb)+'_Mts'+string(Mts)+'mag0mixv3.ou';
-   filenameProbvec = '../data/N'+string(Nqb)+'/Prob'+Ncase+'_N'+string(Nqb)+'_Mts'+string(Mts)+'mag0mix.ou';
-
+   filenameProbvec = '../data/N'+string(Nqb)+'/Prob'+Nc+'_N'+string(Nqb)+'_Mts'+string(Mts)+'mag0mix.ou';
+   else
+   filename = '../data/N'+string(Nqb)+'/'+Ncase+'7pi8_N'+string(Nqb)+'_Mts'+string(Mts)+'mag0mix.ou';
+   //filenameProbvec = './data/N'+string(Nqb)+'/Prob'+Ncase+string(qstep1)+'_'+string(qstep2)+'_N'+string(Nqb)+'_Mts'+string(Mts)+'mag0mixv3.ou';
+   filenameProbvec = '../data/N'+string(Nqb)+'/Prob'+Ncase+'7pi8_N'+string(Nqb)+'_Mts'+string(Mts)+'mag0mix.ou';
+  end
 end 
 
 // ==================================================================
@@ -115,9 +123,9 @@ for j=1:maxNumberStates
     //	PromEmin=zeros(nstep,1);
     //
              Rho = initialState;
-	   trRho = zeros(nstep+1);
+           trRho = zeros(nstep+1);
           domain = zeros(nstep+1);
-	  Purity = zeros(nstep+1);
+          Purity = zeros(nstep+1);
        Coherence = zeros(nstep+1);
           ProbEq = zeros(nstep+1);
     magetization = zeros(nstep+1);
@@ -146,7 +154,7 @@ magnetizacion(1) = getDomain(Rho,basisMagnetic);
            if kindstep(n-1) == 0 then;
                tmp = ClasicalStep(idx,so1,so2,Rho,Nqb,Ncase);
            else;
-               tmp = QuantumStep(idx,so1,so2,Rho,Nqb,Ncase);
+               tmp = QuantumStep(idx,so1,so2,Rho,Nqb,Ncase,theta);
            end
 
            tmps  = tmps + tmp;
@@ -172,12 +180,9 @@ magnetizacion(1) = getDomain(Rho,basisMagnetic);
   // 
    unt = file('open', filename, 'unknown');
    write(unt,'#  TrRho   Dom   Prob.Equil.  Magnetization   Hammindistance   purity    coherence ')
-   write(unt, [trRho, domain/Nqb, ProbEq,  magnetization, Hammin  ,Purity, Coherence], '(7f11.6)')
+   write(unt, [real(trRho), real(domain/Nqb), real(ProbEq),  real(magnetization), real(Hammin)  ,real(Purity), real(Coherence)], '(7f11.6)')
    file('close', unt)
-
-   unt2 = mopen( filenameProbvec,"wt");
-   fprintfMat( Probvec, "%.6e")
-   mclose("all")
+   fprintfMat( filenameProbvec, real(Probvec), "%6e")
 
   disp("Final probability")
   disp(ProbEq(n))

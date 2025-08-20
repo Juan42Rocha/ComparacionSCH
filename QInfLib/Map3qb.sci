@@ -41,18 +41,24 @@ endfunction
 // Map3qb: 
 // Kraus representation for the elemental 3 qubit operation
 // ==================================================================
-function [lst] = Map3qb(Ncase)   // modidificada 
- 
+function [H] = GeneralSuperPos(p,phi,theta)
+   p2 = sqrt(1-p);
+   p1 = sqrt(p);
+   H = [ p1               , p2*exp(%i*phi)  ;  
+         p2*exp(%i*theta) ,-p1*exp(%i*(phi+theta))  ];
+end
+function [lst] = Map3qb(Ncase,theta)   // modidificada 
   
   id2=eye(2,2);
 
-  //
   idSxid = kron( id2, kron([0, 1 ;  1 0], id2) );  //  
 
   if (Ncase=='H')
      idTid  = kron( id2, kron([1 1 ; 1 -1 ]/sqrt(2.0),  id2) );  // H
   elseif(Ncase=='S')
      idTid  = kron( id2, kron([1 -1 ; 1 1 ]/sqrt(2.0),  id2) );  // S 
+  elseif(Ncase=='G')
+     idTid  = kron( id2, kron(GeneralSuperPos(0.5,theta,0) ,  id2) );  // S 
   else
      disp("Error en S o H")
 	// exit
