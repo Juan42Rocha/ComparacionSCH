@@ -235,7 +235,30 @@ function [k1,k2] = CombinatedKrausWalker(N,p,indxcut);
   k2(N,1) = op2(1,2)/sqrt(2);
   k2(1,N) = op2(2,1)/sqrt(2);
 end
+function [k1,k2,sq] = RandomKrausWalker(N,p);
 
+  k1 = eye(N,N);
+  k2 = eye(N,N);
+  sq = grand(1,N/2,"uin",0,1)
+  op1 = real(GeneralSuperPos(p,0,0));
+  op2 = real(GeneralSuperPos(p,%pi,0));
+  cont = 1;
+  for k=1:2:N;
+     if sq(1,cont) == 0 then
+         k1(k:k+1,k:k+1) = op1./sqrt(2);
+     else
+         k1(k:k+1,k:k+1) = op2./sqrt(2);
+     end
+     cont = cont+1;
+  end
+  
+  //k2(2:N-1,2:N-1) = k1(3:N,3:N);
+  k2(2:N-1,2:N-1) = k1(1:N-2,1:N-2);
+  k2(1,1) = op2(2,2)/sqrt(2);
+  k2(N,N) = op2(1,1)/sqrt(2);
+  k2(N,1) = op2(1,2)/sqrt(2);
+  k2(1,N) = op2(2,1)/sqrt(2);
+end
 
 
 

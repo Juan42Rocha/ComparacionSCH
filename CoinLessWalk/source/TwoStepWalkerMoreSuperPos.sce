@@ -38,8 +38,15 @@ end
 
 
 for k=2:t+1;
+disp(k,t+1)
     if Ncase ~= "C" then;
-        rho = k1*rho*k1' + k2*rho*k2';//+ c*rho*c' ;
+        if k<t*0.9 then
+            ti = 2*t -(2*k+4);
+            tf = 2*t + 2*k+4 ; 
+            rho(ti:tf,ti:tf) = k1(ti:tf,ti:tf)*rho(ti:tf,ti:tf)*k1(ti:tf,ti:tf)' + k2(ti:tf,ti:tf)*rho(ti:tf,ti:tf)*k2(ti:tf,ti:tf)';//+ c*rho*c' ;
+        else
+            rho = k1*rho*k1' + k2*rho*k2';//+ c*rho*c' ;
+        end
 //pause
         P(1:2:$,k) = diag(rho)(N/4+1:3*N/4);
         Cohe(k) = sum(abs(rho))-1;
@@ -50,9 +57,9 @@ for k=2:t+1;
 end
 end
 //
-t = 200;
+t = 2000;
 //
-dtheta = %pi/8;
+dtheta = %pi/2;
 m1S = zeros(t+1,int(%pi/dtheta)+1)*%nan;
 m2S = zeros(t+1,int(%pi/dtheta)+1)*%nan;
 m3S = zeros(t+1,int(%pi/dtheta)+1)*%nan;
@@ -62,10 +69,10 @@ Cohe = zeros(t+1,int(%pi/dtheta)+1)*%nan;
 
 [Pc, Chc] = TwoStepWalkerMoreSuperPos(t,"C",0);
 [x,m1,m2,m3,m4] = variancewalker(Pc);
-fprintfMat("../Generaldata/DProbC.dat",[x',real(Pc)],"%8e")
+fprintfMat("../Generaldata/DProbCL.dat",[x',real(Pc)],"%8e")
 cont = 1;
-for theta=0:dtheta:%pi;
-
+for theta=0;//:dtheta:%pi;
+    disp(theta)
     [Ps,Chs] = TwoStepWalkerMoreSuperPos(t,"S",theta);
     [x,m1s,m2s,m3s,m4s] = variancewalker(Ps);
 
@@ -75,7 +82,7 @@ for theta=0:dtheta:%pi;
     m4S(1:2:$,cont) = real(m4s./(m2s.^2))';
     Cohe(1:2:$,cont) = real(Chs)';
 
-fprintfMat(msprintf("../Generaldata/DProbQ%1.0fpi8.dat",cont-1),[x',real(Ps)],"%8e")
+fprintfMat(msprintf("../Generaldata/DProbQ%1.0fpi2L.dat",cont-1),[x',real(Ps)],"%8e")
     cont = cont + 1;
 end
 
@@ -93,11 +100,11 @@ end
 //pause
 
 tv = [0:t];
-fprintfMat("../Generaldata/m1kpi8.dat",[tv' m1' m1S],"%6e")
-fprintfMat("../Generaldata/m2kpi8.dat",[tv' m2' m2S],"%6e")
-fprintfMat("../Generaldata/m3kpi8.dat",[tv' m3' m3S],"%6e")
-fprintfMat("../Generaldata/m4kpi8.dat",[tv' m4' m4S],"%6e")
-fprintfMat("../Generaldata/Cohepi8.dat",[tv' (tv.*0)' Cohe],"%6e")
+//fprintfMat("../Generaldata/m1kpi2L.dat",[tv' m1' m1S],"%6e")
+//fprintfMat("../Generaldata/m2kpi2L.dat",[tv' m2' m2S],"%6e")
+//fprintfMat("../Generaldata/m3kpi2L.dat",[tv' m3' m3S],"%6e")
+//fprintfMat("../Generaldata/m4kpi2L.dat",[tv' m4' m4S],"%6e")
+//fprintfMat("../Generaldata/Cohepi2L.dat",[tv' (tv.*0)' Cohe],"%6e")
 //
 //fprintfMat("../data/DPC.dat",[x',Pc],"%6e")
 //fprintfMat("../data/DPH.dat",[x',Ph],"%6e")

@@ -628,59 +628,6 @@ En principio con un pequeño cambio podemos tener un mapa con condiciones de fro
 
 Buscar que estos operadores de Kraus sean de dimensión par para que $K_1$ tenga bloques completos del operador $X$ que representa las matrices $2 \times 2$ Hadarmard o SyH.El cambio es poder en las esquinas de $K_2$  las entradas del operador $X$ seleccionado. 
 
-\section{Caminante menos perezoso y puede qué "más" cuántico}
-
-Otra propuesta para camiante cuántico sin moneda que no tiene limitaciones en la probabilidad de no moverse. 
-
-\begin{equation}
-	K_1 = 
-	\begin{vmatrix}
-		X & & & & &\\
-		& X & & & &\\
-		& & & \ddots & &\\
-		& & & & X & \\
-		& & & & & X  
-	\end{vmatrix} 
-	\quad    
-	K_2 = 
-	\begin{vmatrix}
-		X_{2,2} & & & & &X_{2,1}\\
-		& X & & & &\\
-		& & & \ddots & &\\
-		& & & & X & \\
-		X_{1,2}& & & & & X_{1,1}  
-	\end{vmatrix} 	
-\end{equation}
-
-Aquí $X$  es la siguiente matrix 
-
-\begin{equation}
-	X = \frac{1}{\sqrt{2}}
-	\begin{vmatrix}
-		\sqrt{P_{nm}} & \sqrt{1-P_{nm}} \\
-		\sqrt{1-P_{nm}} & -\sqrt{P_{nm}} 
-	\end{vmatrix}
-	\quad \text{o} \quad
-	X = \frac{1}{\sqrt{2}}
-	\begin{vmatrix}
-		\sqrt{P_{nm}} & -\sqrt{1-P_{nm}} \\
-		\sqrt{1-P_{nm}} & \sqrt{P_{nm}} 
-	\end{vmatrix}
-\end{equation}
-
-donde $P_{nm}$ es la probabilidad de que el caminante no se mueva,
-tanto si $P_{nm}=0$  como $P_{nm}=1$, con el primero que deberia corresponder al caminante $50/50$ no hay diferencias entre las extensiones cuanticas  y el proceso clásico, para el otro el camiante no se mueve así que no hay dinámica. Para $P_{nm}=0.5$ los operadores de Kraus son iguales a los de la sección anteior.
-
-\subsection{Simulaciones}
-
-Hay mucho que revisar 
-
--comparar que  para valores donde ambos canales pueden modelar son extensiones diferentes
-
-- revisar que pasa con caminantes com Pnm menores que 0.5
-
-- revisar que pasa con camiantes donde Pnm es pequeño quiza menora 0.05 o 0.001
-
 
 
 
@@ -826,6 +773,9 @@ Este operador no conserva la probabilidad, elimina la probabilidad de las camina
 %	\caption{}
 %	\label{fig:desviacionn40walkers}
 %\end{figure}
+
+
+
 
 \newpage
 
@@ -1112,10 +1062,60 @@ Para el resto de condiciones iniciales los tiempos medios del proceso clásico s
 \end{figure}
 
 
+\newpage
 
+\section{Caminante menos perezoso y puede qué "más" cuántico}
 
+Otra propuesta para camiante cuántico sin moneda que no tiene limitaciones en la probabilidad de no moverse. 
 
+\begin{equation}
+	K_1 = 
+	\begin{vmatrix}
+		X & & & & &\\
+		& X & & & &\\
+		& & & \ddots & &\\
+		& & & & X & \\
+		& & & & & X  
+	\end{vmatrix} 
+	\quad    
+	K_2 = 
+	\begin{vmatrix}
+		X_{2,2} & & & & &X_{2,1}\\
+		& X & & & &\\
+		& & & \ddots & &\\
+		& & & & X & \\
+		X_{1,2}& & & & & X_{1,1}  
+	\end{vmatrix} 	
+\end{equation}
 
+Aquí $X$  es la siguiente matrix 
+
+\begin{equation}
+	X = \frac{1}{\sqrt{2}}
+	\begin{vmatrix}
+		\sqrt{P_{nm}} & \sqrt{1-P_{nm}} \\
+		\sqrt{1-P_{nm}} & -\sqrt{P_{nm}} 
+	\end{vmatrix}
+	\quad \text{o} \quad
+	X = \frac{1}{\sqrt{2}}
+	\begin{vmatrix}
+		\sqrt{P_{nm}} & -\sqrt{1-P_{nm}} \\
+		\sqrt{1-P_{nm}} & \sqrt{P_{nm}} 
+	\end{vmatrix}
+\end{equation}
+
+donde $P_{nm}$ es la probabilidad de que el caminante no se mueva,
+tanto si $P_{nm}=0$  como $P_{nm}=1$, con el primero que deberia corresponder al caminante $50/50$ no hay diferencias entre las extensiones cuanticas  y el proceso clásico, para el otro el camiante no se mueve así que no hay dinámica. Para $P_{nm}=0.5$ los operadores de Kraus son iguales a los de la sección anteior.
+
+\subsection{Simulaciones}
+
+Hay mucho que revisar 
+
+-comparar que  para valores donde ambos canales pueden modelar son extensiones diferentes
+
+- revisar que pasa con caminantes com Pnm menores que 0.5
+
+- revisar que pasa con camiantes donde Pnm es pequeño quiza menora 0.05 o 0.001
 
 
 
