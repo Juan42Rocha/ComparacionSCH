@@ -259,7 +259,29 @@ function [k1,k2,sq] = RandomKrausWalker(N,p);
   k2(N,1) = op2(1,2)/sqrt(2);
   k2(1,N) = op2(2,1)/sqrt(2);
 end
+function [k1,k2] = KrausWalkerVariante(N,p,phi,theta);
 
+  k1 = zeros(N,N);
+  k2 = zeros(N,N);
+    
+  a = sqrt(p);
+  r = sqrt((1-p)/4)
+  for k=1:N-1;
+    k1(k,k) = a;
+    k1(k,k+1) = r;
+    k1(k+1,k) = r;
+    k2(k,k+1) = -r;
+    k2(k+1,k) = r;
+    if modulo(k,2)==0 then;
+      k1(k,k) = -a;
+    end
+  end
+  k1(N,N) = -a;
+  k1(N,1) = r;
+  k1(1,N) = r;
+  k2(N,1) = -r;
+  k2(1,N) = r;
+end
 
 
 // =================================================
@@ -510,4 +532,17 @@ function strg = kStateName(kState)
      exit
   end
 end
+
+
+
+function F = DFTM(N)
+    F = zeros(N, N);
+
+    for k = 0:N-1
+        for n = 0:N-1
+            F(k+1, n+1) = exp(-%i*2*%pi*k*n/ N); 
+        end
+    end
+
+endfunction
 

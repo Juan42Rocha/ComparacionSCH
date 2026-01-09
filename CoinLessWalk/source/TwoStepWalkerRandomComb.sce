@@ -39,6 +39,7 @@ end
 
 for k=2:t+1;
     if Ncase ~= "C" then;
+        [k1,k2,sq]=RandomKrausWalker(N,0.5);
         if k<t*0.9 then
             ti = 2*t -(2*k+4);
             tf = 2*t + 2*k+4 ; 
@@ -57,7 +58,7 @@ end
 end
 //
 t = 500;
-nr = 101;
+nr = 201;
 disp(t,nr)
 //
 m1S = zeros(t+1,nr+1)*%nan;
@@ -90,7 +91,7 @@ for cont=1:nr;
    
 end
 
-   fprintfMat(msprintf("../Randomdata/AllDProbQ%g.dat",nr),[x',AllPs],"%8e")
+   fprintfMat(msprintf("../Randomdata/AllRandomDProbQ%g.dat",nr),[x',AllPs],"%8e")
 //Ps = TwoStepWalkerMoreSuperPos(t,"S",%pi);
 //[x,m1s,m2s,m3s,m4s] = variancewalker(Ps);
 //    

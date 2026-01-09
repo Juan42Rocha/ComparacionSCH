@@ -56,10 +56,22 @@ disp(k,t+1)
 
 end
 end
+function F = DFTM(N)
+    F = zeros(N, N);
+
+    for k = 0:N-1
+        for n = 0:N-1
+            F(k+1, n+1) = exp(-%i*2*%pi*k*n/ N); 
+        end
+    end
+
+endfunction
 //
-t = 2000;
+t = 500;
 //
-dtheta = %pi/2;
+
+dtheta = %pi/32;
+num = [0 32]
 m1S = zeros(t+1,int(%pi/dtheta)+1)*%nan;
 m2S = zeros(t+1,int(%pi/dtheta)+1)*%nan;
 m3S = zeros(t+1,int(%pi/dtheta)+1)*%nan;
@@ -69,11 +81,11 @@ Cohe = zeros(t+1,int(%pi/dtheta)+1)*%nan;
 
 [Pc, Chc] = TwoStepWalkerMoreSuperPos(t,"C",0);
 [x,m1,m2,m3,m4] = variancewalker(Pc);
-fprintfMat("../Generaldata/DProbCL.dat",[x',real(Pc)],"%8e")
+//fprintfMat("../Generaldata/DProbCL.dat",[x',real(Pc)],"%8e")
 cont = 1;
-for theta=0;//:dtheta:%pi;
+for theta=1:2;//:dtheta:%pi;
     disp(theta)
-    [Ps,Chs] = TwoStepWalkerMoreSuperPos(t,"S",theta);
+    [Ps,Chs] = TwoStepWalkerMoreSuperPos(t,"S",num(theta)*dtheta);
     [x,m1s,m2s,m3s,m4s] = variancewalker(Ps);
 
     m1S(1:2:$,cont) = real(m1s)';
@@ -82,8 +94,9 @@ for theta=0;//:dtheta:%pi;
     m4S(1:2:$,cont) = real(m4s./(m2s.^2))';
     Cohe(1:2:$,cont) = real(Chs)';
 
-fprintfMat(msprintf("../Generaldata/DProbQ%1.0fpi2L.dat",cont-1),[x',real(Ps)],"%8e")
+//fprintfMat(msprintf("../Generaldata/DProbQ%1.0fpi32.dat",num(theta)),[x',real(Ps)],"%8e")
     cont = cont + 1;
+pause
 end
 
 //Ps = TwoStepWalkerMoreSuperPos(t,"S",%pi);
@@ -109,15 +122,4 @@ tv = [0:t];
 //fprintfMat("../data/DPC.dat",[x',Pc],"%6e")
 //fprintfMat("../data/DPH.dat",[x',Ph],"%6e")
 
-
-function F = DFTM(N)
-    F = zeros(N, N);
-
-    for k = 0:N-1
-        for n = 0:N-1
-            F(k+1, n+1) = exp(-%i*2*%pi*k*n/ N); 
-        end
-    end
-
-endfunction
 
