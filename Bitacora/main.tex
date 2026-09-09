@@ -38,6 +38,11 @@
 \usepackage{bbold}
 \usepackage{helvet}
 
+\usepackage{bm}% bold math
+\usepackage{hyperref}% add hypertext capabilities
+\usepackage{dsfont}
+\usepackage{mathtools}
+
 \usepackage{multicol}
 
 \usepackage{physics}
@@ -79,11 +84,65 @@
 \newcommand{\us}[2]{\underset{#1}{#2}}
 \newcommand{\wu}[1]{ \textcolor{red}{\us{ #1 }{\Bigg|  } } } 
 
+\newcommand{\one}{\mathds{1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
+%%%%%%%%%%                  NEW COMMANDS
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ie}{\textit{i.e.} }
+%\newcommand{\tr}{\mbox{tr}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\lla}{\left\langle}
+\newcommand{\rra}{\right\rangle}
+%\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\avr}[1]{\left\langle#1\right\rangle}
+%\newcommand{\ket}[1]{|#1\rangle}
+%\newcommand{\bra}[1]{\langle #1|}
+%\newcommand{\braket}[2]{\langle #1| #2 \rangle}
+\newcommand{\mc}[1]{\mathcal{#1}} 
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\T}{\mc{T}}
+\newcommand{\K}{\hat{\mc{K}}}
+\newcommand{\Kw}{\hat{\mc{KW}}}
+\newcommand{\U}{\hat{\mc{U}}}
+\newcommand{\hP}{\hat{P}}
+\newcommand{\LQ}{\Lambda_\mc{Q}}
+\newcommand{\LT}{\Lambda_\mc{T}}
+%\newcommand{\one}{\mathds{1}}
+\newcommand{\proj}[2]{{\vert #1 \rangle \langle #2 \vert}}
+%<<<<<<< HEAD
+
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\ga}{\gamma}
+
+\newcommand{\mcE}{\mathcal{E}}
+\newcommand{\mcT}{\mathcal{T}}
+\newcommand{\mcJ}{\mathcal{J}}
+
+
+\newcommand{\ez}{\vec{e}_0^{\ T} }
+\newcommand{\gz}{\vec{g}_0 }
+\newcommand{\Z	}{\mathbb{Z}}
+
+\newcommand{\rmd}{{\rm d}}
+\newcommand{\rme}{{\rm e}}
+\newcommand{\rmi}{{\rm i}}
+
+
+
 \begin{document}
 \maketitle
 
 %\input{secciones/perturbaciones.tex}
 \newpage
 \input{secciones/walkers.tex}
+
+
+\input{secciones/fourier.tex}
+\input{secciones/laplace.tex}
+\input{secciones/wignerjordan.tex}
+
 
 \end{document}

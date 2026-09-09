@@ -1109,16 +1109,60 @@ tanto si $P_{nm}=0$  como $P_{nm}=1$, con el primero que deberia corresponder al
 
 \subsection{Simulaciones}
 
-Hay mucho que revisar 
 
--comparar que  para valores donde ambos canales pueden modelar son extensiones diferentes
 
-- revisar que pasa con caminantes com Pnm menores que 0.5
-
-- revisar que pasa con camiantes donde Pnm es pequeño quiza menora 0.05 o 0.001
-
+\begin{itemize}
+	\item Agregar  distribuciones 
+	\item Agregar  varianzas 
+\end{itemize}
 
 
 
+Para tener un caso asimetrico es necesario construir operadores de kraus que tengan dos operadores de superposición con el parametro $\theta$ diferente entre sí. Utilizando la combinación de SyH  que produce más difusión y Hadamard que  produce menos difusión. Vamos a construir opeardores de kraus con la primera mitad de $X$ siendo Hadamard y la segunda midad sean SyH. Luego se mueve la "frontera" que divide los operadores Hadamard con los SyH una posición a la izquierda remplazando un bloque 2x2 de Hadamard remplazandolo por SyH. Cada desplazamiento 
+%
+\begin{figure}[htpb]
+	\centering
+	\includegraphics[width=0.7\linewidth]{fig/ProbSCH100Cmb}
+	\caption{ Probability distribution after $t = 200$ steps for some different quantum extension with combinations of Hadamard and SyH to make superpositions: teniendo desde la mitad de Hadamard y mitad de SyH hasta  18 bloques con SyH más. (a) Linear scale showing the central peak and overall shape of the distribution.	(b) Same data plotted on a logarithmic scale to highlight the behavior of the tails. In both panels, odd positions are omitted since they have the value of zero.}
+	\label{fig:AsimetricDistProb}
+\end{figure}
+%
+\begin{figure}[htpb]
+	\centering
+	\includegraphics[width=0.7\linewidth]{fig/VarSCHcmb}
+	\caption{ Mean of position  and  standard deviation with the combination of Hadamard and SyH. (a) Mean position vs time.	(b) Standar desviation . In both panels, odd positions are omitted since they have the value of zero.}
+	\label{fig:AsimetricMeanVar}
+\end{figure}
+%
+
+%
+%\begin{align}
+%	X =
+%	\begin{pmatrix}
+	%		\sqrt{\rho} &  \sqrt{1-\rho}\ e^{i \theta}	\\
+	%		\sqrt{1- \rho} &  -\sqrt{\rho}\ e^{i \theta}
+	%	\end{pmatrix}
+%\end{align}
+%
+%\begin{align}
+%	X^2 =
+%	\begin{pmatrix}
+	%		\rho + (1-\rho)e^{i \theta} &  \sqrt{\rho}\sqrt{1-\rho} (e^{i \theta} - e^{2i \theta}) 	\\
+	%		\sqrt{\rho}\sqrt{1- \rho} (1- e^{i \theta}) &  (1-\rho)e^{i \theta} + \rho e^{2i \theta}
+	%	\end{pmatrix}
+%\end{align}
+%
+%\begin{align}
+%	X^2 =a
+%	\begin{pmatrix}
+	%		1 +  e^{i \theta} &   e^{i \theta}(1 - e^{i \theta}) 	\\
+	%		1- e^{i \theta} &   e^{i \theta}(1 +  e^{i \theta})
+	%	\end{pmatrix}
+%\end{align}
+===============
+
+
+
+\newpage
 
  
