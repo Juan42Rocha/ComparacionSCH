@@ -839,6 +839,57 @@ function [wlpos]=IsingToWalker(binState)
 // wlpos = wlpos - [dim/2, dim]
 endfunction
 
+// =====================================================
+// Return the number were the state has a frotiner 
+// this functions for more frontiers
+// =====================================================
+function [wlpos]=IsingToWalkers(binState)
+  dim  = length(binState);
+  wlpos = zeros(1,dim);
+  contw = 1;
+
+  for j = 1:dim-1 ; // recorre la string
+    // revisa si es una frontera
+    if (part(binState, j)<>part(binState, j+1)) then 
+      wlpos(contw) = j;
+      // revisa si la primer fontera encontrada es 01 o 10
+	  if part(binState,j)=="0" & contw == 1  then 
+        firstw = 0;
+	  elseif part(binState,j)=="1"  & contw == 1  then 
+        firstw = 1;
+      end
+    contw = contw +1;
+    end 
+  end 
+
+  // revisa si hay frontera entre el primer spin y el ultimo
+  if (part(binState, dim)<>part(binState, 1)) then
+    wlpos(contw) = dim;
+    contw = contw+1;
+  end
+
+ // si la primer frontera es de tipo 1, en realidad es la 
+ // ultima 
+  if contw>1 then
+  if firstw == 1  & contw ~= 1 then
+    shiftidx = [2:contw-1,1] ;
+    wlpos = wlpos(shiftidx);
+  else 
+    wlpos = wlpos([1:contw-1]);
+  end
+  else 
+    wlpos = 0
+  end
+  
+
+
+// if part(binState,1)=="0"  & wlpos(1)==-dim/2 then;
+//     wlpos = [-dim/2,0];
+// end
+// wlpos = wlpos - [dim/2, dim]
+endfunction
+
+
 
 //===================================================
 //  function para pasar un vector de estados con camiantes
@@ -847,14 +898,26 @@ endfunction
 function  [count] = allwalks(p,N)
     t = find(p~=0);
     t2 = size(t,2);
-    count = zeros(t2,3);
+    count = list();
     for k=1:t2;
-        str = dec2bin(t(k)-1,N);
-	wlpos = IsingToWalker(str);
-        count(k,:) = [wlpos  p(t(k))];
+      str = dec2bin(t(k)-1,N);
+	  wlpos = IsingToWalker(str);
+      count($+1) = [wlpos  p(t(k))];
     end
-
 end
+
+function  [count] = allwalks4(p,N)
+    t = find(p~=0);
+    t2 = size(t,2);
+    count = list();
+    for k=1:t2;
+      str = dec2bin(t(k)-1,N);
+	  wlpos = IsingToWalkers(str);
+      count($+1) = [wlpos  p(t(k))];
+    end
+end
+
+
 
 function [rhowa] = Rhoallwalks(rho,N);
   [a,b] = find(rho~=0);

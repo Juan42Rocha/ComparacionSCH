@@ -122,11 +122,11 @@ function [L,R] = Cwalkstep(n,p)
 
 end
 
-function [H] = GeneralSuperPos(p,phi,theta)
+function [H] = GeneralSuperPos(p,alpha,beta)
    p2 = sqrt(1-p);
    p1 = sqrt(p);
-   H = [ p1               , p2*exp(%i*phi)  ;  
-         p2*exp(%i*theta) ,-p1*exp(%i*(phi+theta))  ];
+   H = [ p1*exp(-%i*(alpha+beta)/2) , -p2*exp(-%i*(alpha-beta)/2)  ;  
+         p2*exp( %i*(alpha-beta)/2) ,  p1*exp( %i*(alpha+beta)/2)  ];
 
 end
 
@@ -199,11 +199,11 @@ function [k1,k2,k3] = KrausWalker(N,pnm,Nc);
 //  k2 = k2*a;
 //  k3 = k3*b;
 end
-function [k1,k2] = GeneralKrausWalker(N,p,phi,theta);
+function [k1,k2] = GeneralKrausWalker(N,p,alpha,beta);
 
   k1 = eye(N,N);
   k2 = eye(N,N);
-  op = GeneralSuperPos(p,phi,theta);
+  op = GeneralSuperPos(p,alpha,beta);
   for k=1:2:N;
      k1(k:k+1,k:k+1) = op./sqrt(2);
   end
