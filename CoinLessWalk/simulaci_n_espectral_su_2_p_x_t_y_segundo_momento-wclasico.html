@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Distribución de Probabilidad P(x,t) y Segundo Momento ⟨x²⟩(t)</title>
+  <style>
+    :root {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-panel: #1e293b;
+      --bg-input: #0f172a;
+      --border-subtle: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-cyan-soft: rgba(56, 189, 248, 0.16);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.16);
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 1.5rem 2rem;
+        gap: 1.25rem;
+      }
+    }
+
+    /* Encabezado */
+    header {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.4rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 900px) {
+      header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .header-title h1 {
+      font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .header-title p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Tarjeta introductoria / Extensión cuántica */
+    .intro-card {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.35rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+    }
+
+    .intro-card p {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    .intro-card strong {
+      color: #ffffff;
+    }
+
+    /* Diagramas comparativos Clásico vs Extensión Cuántica */
+    .diagrams-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 0.45rem;
+    }
+
+    @media (min-width: 720px) {
+      .diagrams-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .diagram-box {
+      background-color: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .diagram-box.quantum {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(14, 116, 144, 0.12) 100%);
+    }
+
+    .diagram-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .diagram-header.classic-title {
+      color: #cbd5e1;
+    }
+
+    .diagram-header.quantum-title {
+      color: var(--accent-cyan);
+    }
+
+    .diagram-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background-color: rgba(148, 163, 184, 0.15);
+      color: #94a3b8;
+    }
+
+    .diagram-box.quantum .diagram-tag {
+      background-color: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      max-height: 118px;
+      display: block;
+    }
+
+    .diagram-caption {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .presets-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 0.2rem;
+    }
+
+    .btn {
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.78rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      touch-action: manipulation;
+    }
+
+    .btn:hover {
+      background-color: #283548;
+      border-color: var(--accent-cyan);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: #38bdf8;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    }
+
+    .btn-active {
+      background-color: var(--accent-rose);
+      border-color: #fda4af;
+      color: #fff;
+    }
+
+    /* Panel de Controles */
+    .controls-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.35rem;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .controls-card {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.35rem;
+      }
+    }
+
+    .control-group {
+      background-color: var(--bg-input);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .control-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .control-label span.math {
+      font-family: "Times New Roman", Times, serif;
+      font-style: italic;
+      color: var(--accent-cyan);
+      font-size: 1.02rem;
+    }
+
+    .num-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    input[type="number"] {
+      width: 4.9rem;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      padding: 0.32rem 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .step-btn {
+      padding: 0.3rem 0.58rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1;
+      min-width: 30px;
+      min-height: 30px;
+    }
+
+    /* Slider táctil optimizado */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 30px;
+      background: transparent;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      background: var(--bg-panel);
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+      margin-top: -9px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover,
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      background: var(--bg-panel);
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+      cursor: pointer;
+    }
+
+    .control-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Barra secundaria de opciones y animación */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1.15rem;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 0.25rem 0;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      accent-color: var(--accent-cyan);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    select {
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.65rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Grid 1x2 para las Dos Gráficas (1 fila, 2 columnas) */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 720px) {
+      .charts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .chart-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .chart-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-cyan { background-color: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan); }
+    .dot-amber { background-color: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+
+    .chart-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend-line {
+      width: 14px;
+      height: 2.5px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .legend-dashed {
+      width: 14px;
+      height: 0;
+      border-top: 2px dashed #94a3b8;
+      display: inline-block;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background-color: var(--bg-input);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    @media (min-width: 768px) {
+      .canvas-wrapper {
+        height: 365px;
+      }
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: opacity 0.1s ease;
+      z-index: 10;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cuadros de métricas debajo de las figuras */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .metrics-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .metric-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .metric-title {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    .metric-value.cyan { color: var(--accent-cyan); }
+    .metric-value.amber { color: var(--accent-amber); }
+    .metric-value.emerald { color: var(--accent-emerald); }
+
+    .metric-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Notas matemáticas desplegables */
+    details.math-notes {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1.25rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    details.math-notes summary {
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.math-notes summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.math-notes .notes-body {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      line-height: 1.6;
+    }
+
+    @media (min-width: 768px) {
+      details.math-notes .notes-body {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    code.formula {
+      background-color: var(--bg-input);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: var(--accent-cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Encabezado y Presets -->
+    <header>
+      <div class="header-title">
+        <h1>Caminata Cuántica sin Moneda: P(x, t) y Segundo Momento ⟨x²⟩(t)</h1>
+        <p>Integración numérica espectral (fórmula de Sylvester) y recurrencia exacta de Legendre</p>
+      </div>
+      <div class="presets-bar">
+        <span class="presets-label">Presets:</span>
+        <button class="btn" id="presetPersistent" title="Alta persistencia direccional">Persistente (C<sub>φ</sub>=0.8)</button>
+        <button class="btn" id="presetIsotropic" title="Ángulo φ = π/2">Isótropo (C<sub>φ</sub>=0)</button>
+        <button class="btn" id="presetOscillatory" title="Antipersistencia / inversión">Oscilatorio (C<sub>φ</sub>=-0.8)</button>
+        <button class="btn" id="presetBallistic" title="p=0.01, C_phi=0.99">Cuasi-balístico</button>
+      </div>
+    </header>
+
+    <!-- Explicación introductoria sobre la extensión cuántica -->
+    <section class="intro-card" aria-label="Introducción conceptual">
+      <span class="intro-badge">⚛️ Concepto físico: Extensión Cuántica</span>
+      <p>
+        Esta es una simulación de una <strong>caminata cuántica sin moneda cuántica</strong>, la cual sirve como ejemplo de lo que llamamos <strong>extensión cuántica</strong>: un procedimiento que consiste en reemplazar una decisión aleatoria clásica por una <strong>superposición cuántica</strong> coherente parametrizada por el ángulo de fase <em>φ</em> (<em>C<sub>φ</sub> = cos(2φ)</em>).
+      </p>
+
+      <!-- Diagramas comparativos: Decisión Clásica vs Superposición Cuántica -->
+      <div class="diagrams-grid">
+        <!-- Diagrama Clásico -->
+        <div class="diagram-box">
+          <div class="diagram-header classic-title">
+            <span>1. Caminata Aleatoria Clásica</span>
+            <span class="diagram-tag">Mezcla estadística</span>
+          </div>
+          <svg class="diagram-svg" viewBox="0 0 320 112" role="img" aria-label="Diagrama de probabilidades clásicas de salto a izquierda, reposo y derecha">
+            <!-- Línea de red unidimensional -->
+            <line x1="36" y1="84" x2="284" y2="84" stroke="#334155" stroke-width="1.5" stroke-dasharray="3 3" />
+
+            <!-- Flecha izquierda (x - 1) -->
+            <path d="M 148 34 Q 100 38 66 72" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+            <polygon points="62,76 72,73 66,66" fill="#94a3b8" />
+            <text x="86" y="42" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle" id="svgClassicLeft">p/2 = 0.30</text>
+
+            <!-- Flecha reposo (x) -->
+            <line x1="160" y1="40" x2="160" y2="70" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+            <polygon points="160,75 156,67 164,67" fill="#94a3b8" />
+            <text x="160" y="56" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle" dx="36" id="svgClassicStay">1−p = 0.40</text>
+
+            <!-- Flecha derecha (x + 1) -->
+            <path d="M 172 34 Q 220 38 254 72" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+            <polygon points="258,76 254,66 248,73" fill="#94a3b8" />
+            <text x="234" y="42" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle" id="svgClassicRight">p/2 = 0.30</text>
+
+            <!-- Nodo origen (t) -->
+            <circle cx="160" cy="24" r="13" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+            <text x="160" y="28" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">|x⟩</text>
+
+            <!-- Nodos destino (t+1) -->
+            <circle cx="58" cy="84" r="12" fill="#0f172a" stroke="#64748b" stroke-width="1.8" />
+            <text x="58" y="88" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">x−1</text>
+
+            <circle cx="160" cy="84" r="12" fill="#0f172a" stroke="#64748b" stroke-width="1.8" />
+            <text x="160" y="88" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">x</text>
+
+            <circle cx="262" cy="84" r="12" fill="#0f172a" stroke="#64748b" stroke-width="1.8" />
+            <text x="262" y="88" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">x+1</text>
+          </svg>
+          <p class="diagram-caption">
+            En cada paso se elige <strong>una sola opción</strong> al azar: saltar a izquierda (<span id="capClassicLeft">0.30</span>), quedarse (<span id="capClassicStay">0.40</span>) o saltar a derecha (<span id="capClassicRight">0.30</span>). Se suman probabilidades sin interferencia.
+          </p>
+        </div>
+
+        <!-- Diagrama Extensión Cuántica -->
+        <div class="diagram-box quantum">
+          <div class="diagram-header quantum-title">
+            <span>2. Extensión Cuántica (Sin Moneda)</span>
+            <span class="diagram-tag">Superposición coherente</span>
+          </div>
+          <svg class="diagram-svg" viewBox="0 0 320 112" role="img" aria-label="Diagrama de superposición cuántica sin moneda con amplitudes y fase phi">
+            <defs>
+              <radialGradient id="qGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Halo de coherencia entre ramas -->
+            <ellipse cx="160" cy="58" rx="112" ry="26" fill="url(#qGlow)" />
+            <line x1="36" y1="84" x2="284" y2="84" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.5" />
+
+            <!-- Arco de fase / interferencia entre ramas -->
+            <path d="M 88 64 Q 160 46 232 64" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="2.5 2.5" />
+            <text x="160" y="45" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="middle" id="svgQuantumPhase">fase φ ≈ 30° (C_φ = 0.50)</text>
+
+            <!-- Amplitud izquierda -->
+            <path d="M 148 34 Q 100 38 66 72" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+            <polygon points="62,76 72,73 66,66" fill="#38bdf8" />
+            <text x="82" y="40" fill="#7dd3fc" font-size="10.5" font-weight="600" text-anchor="middle" id="svgQuantumLeft">√(p/2) e^{iφ}</text>
+
+            <!-- Amplitud reposo -->
+            <line x1="160" y1="40" x2="160" y2="70" stroke="#38bdf8" stroke-width="2.2" />
+            <polygon points="160,75 156,67 164,67" fill="#38bdf8" />
+            <text x="160" y="63" fill="#bae6fd" font-size="10" font-weight="600" text-anchor="middle" dx="36" id="svgQuantumStay">√(1−p)</text>
+
+            <!-- Amplitud derecha -->
+            <path d="M 172 34 Q 220 38 254 72" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+            <polygon points="258,76 254,66 248,73" fill="#38bdf8" />
+            <text x="238" y="40" fill="#7dd3fc" font-size="10.5" font-weight="600" text-anchor="middle" id="svgQuantumRight">√(p/2) e^{−iφ}</text>
+
+            <!-- Nodo origen en superposición -->
+            <circle cx="160" cy="24" r="13" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2.2" />
+            <text x="160" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">|x⟩</text>
+
+            <!-- Nodos destino en superposición coherente -->
+            <circle cx="58" cy="84" r="12" fill="#082f49" stroke="#38bdf8" stroke-width="2" />
+            <text x="58" y="88" fill="#e0f2fe" font-size="10.5" font-weight="700" text-anchor="middle">|x−1⟩</text>
+
+            <circle cx="160" cy="84" r="12" fill="#082f49" stroke="#38bdf8" stroke-width="2" />
+            <text x="160" y="88" fill="#e0f2fe" font-size="10.5" font-weight="700" text-anchor="middle">|x⟩</text>
+
+            <circle cx="262" cy="84" r="12" fill="#082f49" stroke="#38bdf8" stroke-width="2" />
+            <text x="262" y="88" fill="#e0f2fe" font-size="10.5" font-weight="700" text-anchor="middle">|x+1⟩</text>
+          </svg>
+          <p class="diagram-caption">
+            El estado evoluciona <strong>simultáneamente</strong> hacia |x−1⟩, |x⟩ y |x+1⟩ sin espacio auxiliar de moneda. Al recombinarse los caminos, las fases relativas <strong>φ</strong> producen interferencia constructiva o destructiva.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel de Control de Parámetros -->
+    <section class="controls-card" aria-label="Controles de simulación">
+      <!-- Control t -->
+      <div class="control-group">
+        <div class="control-header">
+          <label class="control-label" for="sliderT">Número de pasos <span class="math">t</span></label>
+          <div class="num-input-wrap">
+            <button class="btn step-btn" id="btnTMinus" aria-label="Disminuir t">−</button>
+            <input type="number" id="inputT" min="1" max="500" step="1" value="25" inputmode="numeric" />
+            <button class="btn step-btn" id="btnTPlus" aria-label="Aumentar t">+</button>
+          </div>
+        </div>
+        <input type="range" id="sliderT" min="1" max="500" step="1" value="25" />
+        <div class="control-hint">
+          <span>t = 1</span>
+          <span>Soporte x ∈ [−t, t]</span>
+          <span style="display: inline-flex; align-items: center; gap: 0.25rem;">
+            t<sub>máx</sub> =
+            <input type="number" id="inputTMax" min="10" max="2000" step="10" value="500" inputmode="numeric" aria-label="Tiempo máximo de simulación" style="width: 3.6rem; padding: 0.1rem 0.3rem; font-size: 0.74rem;" />
+          </span>
+        </div>
+      </div>
+
+      <!-- Control p -->
+      <div class="control-group">
+        <div class="control-header">
+          <label class="control-label" for="sliderP">Probabilidad de moverse <span class="math">p</span></label>
+          <div class="num-input-wrap">
+            <button class="btn step-btn" id="btnPMinus" aria-label="Disminuir p">−</button>
+            <input type="number" id="inputP" min="0" max="1" step="0.001" value="0.600" inputmode="decimal" />
+            <button class="btn step-btn" id="btnPPlus" aria-label="Aumentar p">+</button>
+          </div>
+        </div>
+        <input type="range" id="sliderP" min="0" max="1" step="0.001" value="0.600" />
+        <div class="control-hint">
+          <span>0 (reposo)</span>
+          <span>a = (1−p)C<sub>φ</sub> = <strong id="valA">0.200</strong></span>
+          <span>1 (salto)</span>
+        </div>
+      </div>
+
+      <!-- Control C_phi -->
+      <div class="control-group">
+        <div class="control-header">
+          <label class="control-label" for="sliderC">Parámetro angular <span class="math">C<sub>φ</sub> = cos(2φ)</span></label>
+          <div class="num-input-wrap">
+            <button class="btn step-btn" id="btnCMinus" aria-label="Disminuir C_phi">−</button>
+            <input type="number" id="inputC" min="-1" max="1" step="0.01" value="0.50" inputmode="decimal" />
+            <button class="btn step-btn" id="btnCPlus" aria-label="Aumentar C_phi">+</button>
+          </div>
+        </div>
+        <input type="range" id="sliderC" min="-1" max="1" step="0.01" value="0.50" />
+        <div class="control-hint">
+          <span>−1 (φ = π/2)</span>
+          <span>φ ≈ <strong id="valPhiDeg">30.0°</strong></span>
+          <span>+1 (φ = 0)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de herramientas y opciones de visualización -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button class="btn btn-primary" id="btnAnimate">▶ Animar t</button>
+        <label class="toggle-label">
+          <input type="checkbox" id="chkLogScale" />
+          Escala logarítmica en P(x,t)
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="chkShowEnvelope" checked />
+          Unir nodos P(x,t)
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="chkShowDiffusive" checked />
+          Referencia p·τ (clásico)
+        </label>
+      </div>
+      <div class="toolbar-right">
+        <label for="selectGrid" style="font-size: 0.82rem; color: var(--text-muted);">Malla 2D:</label>
+        <select id="selectGrid" aria-label="Resolución de integración numérica">
+          <option value="160">160×160 (Móvil / Fluida)</option>
+          <option value="256" selected>256×256 (512×512 efec.)</option>
+          <option value="384">384×384 (768×768 efec.)</option>
+          <option value="512">512×512 (1024×1024 efec.)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grid 1x2 con las Dos Gráficas (una fila, dos columnas) -->
+    <main class="charts-grid">
+      <!-- Gráfica 1: Distribución P(x,t) -->
+      <article class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title"><span class="dot dot-cyan"></span> Distribución de Probabilidad P(x, t)</h2>
+            <p class="chart-subtitle" id="probSubtitle">Integral doble espectral sobre (s, q) ∈ [−π, π]² para x ∈ [−t, t]</p>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-line" style="background: var(--accent-cyan);"></span> P(x, t) numérica</span>
+            <span class="legend-item" id="legendProbClassicItem"><span class="legend-dashed"></span> P<sub>cl</sub>(x, t) clásico</span>
+          </div>
+        </div>
+        <div class="canvas-wrapper" id="wrapperProb">
+          <canvas id="canvasProb"></canvas>
+          <div class="tooltip" id="tooltipProb"></div>
+        </div>
+      </article>
+
+      <!-- Gráfica 2: Segundo Momento <x^2>(tau) -->
+      <article class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title"><span class="dot dot-cyan"></span> Segundo Momento ⟨x²⟩(τ)</h2>
+            <p class="chart-subtitle">Evolución exacta por polinomios de Legendre J<sub>k</sub>(a, p) para τ ∈ [0, t]</p>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-line" style="background: var(--accent-cyan);"></span> ⟨x²⟩(τ) Legendre</span>
+            <span class="legend-item"><span class="dot" style="background: var(--accent-amber); width: 7px; height: 7px; box-shadow: none;"></span> Verif. numérica (t)</span>
+            <span class="legend-item" id="legendDiffItem"><span class="legend-dashed"></span> p·τ (clásico)</span>
+          </div>
+        </div>
+        <div class="canvas-wrapper" id="wrapperMom">
+          <canvas id="canvasMom"></canvas>
+          <div class="tooltip" id="tooltipMom"></div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Tarjetas de Métricas y Verificación (ubicadas debajo de las figuras) -->
+    <section class="metrics-grid" aria-label="Métricas calculadas">
+      <div class="metric-card">
+        <span class="metric-title">Normalización ∑ P(x, t)</span>
+        <span class="metric-value emerald" id="metricNorm">1.00000000</span>
+        <span class="metric-note">Conservación de probabilidad total</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-title">Segundo Momento Analítico ⟨x²⟩(t)</span>
+        <span class="metric-value cyan" id="metricM2Exact">0.000000</span>
+        <span class="metric-note" id="metricPtildeInfo">Recurrencia Legendre (p̃ = p(1−p))</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-title">Segundo Momento Numérico ∑ x² P(x,t)</span>
+        <span class="metric-value amber" id="metricM2Num">0.000000</span>
+        <span class="metric-note">Integración directa desde P(x,t)</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-title">Error Relativo Ana. vs Num.</span>
+        <span class="metric-value" id="metricError">0.00e+0</span>
+        <span class="metric-note" id="metricGridInfo">Cuadratura efectiva 512×512</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-title">Régimen / Difusión Efectiva</span>
+        <span class="metric-value" id="metricRegime">Persistente</span>
+        <span class="metric-note" id="metricDeff">D<sub>eff</sub> = ⟨x²⟩(t)/t ≈ 0.000</span>
+      </div>
+    </section>
+
+    <!-- Notas técnicas de implementación -->
+    <details class="math-notes">
+      <summary>
+        <span>Detalles del método numérico y analítico empleado</span>
+        <span style="color: var(--accent-cyan); font-size: 0.8rem;">Mostrar / Ocultar ▼</span>
+      </summary>
+      <div class="notes-body">
+        <div>
+          <strong style="color: var(--text-main);">1. Evaluación espectral de P(x, t):</strong><br />
+          Aprovechando la simetría par en <code class="formula">s</code> y <code class="formula">q</code>, la integral se reduce a <code class="formula">[0, π]²</code> mediante regla del punto medio con protección automática de Nyquist (<code class="formula">N ≥ t + 16</code>). Cuando <code class="formula">Δₘ(s,q) &lt; 0</code>, los autovalores <code class="formula">η±</code> son complejos conjugados con <code class="formula">r² = λμ − w</code>, evaluándose en forma polar exacta sin pérdida de precisión.
+        </div>
+        <div>
+          <strong style="color: var(--text-main);">2. Segundo momento por polinomios de Legendre:</strong><br />
+          Se calcula <code class="formula">⟨x²⟩(τ) = p·τ + p̃·W₂(τ)</code> con <code class="formula">p̃ = p(1−p)</code> mediante la recurrencia estable <code class="formula">(k+1)J_{k+1} = a(2k+1)J_k − (a²−p²)kJ_{k-1}</code> con <code class="formula">J₀=1, J₁=a</code> e <code class="formula">I_k = (C_φ J_k − J_{k+1})/p</code> (y su límite analítico cuando <code class="formula">p → 0</code>).
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const isSmallScreen = typeof window !== "undefined" && window.innerWidth < 720;
+
+      // Estado global de la aplicación
+      const state = {
+        t: 25,
+        tMax: 500,
+        p: 0.600,
+        cPhi: 0.50,
+        gridN: isSmallScreen ? 160 : 256,
+        effectiveN: isSmallScreen ? 160 : 256,
+        logScale: false,
+        showEnvelope: true,
+        showDiffusive: true,
+        isAnimating: false,
+        animFrameId: null,
+        lastAnimTime: 0,
+        // Resultados calculados
+        xVals: [],
+        pVals: [],
+        pClassicVals: [],
+        normSum: 1,
+        tauVals: [],
+        m2AnalyticVals: [],
+        m2DiffusiveVals: [],
+        m2Numeric: 0,
+        // Geometría para interacción
+        probPointsPx: [],
+        momPointsPx: [],
+        hoverProbIdx: -1,
+        hoverMomIdx: -1
+      };
+
+      // Referencias DOM
+      const dom = {
+        sliderT: document.getElementById("sliderT"),
+        inputT: document.getElementById("inputT"),
+        inputTMax: document.getElementById("inputTMax"),
+        btnTMinus: document.getElementById("btnTMinus"),
+        btnTPlus: document.getElementById("btnTPlus"),
+
+        sliderP: document.getElementById("sliderP"),
+        inputP: document.getElementById("inputP"),
+        btnPMinus: document.getElementById("btnPMinus"),
+        btnPPlus: document.getElementById("btnPPlus"),
+        valA: document.getElementById("valA"),
+
+        sliderC: document.getElementById("sliderC"),
+        inputC: document.getElementById("inputC"),
+        btnCMinus: document.getElementById("btnCMinus"),
+        btnCPlus: document.getElementById("btnCPlus"),
+        valPhiDeg: document.getElementById("valPhiDeg"),
+
+        btnAnimate: document.getElementById("btnAnimate"),
+        chkLogScale: document.getElementById("chkLogScale"),
+        chkShowEnvelope: document.getElementById("chkShowEnvelope"),
+        chkShowDiffusive: document.getElementById("chkShowDiffusive"),
+        selectGrid: document.getElementById("selectGrid"),
+
+        probSubtitle: document.getElementById("probSubtitle"),
+        legendProbClassicItem: document.getElementById("legendProbClassicItem"),
+        legendDiffItem: document.getElementById("legendDiffItem"),
+
+        wrapperProb: document.getElementById("wrapperProb"),
+        canvasProb: document.getElementById("canvasProb"),
+        tooltipProb: document.getElementById("tooltipProb"),
+
+        wrapperMom: document.getElementById("wrapperMom"),
+        canvasMom: document.getElementById("canvasMom"),
+        tooltipMom: document.getElementById("tooltipMom"),
+
+        metricNorm: document.getElementById("metricNorm"),
+        metricM2Exact: document.getElementById("metricM2Exact"),
+        metricPtildeInfo: document.getElementById("metricPtildeInfo"),
+        metricM2Num: document.getElementById("metricM2Num"),
+        metricError: document.getElementById("metricError"),
+        metricGridInfo: document.getElementById("metricGridInfo"),
+        metricRegime: document.getElementById("metricRegime"),
+        metricDeff: document.getElementById("metricDeff"),
+
+        svgClassicLeft: document.getElementById("svgClassicLeft"),
+        svgClassicStay: document.getElementById("svgClassicStay"),
+        svgClassicRight: document.getElementById("svgClassicRight"),
+        capClassicLeft: document.getElementById("capClassicLeft"),
+        capClassicStay: document.getElementById("capClassicStay"),
+        capClassicRight: document.getElementById("capClassicRight"),
+        svgQuantumPhase: document.getElementById("svgQuantumPhase"),
+        svgQuantumLeft: document.getElementById("svgQuantumLeft"),
+        svgQuantumStay: document.getElementById("svgQuantumStay"),
+        svgQuantumRight: document.getElementById("svgQuantumRight")
+      };
+
+      if (dom.selectGrid) {
+        dom.selectGrid.value = String(state.gridN);
+      }
+
+      // Caché de nodos trigonométricos en [0, pi]
+      const trigCache = new Map();
+
+      function getTrigNodes(N) {
+        if (trigCache.has(N)) {
+          return trigCache.get(N);
+        }
+        const cosArr = new Float64Array(N);
+        const step = Math.PI / N;
+        for (let i = 0; i < N; i++) {
+          cosArr[i] = Math.cos((i + 0.5) * step);
+        }
+        const entry = { N, cosArr };
+        trigCache.set(N, entry);
+        return entry;
+      }
+
+      /**
+       * Calcula la distribución espectral P(x, t) integrando la fórmula de Sylvester sobre [0, pi]^2.
+       */
+      function computeProbabilityDistribution(t, p, cPhi, baseN) {
+        const N = Math.max(baseN, t + 16);
+        state.effectiveN = N;
+        const { cosArr } = getTrigNodes(N);
+
+        const lambdaArr = new Float64Array(N);
+        const oneMinusCosS = new Float64Array(N);
+        const muArr = new Float64Array(N);
+        const cPlusCosQ = new Float64Array(N);
+
+        const a = (1.0 - p) * cPhi;
+        for (let i = 0; i < N; i++) {
+          const cs = cosArr[i];
+          const omcs = 1.0 - cs;
+          oneMinusCosS[i] = omcs;
+          lambdaArr[i] = 1.0 - p * omcs;
+          muArr[i] = a - p * cs;
+          cPlusCosQ[i] = cPhi + cs;
+        }
+
+        // Marginalizamos primero sobre q: F(s_i) = (1/N) sum_j [m^t(s_i, q_j)]_{11}
+        const F_s = new Float64Array(N);
+        const invN = 1.0 / N;
+        const pOneMinusP = p * (1.0 - p);
+
+        for (let i = 0; i < N; i++) {
+          const lam = lambdaArr[i];
+          const wPref = -pOneMinusP * oneMinusCosS[i];
+          let sumQ = 0.0;
+
+          for (let j = 0; j < N; j++) {
+            const mu = muArr[j];
+            const w = wPref * cPlusCosQ[j];
+
+            const Mplus = 0.5 * (lam + mu);
+            const Mminus = 0.5 * (lam - mu);
+            const delta = Mminus * Mminus + w;
+
+            let m11_t = 0.0;
+
+            if (delta > 1e-24) {
+              const sqrtDelta = Math.sqrt(delta);
+              const etaPlus = Mplus + sqrtDelta;
+              const etaMinus = Mplus - sqrtDelta;
+              const etaPlusT = Math.pow(etaPlus, t);
+              const etaMinusT = Math.pow(etaMinus, t);
+              m11_t = 0.5 * (etaPlusT + etaMinusT) + Mminus * (etaPlusT - etaMinusT) / (2.0 * sqrtDelta);
+            } else if (delta < -1e-24) {
+              const absDelta = -delta;
+              const sqrtAbsDelta = Math.sqrt(absDelta);
+              const r2 = Math.max(0.0, Mplus * Mplus + absDelta);
+              if (r2 > 0.0) {
+                const rT = Math.pow(r2, 0.5 * t);
+                const theta = Math.atan2(sqrtAbsDelta, Mplus);
+                const tTheta = t * theta;
+                m11_t = rT * (Math.cos(tTheta) + (Mminus / sqrtAbsDelta) * Math.sin(tTheta));
+              }
+            } else {
+              // Caso degenerado delta -> 0
+              if (Math.abs(Mplus) > 1e-18) {
+                m11_t = Math.pow(Mplus, t) + t * Mminus * Math.pow(Mplus, t - 1);
+              } else {
+                m11_t = (t === 1) ? Mminus : 0.0;
+              }
+            }
+
+            sumQ += m11_t;
+          }
+
+          F_s[i] = sumQ * invN;
+        }
+
+        // Transformada coseno inversa en x in [-t, t] mediante recurrencia de Chebyshev
+        const len = 2 * t + 1;
+        const xVals = new Array(len);
+        const pHalf = new Float64Array(t + 1);
+
+        const T_prev = new Float64Array(N);
+        const T_curr = new Float64Array(N);
+        let sum0 = 0.0;
+        let sum1 = 0.0;
+
+        for (let i = 0; i < N; i++) {
+          const f = F_s[i];
+          const cs = cosArr[i];
+          T_prev[i] = 1.0;
+          T_curr[i] = cs;
+          sum0 += f;
+          sum1 += f * cs;
+        }
+
+        pHalf[0] = Math.max(0.0, sum0 * invN);
+        if (t >= 1) {
+          pHalf[1] = Math.max(0.0, sum1 * invN);
+        }
+
+        for (let x = 2; x <= t; x++) {
+          let sumX = 0.0;
+          for (let i = 0; i < N; i++) {
+            const tn = 2.0 * cosArr[i] * T_curr[i] - T_prev[i];
+            T_prev[i] = T_curr[i];
+            T_curr[i] = tn;
+            sumX += F_s[i] * tn;
+          }
+          pHalf[x] = Math.max(0.0, sumX * invN);
+        }
+
+        const pVals = new Array(len);
+        let normSum = 0.0;
+        let m2Num = 0.0;
+
+        for (let x = -t; x <= t; x++) {
+          const idx = x + t;
+          const ax = Math.abs(x);
+          const val = pHalf[ax];
+          xVals[idx] = x;
+          pVals[idx] = val;
+          normSum += val;
+          m2Num += x * x * val;
+        }
+
+        return { xVals, pVals, normSum, m2Num };
+      }
+
+      /**
+       * Calcula la distribución clásica P_cl(x, t) para una caminata aleatoria perezosa
+       * con probabilidad p/2 a la izquierda, p/2 a la derecha y (1-p) de no moverse.
+       */
+      function computeClassicalDistribution(t, p) {
+        const len = 2 * t + 1;
+        let dp = new Float64Array(len);
+        let nextDp = new Float64Array(len);
+        dp[t] = 1.0;
+
+        const halfP = 0.5 * p;
+        const stayP = 1.0 - p;
+
+        for (let step = 1; step <= t; step++) {
+          const minIdx = t - step;
+          const maxIdx = t + step;
+          nextDp.fill(0.0, minIdx, maxIdx + 1);
+          for (let i = minIdx; i <= maxIdx; i++) {
+            let val = stayP * dp[i];
+            if (i - 1 >= 0) val += halfP * dp[i - 1];
+            if (i + 1 < len) val += halfP * dp[i + 1];
+            nextDp[i] = val;
+          }
+          const tmp = dp;
+          dp = nextDp;
+          nextDp = tmp;
+        }
+
+        return Array.from(dp);
+      }
+
+      /**
+       * Calcula la serie exacta del segundo momento <x^2>(tau) para tau = 0..t
+       * usando la recurrencia de polinomios de Legendre J_k(a, p).
+       */
+      function computeSecondMomentSeries(t, p, cPhi) {
+        const tauVals = new Array(t + 1);
+        const m2AnalyticVals = new Array(t + 1);
+        const m2DiffusiveVals = new Array(t + 1);
+
+        const a = (1.0 - p) * cPhi;
+        const pTilde = p * (1.0 - p);
+
+        // Secuencia J_k para k = 0 .. max(1, t - 1)
+        const maxK = Math.max(1, t - 1);
+        const J = new Float64Array(maxK + 1);
+        J[0] = 1.0;
+        J[1] = a;
+
+        const a2MinusP2 = a * a - p * p;
+        for (let k = 1; k < maxK; k++) {
+          J[k + 1] = (a * (2 * k + 1) * J[k] - a2MinusP2 * k * J[k - 1]) / (k + 1);
+        }
+
+        // Secuencia I_k = (C_phi * J_k - J_{k+1}) / p para k = 0 .. t - 2
+        const I = new Float64Array(Math.max(0, t - 1));
+        for (let k = 0; k <= t - 2; k++) {
+          if (p > 1e-12) {
+            I[k] = (cPhi * J[k] - J[k + 1]) / p;
+          } else {
+            // Límite analítico cuando p -> 0: a -> C_phi, I_k -> C_phi^(k+1)
+            I[k] = Math.pow(cPhi, k + 1);
+          }
+        }
+
+        for (let tau = 0; tau <= t; tau++) {
+          tauVals[tau] = tau;
+          m2DiffusiveVals[tau] = p * tau;
+
+          if (tau <= 1) {
+            m2AnalyticVals[tau] = p * tau;
+          } else {
+            let w2 = 0.0;
+            for (let k = 0; k <= tau - 2; k++) {
+              w2 += (tau - 1 - k) * I[k];
+            }
+            m2AnalyticVals[tau] = p * tau + pTilde * w2;
+          }
+        }
+
+        return { tauVals, m2AnalyticVals, m2DiffusiveVals };
+      }
+
+      /**
+       * Recalcula datos y actualiza tarjetas y gráficas.
+       */
+      function recalculateAll() {
+        const { t, p, cPhi, gridN } = state;
+
+        const a = (1.0 - p) * cPhi;
+        // C_phi = cos(2*phi)  =>  phi = 0.5 * arccos(C_phi)
+        const phiRad = 0.5 * Math.acos(Math.max(-1, Math.min(1, cPhi)));
+        const phiDeg = (phiRad * 180) / Math.PI;
+        dom.valA.textContent = a.toFixed(3);
+        dom.valPhiDeg.textContent = phiDeg.toFixed(1) + "°";
+
+        // Actualizar etiquetas dinámicas en los diagramas Clásico vs Extensión Cuántica
+        const halfP = 0.5 * p;
+        const stayP = 1.0 - p;
+        if (dom.svgClassicLeft) {
+          dom.svgClassicLeft.textContent = `p/2 = ${halfP.toFixed(3)}`;
+          dom.svgClassicStay.textContent = `1−p = ${stayP.toFixed(3)}`;
+          dom.svgClassicRight.textContent = `p/2 = ${halfP.toFixed(3)}`;
+          dom.capClassicLeft.textContent = halfP.toFixed(3);
+          dom.capClassicStay.textContent = stayP.toFixed(3);
+          dom.capClassicRight.textContent = halfP.toFixed(3);
+
+          const ampJump = Math.sqrt(halfP);
+          const ampStay = Math.sqrt(Math.max(0, stayP));
+          dom.svgQuantumPhase.textContent = `fase φ ≈ ${phiDeg.toFixed(1)}° (C_φ = ${cPhi.toFixed(2)})`;
+          dom.svgQuantumLeft.textContent = `${ampJump.toFixed(3)} e^{iφ}`;
+          dom.svgQuantumStay.textContent = `${ampStay.toFixed(3)}`;
+          dom.svgQuantumRight.textContent = `${ampJump.toFixed(3)} e^{−iφ}`;
+        }
+
+        const probRes = computeProbabilityDistribution(t, p, cPhi, gridN);
+        state.xVals = probRes.xVals;
+        state.pVals = probRes.pVals;
+        state.pClassicVals = computeClassicalDistribution(t, p);
+        state.normSum = probRes.normSum;
+        state.m2Numeric = probRes.m2Num;
+
+        const momRes = computeSecondMomentSeries(t, p, cPhi);
+        state.tauVals = momRes.tauVals;
+        state.m2AnalyticVals = momRes.m2AnalyticVals;
+        state.m2DiffusiveVals = momRes.m2DiffusiveVals;
+
+        const m2ExactT = state.m2AnalyticVals[t];
+        const relErr = m2ExactT > 1e-15
+          ? Math.abs(m2ExactT - state.m2Numeric) / m2ExactT
+          : Math.abs(m2ExactT - state.m2Numeric);
+
+        dom.metricNorm.textContent = state.normSum.toFixed(8);
+        dom.metricM2Exact.textContent = m2ExactT.toFixed(6);
+        dom.metricM2Num.textContent = state.m2Numeric.toFixed(6);
+        dom.metricError.textContent = relErr.toExponential(2);
+        dom.metricGridInfo.textContent = `Cuadratura efectiva ${state.effectiveN * 2}×${state.effectiveN * 2}`;
+
+        const dEff = t > 0 ? m2ExactT / t : 0;
+        dom.metricDeff.textContent = `D_eff = ⟨x²⟩(t)/t ≈ ${dEff.toFixed(4)}`;
+
+        let regimeText = "Difusivo / Isótropo";
+        if (p <= 0.02 && cPhi >= 0.95) {
+          regimeText = "Cuasi-balístico";
+        } else if (cPhi > 0.25) {
+          regimeText = "Persistente";
+        } else if (cPhi < -0.25) {
+          regimeText = "Oscilatorio / Antipers.";
+        }
+        dom.metricRegime.textContent = regimeText;
+
+        renderProbChart();
+        renderMomChart();
+      }
+
+      /**
+       * Ajusta el tamaño físico del canvas al DPR de la pantalla.
+       */
+      function resizeCanvasToDisplaySize(canvas, wrapper) {
+        const rect = wrapper.getBoundingClientRect();
+        const width = Math.max(240, Math.floor(rect.width));
+        const height = Math.max(220, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, width, height };
+      }
+
+      /**
+       * Dibuja la Gráfica 1: Distribución de probabilidad P(x, t) y P_cl(x, t).
+       */
+      function renderProbChart() {
+        const { ctx, width, height } = resizeCanvasToDisplaySize(dom.canvasProb, dom.wrapperProb);
+        ctx.clearRect(0, 0, width, height);
+
+        const t = state.t;
+        const xHalfRange = t > 10 ? Math.ceil(3 * Math.sqrt(t)) : t;
+        if (dom.probSubtitle) {
+          dom.probSubtitle.textContent = t > 10
+            ? `Vista simétrica x ∈ [−${xHalfRange}, ${xHalfRange}] (soporte completo [−${t}, ${t}])`
+            : `Integral doble espectral sobre (s, q) ∈ [−π, π]² para x ∈ [−${t}, ${t}]`;
+        }
+
+        const visibleIndices = [];
+        for (let i = 0; i < state.xVals.length; i++) {
+          if (Math.abs(state.xVals[i]) <= xHalfRange) {
+            visibleIndices.push(i);
+          }
+        }
+        if (visibleIndices.length === 0) return;
+
+        const pad = { top: 24, right: 20, bottom: 42, left: 56 };
+        const plotW = Math.max(40, width - pad.left - pad.right);
+        const plotH = Math.max(40, height - pad.top - pad.bottom);
+
+        let maxP = 1e-12;
+        let minPosP = Infinity;
+        for (const idx of visibleIndices) {
+          const v = state.pVals[idx];
+          const vc = state.showDiffusive && state.pClassicVals[idx] !== undefined ? state.pClassicVals[idx] : 0;
+          const peak = Math.max(v, vc);
+          if (peak > maxP) maxP = peak;
+          if (v > 1e-15 && v < minPosP) minPosP = v;
+          if (vc > 1e-15 && vc < minPosP) minPosP = vc;
+        }
+        if (!isFinite(minPosP)) minPosP = 1e-6;
+
+        const logMin = Math.max(Math.floor(Math.log10(minPosP)), -12);
+        const logMax = Math.ceil(Math.log10(maxP));
+        const yMaxLin = maxP * 1.12;
+
+        const getX = (xVal) => {
+          if (xHalfRange === 0) return pad.left + plotW * 0.5;
+          return pad.left + ((xVal + xHalfRange) / (2 * xHalfRange)) * plotW;
+        };
+
+        const getY = (pVal) => {
+          if (state.logScale) {
+            const clamped = Math.max(pVal, Math.pow(10, logMin));
+            const lv = Math.log10(clamped);
+            const span = Math.max(1, logMax - logMin);
+            const norm = (lv - logMin) / span;
+            return pad.top + plotH * (1 - Math.max(0, Math.min(1, norm)));
+          } else {
+            const norm = pVal / yMaxLin;
+            return pad.top + plotH * (1 - Math.max(0, Math.min(1, norm)));
+          }
+        };
+
+        // Rejilla horizontal y etiquetas Y
+        ctx.strokeStyle = "rgba(51, 65, 85, 0.45)";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "11px Inter, system-ui, sans-serif";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        const yTicks = 5;
+        for (let k = 0; k <= yTicks; k++) {
+          const frac = k / yTicks;
+          const py = pad.top + plotH * (1 - frac);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, py);
+          ctx.lineTo(pad.left + plotW, py);
+          ctx.stroke();
+
+          let label = "";
+          if (state.logScale) {
+            const expVal = logMin + frac * Math.max(1, logMax - logMin);
+            label = "1e" + expVal.toFixed(0);
+          } else {
+            const val = frac * yMaxLin;
+            label = val >= 0.01 ? val.toFixed(3) : val.toExponential(1);
+          }
+          ctx.fillText(label, pad.left - 8, py);
+        }
+
+        // Eje vertical x = 0
+        const zeroX = getX(0);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.3)";
+        ctx.beginPath();
+        ctx.moveTo(zeroX, pad.top);
+        ctx.lineTo(zeroX, pad.top + plotH);
+        ctx.stroke();
+
+        // Etiquetas eje X
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const xStep = Math.max(1, Math.ceil((2 * xHalfRange) / 8));
+        for (let xv = -xHalfRange; xv <= xHalfRange; xv += xStep) {
+          const px = getX(xv);
+          ctx.fillText(String(xv), px, pad.top + plotH + 8);
+        }
+        if (xHalfRange > 0 && (xHalfRange % xStep !== 0)) {
+          ctx.fillText(String(xHalfRange), getX(xHalfRange), pad.top + plotH + 8);
+        }
+
+        // Títulos de ejes
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 11px Inter, system-ui, sans-serif";
+        ctx.fillText("Posición x", pad.left + plotW * 0.5, height - 15);
+
+        ctx.save();
+        ctx.translate(14, pad.top + plotH * 0.5);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText(state.logScale ? "log₁₀ P(x, t)" : "P(x, t)", 0, 0);
+        ctx.restore();
+
+        // Construcción de puntos visibles
+        state.probPointsPx = [];
+        const pts = [];
+        for (const idx of visibleIndices) {
+          const xv = state.xVals[idx];
+          const pv = state.pVals[idx];
+          const pc = state.pClassicVals[idx] !== undefined ? state.pClassicVals[idx] : 0;
+          const px = getX(xv);
+          const py = getY(pv);
+          const item = { idx, x: px, y: py, xVal: xv, pVal: pv, pClassicVal: pc };
+          state.probPointsPx.push(item);
+          pts.push(item);
+        }
+
+        // Curva clásica P_cl(x, t) con línea punteada gris
+        if (dom.legendProbClassicItem) {
+          dom.legendProbClassicItem.style.opacity = state.showDiffusive ? "1" : "0.35";
+        }
+        if (state.showDiffusive && pts.length > 0) {
+          ctx.beginPath();
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 5]);
+          ctx.lineJoin = "round";
+          for (let i = 0; i < pts.length; i++) {
+            const pt = pts[i];
+            const pyC = getY(pt.pClassicVal);
+            if (i === 0) ctx.moveTo(pt.x, pyC);
+            else ctx.lineTo(pt.x, pyC);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Área bajo la curva y línea conectora
+        if (state.showEnvelope && pts.length > 1) {
+          const baseLineY = pad.top + plotH;
+          const grad = ctx.createLinearGradient(0, pad.top, 0, baseLineY);
+          grad.addColorStop(0, "rgba(56, 189, 248, 0.26)");
+          grad.addColorStop(1, "rgba(56, 189, 248, 0.01)");
+
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, baseLineY);
+          for (let i = 0; i < pts.length; i++) {
+            ctx.lineTo(pts[i].x, pts[i].y);
+          }
+          ctx.lineTo(pts[pts.length - 1].x, baseLineY);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2;
+          ctx.lineJoin = "round";
+          for (let i = 0; i < pts.length; i++) {
+            if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
+            else ctx.lineTo(pts[i].x, pts[i].y);
+          }
+          ctx.stroke();
+        }
+
+        // Nodos discretos
+        const nodeRadius = pts.length > 90 ? 1.8 : (pts.length > 45 ? 2.6 : 3.5);
+        for (let i = 0; i < pts.length; i++) {
+          const pt = pts[i];
+          const isHovered = pt.idx === state.hoverProbIdx;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, isHovered ? nodeRadius + 2.5 : nodeRadius, 0, Math.PI * 2);
+          ctx.fillStyle = isHovered ? "#ffffff" : "#38bdf8";
+          ctx.fill();
+          if (isHovered) {
+            ctx.strokeStyle = "#38bdf8";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        }
+      }
+
+      /**
+       * Dibuja la Gráfica 2: Segundo momento <x^2>(tau).
+       */
+      function renderMomChart() {
+        const { ctx, width, height } = resizeCanvasToDisplaySize(dom.canvasMom, dom.wrapperMom);
+        ctx.clearRect(0, 0, width, height);
+
+        const t = state.t;
+        if (state.tauVals.length === 0) return;
+
+        const pad = { top: 24, right: 22, bottom: 42, left: 58 };
+        const plotW = Math.max(40, width - pad.left - pad.right);
+        const plotH = Math.max(40, height - pad.top - pad.bottom);
+
+        let maxM2 = Math.max(1e-6, state.m2Numeric);
+        for (let tau = 0; tau <= t; tau++) {
+          if (state.m2AnalyticVals[tau] > maxM2) maxM2 = state.m2AnalyticVals[tau];
+          if (state.showDiffusive && state.m2DiffusiveVals[tau] > maxM2) {
+            maxM2 = state.m2DiffusiveVals[tau];
+          }
+        }
+        const yMax = maxM2 * 1.12;
+
+        const getX = (tau) => pad.left + (t === 0 ? plotW * 0.5 : (tau / t) * plotW);
+        const getY = (val) => pad.top + plotH * (1 - Math.max(0, Math.min(1, val / yMax)));
+
+        // Rejilla horizontal y etiquetas Y
+        ctx.strokeStyle = "rgba(51, 65, 85, 0.45)";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "11px Inter, system-ui, sans-serif";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        const yTicks = 5;
+        for (let k = 0; k <= yTicks; k++) {
+          const frac = k / yTicks;
+          const py = pad.top + plotH * (1 - frac);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, py);
+          ctx.lineTo(pad.left + plotW, py);
+          ctx.stroke();
+
+          const val = frac * yMax;
+          const label = val >= 100 ? val.toFixed(0) : (val >= 1 ? val.toFixed(2) : val.toExponential(1));
+          ctx.fillText(label, pad.left - 8, py);
+        }
+
+        // Etiquetas eje X (tau)
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const tauStep = Math.max(1, Math.ceil(t / 6));
+        for (let tau = 0; tau <= t; tau += tauStep) {
+          ctx.fillText(String(tau), getX(tau), pad.top + plotH + 8);
+        }
+        if (t % tauStep !== 0) {
+          ctx.fillText(String(t), getX(t), pad.top + plotH + 8);
+        }
+
+        // Títulos de ejes
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 11px Inter, system-ui, sans-serif";
+        ctx.fillText("Pasos temporales τ", pad.left + plotW * 0.5, height - 15);
+
+        ctx.save();
+        ctx.translate(14, pad.top + plotH * 0.5);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText("⟨x²⟩(τ)", 0, 0);
+        ctx.restore();
+
+        // Línea clásica p * tau (punteada gris)
+        if (dom.legendDiffItem) {
+          dom.legendDiffItem.style.opacity = state.showDiffusive ? "1" : "0.35";
+        }
+        if (state.showDiffusive) {
+          ctx.beginPath();
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 5]);
+          for (let tau = 0; tau <= t; tau++) {
+            const px = getX(tau);
+            const py = getY(state.m2DiffusiveVals[tau]);
+            if (tau === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Curva analítica Legendre (azul cyan)
+        state.momPointsPx = [];
+        ctx.beginPath();
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2.4;
+        ctx.lineJoin = "round";
+
+        for (let tau = 0; tau <= t; tau++) {
+          const px = getX(tau);
+          const py = getY(state.m2AnalyticVals[tau]);
+          state.momPointsPx.push({
+            idx: tau,
+            x: px,
+            y: py,
+            tauVal: tau,
+            m2Val: state.m2AnalyticVals[tau],
+            diffVal: state.m2DiffusiveVals[tau]
+          });
+          if (tau === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Nodos discretos azules
+        const stepDraw = t > 80 ? Math.ceil(t / 60) : 1;
+        const rNode = t > 60 ? 2.0 : 3.0;
+        for (let tau = 0; tau <= t; tau += stepDraw) {
+          const pt = state.momPointsPx[tau];
+          const isHovered = tau === state.hoverMomIdx;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, isHovered ? rNode + 2.5 : rNode, 0, Math.PI * 2);
+          ctx.fillStyle = isHovered ? "#ffffff" : "#38bdf8";
+          ctx.fill();
+        }
+
+        // Punto destacado de verificación numérica en tau = t (ámbar con borde blanco)
+        const numX = getX(t);
+        const numY = getY(state.m2Numeric);
+        ctx.beginPath();
+        ctx.arc(numX, numY, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#fbbf24";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+      }
+
+      // Planificador de recálculo para fluidez en sliders y controles
+      let recalcScheduled = false;
+      function scheduleRecalculate() {
+        if (recalcScheduled) return;
+        recalcScheduled = true;
+        requestAnimationFrame(() => {
+          recalcScheduled = false;
+          recalculateAll();
+        });
+      }
+
+      function setTMax(newTMax) {
+        if (newTMax === null || newTMax === undefined || isNaN(newTMax)) return;
+        const clampedMax = Math.max(10, Math.min(2000, Math.round(newTMax)));
+        state.tMax = clampedMax;
+        dom.inputTMax.value = String(clampedMax);
+        dom.sliderT.max = String(clampedMax);
+        dom.inputT.max = String(clampedMax);
+        if (state.t > clampedMax) {
+          setParams(clampedMax, null, null);
+        }
+      }
+
+      function setParams(newT, newP, newC) {
+        if (newT !== null && newT !== undefined && !isNaN(newT)) {
+          const requestedT = Math.round(newT);
+          if (requestedT > state.tMax && requestedT <= 2000) {
+            setTMax(requestedT);
+          }
+          state.t = Math.max(1, Math.min(state.tMax, requestedT));
+          dom.sliderT.value = String(state.t);
+          dom.inputT.value = String(state.t);
+        }
+        if (newP !== null && newP !== undefined && !isNaN(newP)) {
+          state.p = Math.max(0, Math.min(1, Number(newP)));
+          dom.sliderP.value = state.p.toFixed(3);
+          dom.inputP.value = state.p.toFixed(3);
+        }
+        if (newC !== null && newC !== undefined && !isNaN(newC)) {
+          state.cPhi = Math.max(-1, Math.min(1, Number(newC)));
+          dom.sliderC.value = state.cPhi.toFixed(2);
+          dom.inputC.value = state.cPhi.toFixed(2);
+        }
+        scheduleRecalculate();
+      }
+
+      // Eventos de sliders e inputs numéricos
+      dom.sliderT.addEventListener("input", () => setParams(Number(dom.sliderT.value), null, null));
+      dom.inputT.addEventListener("change", () => setParams(Number(dom.inputT.value), null, null));
+      dom.inputTMax.addEventListener("change", () => setTMax(Number(dom.inputTMax.value)));
+      dom.btnTMinus.addEventListener("click", () => setParams(state.t - 1, null, null));
+      dom.btnTPlus.addEventListener("click", () => setParams(state.t + 1, null, null));
+
+      dom.sliderP.addEventListener("input", () => setParams(null, Number(dom.sliderP.value), null));
+      dom.inputP.addEventListener("change", () => setParams(null, Number(dom.inputP.value), null));
+      dom.btnPMinus.addEventListener("click", () => setParams(null, +(state.p - 0.001).toFixed(3), null));
+      dom.btnPPlus.addEventListener("click", () => setParams(null, +(state.p + 0.001).toFixed(3), null));
+
+      dom.sliderC.addEventListener("input", () => setParams(null, null, Number(dom.sliderC.value)));
+      dom.inputC.addEventListener("change", () => setParams(null, null, Number(dom.inputC.value)));
+      dom.btnCMinus.addEventListener("click", () => setParams(null, null, +(state.cPhi - 0.01).toFixed(2)));
+      dom.btnCPlus.addEventListener("click", () => setParams(null, null, +(state.cPhi + 0.01).toFixed(2), null));
+
+      // Presets
+      document.getElementById("presetPersistent").addEventListener("click", () => setParams(35, 0.650, 0.80));
+      document.getElementById("presetIsotropic").addEventListener("click", () => setParams(35, 0.600, 0.00));
+      document.getElementById("presetOscillatory").addEventListener("click", () => setParams(35, 0.750, -0.80));
+      document.getElementById("presetBallistic").addEventListener("click", () => setParams(80, 0.010, 0.99));
+
+      // Opciones visuales
+      dom.chkLogScale.addEventListener("change", () => {
+        state.logScale = dom.chkLogScale.checked;
+        renderProbChart();
+      });
+      dom.chkShowEnvelope.addEventListener("change", () => {
+        state.showEnvelope = dom.chkShowEnvelope.checked;
+        renderProbChart();
+      });
+      dom.chkShowDiffusive.addEventListener("change", () => {
+        state.showDiffusive = dom.chkShowDiffusive.checked;
+        renderProbChart();
+        renderMomChart();
+      });
+      dom.selectGrid.addEventListener("change", () => {
+        state.gridN = Number(dom.selectGrid.value);
+        scheduleRecalculate();
+      });
+
+      // Animación temporal
+      function stopAnimation() {
+        state.isAnimating = false;
+        if (state.animFrameId !== null) {
+          cancelAnimationFrame(state.animFrameId);
+          state.animFrameId = null;
+        }
+        dom.btnAnimate.textContent = "▶ Animar t";
+        dom.btnAnimate.classList.remove("btn-active");
+      }
+
+      function animStep(timestamp) {
+        if (!state.isAnimating) return;
+        if (timestamp - state.lastAnimTime >= 65) {
+          state.lastAnimTime = timestamp;
+          const stepInc = state.t >= 400 ? 6 : (state.t >= 200 ? 4 : (state.t >= 80 ? 2 : 1));
+          const nextT = state.t >= state.tMax ? 1 : Math.min(state.tMax, state.t + stepInc);
+          setParams(nextT, null, null);
+        }
+        state.animFrameId = requestAnimationFrame(animStep);
+      }
+
+      dom.btnAnimate.addEventListener("click", () => {
+        if (state.isAnimating) {
+          stopAnimation();
+        } else {
+          state.isAnimating = true;
+          state.lastAnimTime = 0;
+          dom.btnAnimate.textContent = "⏸ Pausar";
+          dom.btnAnimate.classList.add("btn-active");
+          state.animFrameId = requestAnimationFrame(animStep);
+        }
+      });
+
+      // Inspección interactiva con ratón y pantalla táctil
+      function attachChartPointerEvents(canvas, wrapper, tooltip, type) {
+        function handlePointer(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const mx = clientX - rect.left;
+          const points = type === "prob" ? state.probPointsPx : state.momPointsPx;
+          if (!points || points.length === 0) return;
+
+          let best = points[0];
+          let minDist = Math.abs(mx - best.x);
+          for (let i = 1; i < points.length; i++) {
+            const d = Math.abs(mx - points[i].x);
+            if (d < minDist) {
+              minDist = d;
+              best = points[i];
+            }
+          }
+
+          if (type === "prob") {
+            if (state.hoverProbIdx !== best.idx) {
+              state.hoverProbIdx = best.idx;
+              renderProbChart();
+            }
+            tooltip.innerHTML = `<strong>x = ${best.xVal}</strong><br/>P(x,t) = ${best.pVal.toExponential(4)}<br/>P<sub>cl</sub>(x,t) = ${best.pClassicVal.toExponential(4)}`;
+          } else {
+            if (state.hoverMomIdx !== best.idx) {
+              state.hoverMomIdx = best.idx;
+              renderMomChart();
+            }
+            tooltip.innerHTML = `<strong>τ = ${best.tauVal}</strong><br/>⟨x²⟩(τ) = ${best.m2Val.toFixed(5)}<br/>p·τ = ${best.diffVal.toFixed(5)}`;
+          }
+
+          tooltip.style.opacity = "1";
+          const tipW = tooltip.offsetWidth || 130;
+          const tipH = tooltip.offsetHeight || 54;
+          let leftPos = best.x + 12;
+          if (leftPos + tipW > rect.width - 8) {
+            leftPos = Math.max(8, best.x - tipW - 12);
+          }
+          let topPos = Math.max(8, Math.min(rect.height - tipH - 8, best.y - tipH * 0.5));
+          tooltip.style.left = `${leftPos}px`;
+          tooltip.style.top = `${topPos}px`;
+        }
+
+        function clearHover() {
+          tooltip.style.opacity = "0";
+          if (type === "prob" && state.hoverProbIdx !== -1) {
+            state.hoverProbIdx = -1;
+            renderProbChart();
+          } else if (type === "mom" && state.hoverMomIdx !== -1) {
+            state.hoverMomIdx = -1;
+            renderMomChart();
+          }
+        }
+
+        canvas.addEventListener("mousemove", (e) => handlePointer(e.clientX, e.clientY));
+        canvas.addEventListener("mouseleave", clearHover);
+        canvas.addEventListener("touchstart", (e) => {
+          if (e.touches && e.touches.length > 0) {
+            handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        canvas.addEventListener("touchmove", (e) => {
+          if (e.touches && e.touches.length > 0) {
+            handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        canvas.addEventListener("touchend", clearHover);
+      }
+
+      attachChartPointerEvents(dom.canvasProb, dom.wrapperProb, dom.tooltipProb, "prob");
+      attachChartPointerEvents(dom.canvasMom, dom.wrapperMom, dom.tooltipMom, "mom");
+
+      // Redimensionamiento responsivo
+      window.addEventListener("resize", () => {
+        renderProbChart();
+        renderMomChart();
+      });
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => {
+          renderProbChart();
+          renderMomChart();
+        });
+        ro.observe(dom.wrapperProb);
+        ro.observe(dom.wrapperMom);
+      }
+
+      // Inicialización inmediata
+      recalculateAll();
+    })();
+  </script>
+</body>
+</html>
